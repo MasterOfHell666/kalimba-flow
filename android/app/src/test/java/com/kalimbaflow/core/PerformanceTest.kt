@@ -66,6 +66,29 @@ class PerformanceTest {
     }
 
     @Test
+    fun chordIsPlayedWithMostOfItsNotes() {
+        val p = Performance(song(listOf("C4", "E4", "G4"), listOf("D4", "F4")))
+        p.hear(pluck("E4", 0.05), 1.0)
+        assertFalse(p.isPlayed(0))
+        p.hear(pluck("C4", 0.0), 1.0)
+        assertTrue(p.isPlayed(0))
+        assertEquals(0L, p.heardAt(0, 2))
+        // Two notes: both.
+        p.hear(pluck("F4", 1.0), 1.0)
+        assertFalse(p.isPlayed(1))
+        p.hear(pluck("D4", 1.02), 1.0)
+        assertTrue(p.isPlayed(1))
+    }
+
+    @Test
+    fun octaveInChordCountsThoughItMayBeAnOvertone() {
+        val p = Performance(song(listOf("C4", "C5")))
+        p.hear(pluck("C4", 0.0), 1.0)
+        p.hear(pluck("C5", 0.0, sure = false), 1.0)
+        assertTrue(p.isPlayed(0))
+    }
+
+    @Test
     fun rewindForgetsWhatFollows() {
         val p = Performance(song(listOf("C4"), listOf("D4"), listOf("E4")))
         p.hear(pluck("C4", 0.0), 1.0)

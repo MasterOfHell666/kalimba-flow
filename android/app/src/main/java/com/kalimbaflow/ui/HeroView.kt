@@ -73,7 +73,7 @@ private val WrongColor = Color(0xFFE5484D)
  * pause before the loop: the notes before it are not played then.
  *
  * While the microphone listens ([performance] is given), a note heard played leaves the field and
- * its tine's strip lights up green; a wrong tine's strip lights up red.
+ * its tine's strip lights up green, a chord once most of it is heard; a wrong tine's strip lights up red.
  */
 @Composable
 fun HeroView(
@@ -242,7 +242,7 @@ fun HeroView(
                 }
                 var k = firstAtOrAfter(eventSeconds, now - HEARD_SPAN).coerceAtLeast(visibleFrom)
                 while (k <= visibleTo && k < events.size && eventSeconds[k] <= now + window) {
-                    if (performance.isPlayed(k)) events[k].notes.forEach { flash(it.tine, PlayedColor, performance.playedAt(k)) }
+                    events[k].notes.forEachIndexed { j, note -> flash(note.tine, PlayedColor, performance.heardAt(k, j)) }
                     k++
                 }
                 performance.wrongNotes.forEach { flash(it.tine, WrongColor, it.time) }
@@ -274,7 +274,8 @@ fun HeroView(
                         val b = blockLeft + (event.notes.maxOf { it.tine } + 0.5f) * laneWidth
                         drawLine(dim.copy(alpha = 0.6f), Offset(a, y), Offset(b, y), 4f)
                     }
-                    event.notes.forEach { note ->
+                    event.notes.forEachIndexed { j, note ->
+                        if (performance != null && performance.heardAt(i, j) != 0L) return@forEachIndexed
                         val cx = blockLeft + (note.tine + 0.5f) * laneWidth
                         drawRoundRect(
                             tineColors[note.tine],

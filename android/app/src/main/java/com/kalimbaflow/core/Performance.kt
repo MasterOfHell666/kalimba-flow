@@ -11,7 +11,8 @@ class WrongNote(val tine: Int, val time: Long)
 /**
  * Follows the player through a song by the microphone (REQUIREMENTS.md, sections 12 and 14): a
  * plucked tine is matched to the nearest note of that tine around its place in the song, a tine the
- * song doesn't have there is a wrong note. Only single notes are followed so far, not chords.
+ * song doesn't have there is a wrong note. A chord counts as played once most of its notes are
+ * heard: more than half, so both of two.
  *
  * Not thread-safe: the screen feeds it and reads it on the main thread.
  */
@@ -20,7 +21,10 @@ class Performance(loaded: LoadedSong) {
     private val tempoMap = loaded.tempoMap
     private val seconds = DoubleArray(events.size) { tempoMap.secondsAt(events[it].beat) }
 
-    /** When each event was played, in System.nanoTime(); 0 while it isn't. */
+    /** When each note of each event was heard, in System.nanoTime(); 0 while it isn't. */
+    private val heardAt = Array(events.size) { LongArray(events[it].notes.size) }
+
+    /** When each event was played (for a chord, when most of it was heard); 0 while it isn't. */
     private val playedAt = LongArray(events.size)
 
     /** The latest wrong notes, the last one last. */
@@ -35,6 +39,9 @@ class Performance(loaded: LoadedSong) {
     /** When the event was played, in System.nanoTime(), or 0. */
     fun playedAt(event: Int) = playedAt[event]
 
+    /** When note [note] of the event was heard, in System.nanoTime(), or 0. */
+    fun heardAt(event: Int, note: Int) = heardAt[event][note]
+
     /**
      * Matches a plucked tine to a note. A pluck that isn't sure (soft, or maybe another tine's
      * overtone) counts only where the song has this tine; elsewhere it is ignored.
@@ -45,18 +52,20 @@ class Performance(loaded: LoadedSong) {
         val at = tempoMap.secondsAt(pluck.beat)
         val window = WINDOW_SECONDS * tempoFactor
         var best = -1
+        var bestNote = -1
         var i = firstAtOrAfter(at - window)
         while (i < events.size && seconds[i] <= at + window) {
-            val notes = events[i].notes
-            if (playedAt[i] == 0L && notes.size == 1 && notes[0].tine == pluck.tine &&
-                (best < 0 || abs(seconds[i] - at) < abs(seconds[best] - at))
-            ) {
+            val note = events[i].notes.indexOfFirst { it.tine == pluck.tine }
+            if (note >= 0 && heardAt[i][note] == 0L && (best < 0 || abs(seconds[i] - at) < abs(seconds[best] - at))) {
                 best = i
+                bestNote = note
             }
             i++
         }
         if (best >= 0) {
-            playedAt[best] = pluck.time
+            val heard = heardAt[best]
+            heard[bestNote] = pluck.time
+            if (playedAt[best] == 0L && heard.count { it != 0L } * 2 > heard.size) playedAt[best] = pluck.time
         } else if (pluck.sure) {
             wrongNotes.addLast(WrongNote(pluck.tine, pluck.time))
             if (wrongNotes.size > MAX_WRONG) wrongNotes.removeFirst()
@@ -69,7 +78,10 @@ class Performance(loaded: LoadedSong) {
     /** Forgets what was played from [beat] on: those notes are to be played again (a loop's repeat, a jump back). */
     fun rewind(beat: Double) {
         val from = firstAtOrAfter(tempoMap.secondsAt(beat) - WINDOW_SECONDS)
-        for (i in from until events.size) playedAt[i] = 0L
+        for (i in from until events.size) {
+            playedAt[i] = 0L
+            heardAt[i].fill(0L)
+        }
         revision++
     }
 
