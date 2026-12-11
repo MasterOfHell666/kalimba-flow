@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.kalimbaflow.R
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
+import com.kalimbaflow.core.Performance
 import com.kalimbaflow.core.octaveShift
 import com.kalimbaflow.core.tineLabel
 import com.kalimbaflow.data.LaneCalibration
@@ -57,6 +58,11 @@ private val NoteTextColor = Color(0xFF15120F)
 /** How long a lane glows after its note reaches the hit line, in song seconds. */
 private const val GLOW_SECONDS = 0.3
 
+/** How long the hit strip of a tine lights up after the microphone heard it, in nanoseconds. */
+private const val HEARD_NANOS = 400_000_000L
+private val PlayedColor = Color(0xFF5BD46A)
+private val WrongColor = Color(0xFFE5484D)
+
 /**
  * Hero-mode (REQUIREMENTS.md, section 4): notes fall down lanes that lie over the real tines and
  * reach the bottom edge of the screen when the tine is to be plucked. A chord is several notes
@@ -65,6 +71,9 @@ private const val GLOW_SECONDS = 0.3
  *
  * With a loop, only its notes are drawn once the position reaches [loopFrom], the start of the
  * pause before the loop: the notes before it are not played then.
+ *
+ * While the microphone listens ([performance] is given), a note heard played leaves the field and
+ * its tine's strip lights up green; a wrong tine's strip lights up red.
  */
 @Composable
 fun HeroView(
@@ -83,6 +92,11 @@ fun HeroView(
     octaveColors: Boolean,
     /** The hit strip lights up under a falling note, brighter as it comes closer. */
     approachGlow: Boolean,
+    performance: Performance?,
+    /** Changes with [performance], to redraw. */
+    revision: State<Int>,
+    /** The screen frame's time, System.nanoTime(), while the microphone listens. */
+    clock: State<Long>,
     calibrating: Boolean,
     onCalibrationChange: (LaneCalibration) -> Unit,
     onCalibrationDone: () -> Unit,
@@ -214,10 +228,34 @@ fun HeroView(
             }
             if (calibrating) return@Canvas
 
+            if (performance != null) {
+                revision.value
+                val frameTime = clock.value
+                fun flash(tine: Int, color: Color, time: Long) {
+                    val age = frameTime - time
+                    if (age < 0 || age > HEARD_NANOS) return
+                    drawRect(
+                        color.copy(alpha = 0.8f * (1 - age.toFloat() / HEARD_NANOS)),
+                        Offset(blockLeft + tine * laneWidth, stripTop),
+                        Size(laneWidth, noteHeight),
+                    )
+                }
+                var k = firstAtOrAfter(eventSeconds, now - HEARD_SPAN).coerceAtLeast(visibleFrom)
+                while (k <= visibleTo && k < events.size && eventSeconds[k] <= now + window) {
+                    if (performance.isPlayed(k)) events[k].notes.forEach { flash(it.tine, PlayedColor, performance.playedAt(k)) }
+                    k++
+                }
+                performance.wrongNotes.forEach { flash(it.tine, WrongColor, it.time) }
+            }
+
             val pxPerSecond = hitY / window
             var i = firstAtOrAfter(eventSeconds, now - GLOW_SECONDS).coerceAtLeast(visibleFrom)
             while (i <= visibleTo && i < events.size && eventSeconds[i] <= now + window) {
                 val event = events[i]
+                if (performance?.isPlayed(i) == true) {
+                    i++
+                    continue
+                }
                 val dt = eventSeconds[i] - now
                 val y = (hitY - dt * pxPerSecond).toFloat()
                 if (dt <= 0) {
@@ -307,6 +345,9 @@ private fun Stepper(text: String, onMinus: () -> Unit, onPlus: () -> Unit) {
 
 /** The least room between a label and the edge of its note. */
 private val TEXT_PADDING = 2.dp
+
+/** Song seconds back from now where notes heard may still be lighting up: played late, at a slow tempo. */
+private const val HEARD_SPAN = 2.0
 
 private const val MIN_WIDTH_MM = 40f
 private const val MAX_WIDTH_MM = 250f

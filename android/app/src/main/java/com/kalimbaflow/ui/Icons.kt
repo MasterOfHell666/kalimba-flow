@@ -45,6 +45,15 @@ val MetronomeIcon: ImageVector = ImageVector.Builder("Metronome", 24.dp, 24.dp, 
     }
     .build()
 
+/** A microphone: the capsule, its holder and the stand. */
+val MicIcon: ImageVector = icon("Mic") {
+    moveTo(9f, 3f); horizontalLineTo(15f); verticalLineTo(13f); horizontalLineTo(9f); close()
+    moveTo(5f, 10f); horizontalLineTo(7f); verticalLineTo(12f); curveTo(7f, 14.8f, 9.2f, 17f, 12f, 17f)
+    curveTo(14.8f, 17f, 17f, 14.8f, 17f, 12f); verticalLineTo(10f); horizontalLineTo(19f); verticalLineTo(12f)
+    curveTo(19f, 15.5f, 16.4f, 18.4f, 13f, 18.9f); verticalLineTo(21f); horizontalLineTo(11f); verticalLineTo(18.9f)
+    curveTo(7.6f, 18.4f, 5f, 15.5f, 5f, 12f); close()
+}
+
 /** Kalimba tines over a two-way arrow: fitting the lanes to the tines. */
 val CalibrationIcon: ImageVector = icon("Calibration") {
     moveTo(3.2f, 8f); horizontalLineTo(4.8f); verticalLineTo(14f); horizontalLineTo(3.2f); close()

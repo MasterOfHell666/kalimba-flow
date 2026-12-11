@@ -2,6 +2,7 @@ package com.kalimbaflow.audio
 
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.os.Process
 import com.kalimbaflow.core.LoadedSong
@@ -43,6 +44,9 @@ class AudioEngine(private val bank: ToneBank) {
 
     /** Where playing from the start begins: before beat 0 when notes must first fall into view. */
     private var startBeat = 0.0
+
+    /** The song's notes are not played, the metronome is: while the microphone listens to the kalimba. */
+    private var songMuted = false
 
     private var metronomeOn = false
     private var metronomeBpm = 80.0
@@ -153,19 +157,38 @@ class AudioEngine(private val bank: ToneBank) {
         metronomeBpm = bpm.toDouble()
     }
 
+    fun setSongMuted(muted: Boolean) = synchronized(lock) { songMuted = muted }
+
     fun isPlaying(): Boolean = synchronized(lock) { playing }
 
     /** The beat being heard now. */
     fun position(): Double {
         val head = track?.playbackHeadPosition?.toLong()?.and(0xFFFFFFFFL)
-        synchronized(lock) {
-            if (head == null || marks == 0L) return beat
-            var k = marks - 1
-            val oldest = maxOf(0L, marks - MARKS)
-            while (k > oldest && markFrame[(k % MARKS).toInt()] > head) k--
-            val i = (k % MARKS).toInt()
-            return markBeat[i] + maxOf(0L, head - markFrame[i]) * markRate[i]
+        synchronized(lock) { return if (head == null) beat else beatAtFrame(head) }
+    }
+
+    /**
+     * The beat the speaker was playing (or will play) at [time], a System.nanoTime() moment close to
+     * now: where in the song a tine heard by the microphone was plucked.
+     */
+    fun beatAt(time: Long): Double {
+        val t = track ?: return synchronized(lock) { beat }
+        val stamp = AudioTimestamp()
+        val frame = if (t.getTimestamp(stamp)) {
+            stamp.framePosition + (time - stamp.nanoTime) * sampleRate / 1_000_000_000L
+        } else {
+            (t.playbackHeadPosition.toLong() and 0xFFFFFFFFL) + (time - System.nanoTime()) * sampleRate / 1_000_000_000L
         }
+        synchronized(lock) { return beatAtFrame(frame) }
+    }
+
+    private fun beatAtFrame(frame: Long): Double {
+        if (marks == 0L) return beat
+        var k = marks - 1
+        val oldest = maxOf(0L, marks - MARKS)
+        while (k > oldest && markFrame[(k % MARKS).toInt()] > frame) k--
+        val i = (k % MARKS).toInt()
+        return markBeat[i] + maxOf(0L, frame - markFrame[i]) * markRate[i]
     }
 
     private fun seekLocked(toBeat: Double) {
@@ -203,7 +226,7 @@ class AudioEngine(private val bank: ToneBank) {
             while (next <= lastEvent && events[next].beat < blockEnd) {
                 val event = events[next]
                 val offset = ((event.beat - beat) / rate).toInt().coerceIn(0, n - 1)
-                event.notes.forEach { startVoice(bank.tone(it.pitch), offset, it.tine) }
+                if (!songMuted) event.notes.forEach { startVoice(bank.tone(it.pitch), offset, it.tine) }
                 next++
             }
             if (metronomeOn) {

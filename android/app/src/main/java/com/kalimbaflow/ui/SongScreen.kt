@@ -1,6 +1,12 @@
 package com.kalimbaflow.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -46,12 +52,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -64,16 +73,20 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.kalimbaflow.KalimbaApp
 import com.kalimbaflow.R
 import com.kalimbaflow.audio.AudioEngine
+import com.kalimbaflow.audio.PluckListener
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.Song
 import com.kalimbaflow.core.PauseCut
+import com.kalimbaflow.core.Performance
+import com.kalimbaflow.core.Pluck
 import com.kalimbaflow.core.SongFormatException
 import com.kalimbaflow.core.buildTab
 import com.kalimbaflow.core.tineLabel
@@ -221,6 +234,45 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
 
     var tempoPercent by rememberSaveable { mutableIntStateOf(100) }
     LaunchedEffect(tempoPercent) { engine.setTempoFactor(tempoPercent / 100.0) }
+    val tempoFactor by rememberUpdatedState(tempoPercent / 100.0)
+
+    // The microphone (REQUIREMENTS.md, section 12): plucked tines are matched to the song's notes.
+    val context = LocalContext.current
+    var micOn by remember { mutableStateOf(false) }
+    val listener = remember(original.instrument) {
+        PluckListener(context.getSystemService(AudioManager::class.java), original.instrument.tines.map { it.pitch })
+    }
+    val performance = remember(loaded, micOn) { Performance(loaded) }
+    val revision = remember { mutableIntStateOf(0) }
+    SideEffect { listener.sensitivity = settings.micSensitivity }
+    LaunchedEffect(micOn, settings.micSongSound) { engine.setSongMuted(micOn && !settings.micSongSound) }
+    DisposableEffect(micOn, listener) {
+        if (micOn) {
+            val allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+            if (!allowed || !listener.start()) {
+                micOn = false
+                Toast.makeText(context, R.string.mic_failed, Toast.LENGTH_LONG).show()
+            }
+        }
+        onDispose { listener.stop() }
+    }
+    val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) micOn = true else Toast.makeText(context, R.string.mic_denied, Toast.LENGTH_LONG).show()
+    }
+    fun toggleMic() {
+        when {
+            micOn -> micOn = false
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> micOn = true
+            else -> askMic.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+    // No listening in the background.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) micOn = false }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     var metronomeOn by remember { mutableStateOf(false) }
     var metronomeBpm by remember { mutableIntStateOf(loaded.song.tempo[0].bpm.roundToInt().coerceIn(MIN_BPM, MAX_BPM)) }
@@ -274,14 +326,26 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
         pick = LoopPick.FIRST
     }
 
-    // The engine's clock, read once per screen frame.
+    // The engine's clock, read once per screen frame; the frame's time too while the microphone
+    // listens, for what it heard to light up for a moment.
     val position = remember { mutableDoubleStateOf(0.0) }
+    val clock = remember { mutableLongStateOf(0L) }
     var playing by remember { mutableStateOf(false) }
-    LaunchedEffect(engine) {
+    LaunchedEffect(engine, performance) {
+        var last = engine.position()
         while (true) {
-            withFrameNanos { }
-            position.doubleValue = engine.position()
+            val frame = withFrameNanos { it }
+            val now = engine.position()
+            // Back to an earlier place (a loop's repeat, a jump): its notes are to be played again.
+            if (now < last - 1e-6) performance.rewind(now)
+            last = now
+            position.doubleValue = now
             playing = engine.isPlaying()
+            listener.poll { tine ->
+                if (playing) performance.hear(Pluck(tine.tine, engine.beatAt(tine.time), tine.sure, tine.time), tempoFactor)
+            }
+            revision.intValue = performance.revision
+            if (micOn) clock.longValue = frame
         }
     }
 
@@ -351,6 +415,9 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             if (loopRange != null) {
                 IconButton(onClick = { chooseLoop() }, modifier = center) { Icon(Icons.Filled.Edit, stringResource(R.string.loop_choose)) }
             }
+            FilledIconToggleButton(checked = micOn, onCheckedChange = { toggleMic() }, modifier = center) {
+                Icon(MicIcon, stringResource(R.string.microphone))
+            }
             SingleChoiceSegmentedButtonRow(center) {
                 SegmentedButton(
                     selected = !hero,
@@ -407,6 +474,9 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
                 middleOctave = middleOctave,
                 octaveColors = settings.octaveColors,
                 approachGlow = settings.approachGlow,
+                performance = performance.takeIf { micOn },
+                revision = revision,
+                clock = clock,
                 calibrating = calibrating,
                 onCalibrationChange = { calibration = it },
                 onCalibrationDone = {
@@ -428,6 +498,9 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
                 middleOctave = middleOctave,
                 octaveColors = settings.octaveColors,
                 fontSize = settings.tabFontSize,
+                performance = performance.takeIf { micOn },
+                revision = revision,
+                clock = clock,
                 autoScroll = pick == LoopPick.NONE,
                 onNoteTap = { event ->
                     when (pick) {

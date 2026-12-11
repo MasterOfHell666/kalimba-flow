@@ -145,6 +145,27 @@ fun SettingsDialog(settings: Settings, onDismiss: () -> Unit) {
 
                 MaxPauseField(settings)
 
+                Text(stringResource(R.string.microphone), style = MaterialTheme.typography.titleLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.mic_song_sound), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    Switch(checked = settings.micSongSound, onCheckedChange = settings::updateMicSongSound)
+                }
+                Text(stringResource(R.string.mic_sensitivity), style = MaterialTheme.typography.titleMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Slider(
+                        value = settings.micSensitivity,
+                        onValueChange = { settings.updateMicSensitivity((it * 10).roundToInt() / 10f) },
+                        valueRange = 0f..1f,
+                        steps = 9,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        "${(settings.micSensitivity * 10).roundToInt()}",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(start = 16.dp),
+                    )
+                }
+
                 if (Build.VERSION.SDK_INT >= 33) LanguageChoice()
 
                 TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.ok)) }

@@ -80,4 +80,10 @@
     <string name="edits_dont_save">Не сохранять</string>
     <string name="edits_unsaved_title">Сохранить изменения?</string>
     <string name="edits_unsaved_message">Изменённые ноты этой песни ещё не сохранены.</string>
+
+    <string name="microphone">Микрофон</string>
+    <string name="mic_song_sound">Звук песни, пока слушает микрофон</string>
+    <string name="mic_sensitivity">Чувствительность микрофона</string>
+    <string name="mic_denied">Без доступа к микрофону приложение не слышит калимбу</string>
+    <string name="mic_failed">Не удалось включить микрофон</string>
 </resources>

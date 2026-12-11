@@ -82,4 +82,10 @@
     <string name="edits_dont_save">Don\'t save</string>
     <string name="edits_unsaved_title">Save the changes?</string>
     <string name="edits_unsaved_message">The notes changed in this song are not saved yet.</string>
+
+    <string name="microphone">Microphone</string>
+    <string name="mic_song_sound">Play the song while the microphone listens</string>
+    <string name="mic_sensitivity">Microphone sensitivity</string>
+    <string name="mic_denied">Without access to the microphone the app can\'t hear the kalimba</string>
+    <string name="mic_failed">The microphone can\'t be opened</string>
 </resources>

@@ -55,14 +55,24 @@ class SynthToneBank(override val sampleRate: Int) : ToneBank {
         return out
     }
 
+    /**
+     * A short beep high above the tines, starting softly: an abrupt start would sound in every
+     * band of the note recognition for a moment.
+     */
     private fun renderClick(): FloatArray {
         val sr = sampleRate.toDouble()
         val out = FloatArray((0.06 * sr).toInt())
         for (i in out.indices) {
             val t = i / sr
-            out[i] = (0.35 * sin(2 * PI * 1600 * t) * exp(-t / 0.012)).toFloat()
+            val attack = if (t < CLICK_ATTACK) 0.5 - 0.5 * cos(PI * t / CLICK_ATTACK) else 1.0
+            out[i] = (0.35 * sin(2 * PI * CLICK_HZ * t) * attack * exp(-t / 0.012)).toFloat()
         }
         return out
+    }
+
+    private companion object {
+        const val CLICK_HZ = 3000.0
+        const val CLICK_ATTACK = 0.003
     }
 
     /** A sine under [envelope]'s shape, computed incrementally instead of sin() and pow() per sample. */

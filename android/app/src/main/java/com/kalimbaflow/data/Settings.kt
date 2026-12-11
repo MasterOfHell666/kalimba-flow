@@ -51,11 +51,29 @@ class Settings(context: Context) {
     var approachGlow by mutableStateOf(prefs.getBoolean("approachGlow", true))
         private set
 
+    /** While the microphone listens, the phone plays the song too; off, it would hear itself (REQUIREMENTS.md, section 12). */
+    var micSongSound by mutableStateOf(prefs.getBoolean("micSongSound", false))
+        private set
+
+    /** 0..1: the higher, the softer a pluck the microphone hears. */
+    var micSensitivity by mutableFloatStateOf(prefs.getFloat("micSensitivity", 0.5f))
+        private set
+
     /** The order of the song list. */
     var songSort by mutableStateOf(
         prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
     )
         private set
+
+    fun updateMicSongSound(on: Boolean) {
+        micSongSound = on
+        prefs.edit().putBoolean("micSongSound", on).apply()
+    }
+
+    fun updateMicSensitivity(value: Float) {
+        micSensitivity = value
+        prefs.edit().putFloat("micSensitivity", value).apply()
+    }
 
     fun updateApproachGlow(on: Boolean) {
         approachGlow = on

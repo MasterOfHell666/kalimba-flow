@@ -46,6 +46,7 @@ import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.OCTAVE_DOWN
 import com.kalimbaflow.core.OCTAVE_UP
+import com.kalimbaflow.core.Performance
 import com.kalimbaflow.core.TabItem
 import com.kalimbaflow.core.octaveShift
 import com.kalimbaflow.core.tineLabel
@@ -53,6 +54,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 private val HighlightColor = Color(0xFF8A5A1E)
 private val LoopColor = Color(0xFF4FA3E0)
+private val PlayedColor = Color(0xFF5BD46A)
+private val WrongColor = Color(0xFFE5484D)
+
+/** How long the highlight stays red after a wrong note, in nanoseconds. */
+private const val WRONG_NANOS = 400_000_000L
 private const val EPS = 1e-6
 
 /**
@@ -70,12 +76,17 @@ private class MeasureText(
     val loopTo: Int,
     val picked: Int,
     val isNote: BooleanArray,
+    /** The song event of each item, -1 for a dash. */
+    val events: IntArray,
 )
 
 /**
  * The tab (REQUIREMENTS.md, section 5): measures flow into lines, the rhythm is the spacing of
  * notes and dashes, as in the converter's text. The item being heard is filled (a whole chord,
  * brackets included), and the view scrolls to keep it in the upper part of the screen.
+ *
+ * While the microphone listens ([performance] is given), the notes heard played turn green, and
+ * the highlight turns red for a moment on a wrong note.
  *
  * Each measure is one Text: a composable per note made opening a long song visibly slow.
  */
@@ -93,6 +104,11 @@ fun TabView(
     middleOctave: Int,
     octaveColors: Boolean,
     fontSize: Float,
+    performance: Performance?,
+    /** Changes with [performance], to redraw. */
+    revision: State<Int>,
+    /** The screen frame's time, System.nanoTime(), while the microphone listens. */
+    clock: State<Long>,
     /** While a loop is being chosen the tab doesn't scroll by itself: the user is looking for a note in it. */
     autoScroll: Boolean,
     onNoteTap: (event: Int) -> Unit,
@@ -117,6 +133,7 @@ fun TabView(
             val starts = IntArray(items.size)
             val ends = IntArray(items.size)
             val isNote = BooleanArray(items.size) { items[it].isNote }
+            val itemEvents = IntArray(items.size) { if (items[it].isNote) items[it].event else -1 }
             var loopFrom = -1
             var loopTo = -1
             var picked = -1
@@ -138,7 +155,7 @@ fun TabView(
                 }
                 if (m < measures.lastIndex) withStyle(SpanStyle(color = dashColor)) { append("| ") }
             }
-            MeasureText(text, firstItem, starts, ends, loopFrom, loopTo, picked, isNote).also { firstItem += items.size }
+            MeasureText(text, firstItem, starts, ends, loopFrom, loopTo, picked, isNote, itemEvents).also { firstItem += items.size }
         }
     }
 
@@ -172,7 +189,7 @@ fun TabView(
         ) {
             texts.forEachIndexed { m, measure ->
                 MeasureView(
-                    measure, current, style, defaultColor, loopOn, pickColor,
+                    measure, current, style, defaultColor, loopOn, pickColor, performance, revision, clock,
                     onTap = { k -> onNoteTap(measures[m][k].event) },
                     onLongPress = { k -> onNoteLongPress(measures[m][k].event) },
                     modifier = Modifier.onGloballyPositioned { measureTops[m] = it.positionInParent().y })
@@ -189,6 +206,9 @@ private fun MeasureView(
     color: Color,
     loopOn: Boolean,
     pickColor: Color,
+    performance: Performance?,
+    revision: State<Int>,
+    clock: State<Long>,
     onTap: (item: Int) -> Unit,
     onLongPress: (item: Int) -> Unit,
     modifier: Modifier,
@@ -211,8 +231,19 @@ private fun MeasureView(
                 }
                 if (measure.loopFrom >= 0) fill(measure.loopFrom, measure.loopTo, LoopColor.copy(alpha = if (loopOn) 0.3f else 0.12f))
                 if (measure.picked >= 0) fill(measure.starts[measure.picked], measure.ends[measure.picked], pickColor.copy(alpha = 0.45f))
+                if (performance != null) {
+                    revision.value
+                    for (j in measure.events.indices) {
+                        val e = measure.events[j]
+                        if (e >= 0 && performance.isPlayed(e)) fill(measure.starts[j], measure.ends[j], PlayedColor.copy(alpha = 0.35f))
+                    }
+                }
                 val k = current.value - measure.firstItem
-                if (k >= 0 && k < measure.starts.size) fill(measure.starts[k], measure.ends[k], HighlightColor, 2.dp.toPx())
+                if (k >= 0 && k < measure.starts.size) {
+                    // Only the measure being played follows the clock.
+                    val wrong = performance?.wrongNotes?.lastOrNull()?.let { clock.value - it.time < WRONG_NANOS } == true
+                    fill(measure.starts[k], measure.ends[k], if (wrong) WrongColor else HighlightColor, 2.dp.toPx())
+                }
             }
             .pointerInput(measure) {
                 // The note nearest to the finger, if it is within a character of it: a note can be
