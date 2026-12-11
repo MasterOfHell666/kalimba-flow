@@ -95,8 +95,10 @@ import com.kalimbaflow.core.Performance
 import com.kalimbaflow.core.Pluck
 import com.kalimbaflow.core.Score
 import com.kalimbaflow.core.SongFormatException
+import com.kalimbaflow.core.SongNote
 import com.kalimbaflow.core.buildTab
 import com.kalimbaflow.core.tineLabel
+import com.kalimbaflow.core.withNoteAdded
 import com.kalimbaflow.core.withNoteChanged
 import com.kalimbaflow.core.withPausesCut
 import kotlinx.coroutines.Dispatchers
@@ -308,6 +310,7 @@ private fun SongPlayer(
     var editMetronome by remember { mutableStateOf(false) }
     var editTempo by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Int?>(null) } // the event whose note is being changed
+    var adding by remember { mutableStateOf<Double?>(null) } // the beat of the pause a note is being put in
     LaunchedEffect(metronomeOn, metronomeBpm, settings.metronomeSync) { engine.setMetronome(metronomeOn, metronomeBpm, settings.metronomeSync) }
     val clickGrid = remember(original, pauseCut) { ClickGrid.of(original.song, pauseCut) }
     LaunchedEffect(engine, clickGrid) { engine.setClickGrid(clickGrid) }
@@ -554,35 +557,65 @@ private fun SongPlayer(
                         LoopPick.NONE -> engine.seek(events[event].beat)
                     }
                 },
-                onNoteLongPress = { event -> if (pick == LoopPick.NONE) editing = event },
+                onLongPress = { item ->
+                    if (pick == LoopPick.NONE) {
+                        if (item.isNote) editing = item.event else adding = item.originalBeat
+                    }
+                },
                 modifier = Modifier.weight(1f),
             )
         }
     }
 
     editing?.let { event ->
+        fun change(note: Int, tine: Int?) {
+            val edited = original.song.withNoteChanged(original.instrument, event, note, tine)
+            loop = loopRange?.let { range ->
+                if (edited.events.size < events.size) {
+                    // The event is gone: the loop's notes after it move up by one.
+                    val first = if (event < range.first) range.first - 1 else range.first
+                    val last = if (event <= range.last) range.last - 1 else range.last
+                    if (last >= first) edited to first..last else null
+                } else {
+                    edited to range
+                }
+            }
+            editing = null
+            onEdit(edited)
+        }
         NoteEditDialog(
             loaded = original,
-            event = event,
+            notes = original.song.events[event].notes,
             labelMode = settings.labelMode,
             lang = lang,
             middleOctave = middleOctave,
-            onChange = { note, tine ->
-                val edited = original.song.withNoteChanged(original.instrument, event, note, tine)
+            onPick = { note, tine -> change(note, tine) },
+            onRemove = { note -> change(note, null) },
+            onDismiss = { editing = null },
+        )
+    }
+
+    adding?.let { beat ->
+        NoteEditDialog(
+            loaded = original,
+            notes = emptyList(),
+            labelMode = settings.labelMode,
+            lang = lang,
+            middleOctave = middleOctave,
+            onPick = { _, tine ->
+                val edited = original.song.withNoteAdded(original.instrument, beat, tine)
+                // The loop's notes after the new one move on by one; a note put among them joins the loop.
+                val at = original.song.events.count { it.beat < beat }
                 loop = loopRange?.let { range ->
-                    if (edited.events.size < events.size) {
-                        // The event is gone: the loop's notes after it move up by one.
-                        val first = if (event < range.first) range.first - 1 else range.first
-                        val last = if (event <= range.last) range.last - 1 else range.last
-                        if (last >= first) edited to first..last else null
-                    } else {
-                        edited to range
-                    }
+                    val first = if (at <= range.first) range.first + 1 else range.first
+                    val last = if (at <= range.last) range.last + 1 else range.last
+                    edited to first..last
                 }
-                editing = null
+                adding = null
                 onEdit(edited)
             },
-            onDismiss = { editing = null },
+            onRemove = null,
+            onDismiss = { adding = null },
         )
     }
 
@@ -762,29 +795,31 @@ private const val MIN_FOR_OFFSET = 8
 private const val MIN_OFFSET_MS = 15
 
 /**
- * Changes a note of the tab: to another tine, or to nothing. In a chord, the note to change is
- * chosen first; the tines already in the chord can't be chosen.
+ * Changes a note of the tab: to another tine, or to nothing ([onRemove]). In a chord, the note to
+ * change is chosen first; the tines already in the chord can't be chosen. Without [notes], picks
+ * the tine of a new note.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun NoteEditDialog(
     loaded: LoadedSong,
-    event: Int,
+    notes: List<SongNote>,
     labelMode: LabelMode,
     lang: String,
     middleOctave: Int,
-    onChange: (note: Int, tine: Int?) -> Unit,
+    onPick: (note: Int, tine: Int) -> Unit,
+    onRemove: ((note: Int) -> Unit)?,
     onDismiss: () -> Unit,
 ) {
-    val notes = loaded.song.events[event].notes
+    val adding = notes.isEmpty()
     val tines = loaded.instrument.tines
     // A tab can't do without labels: without them, digits.
     val mode = if (labelMode == LabelMode.NONE) LabelMode.DIGITS else labelMode
     fun label(tine: Int) = tineLabel(tines[tine], mode, lang, middleOctave)
-    var note by remember(event) { mutableIntStateOf(0) }
+    var note by remember(notes) { mutableIntStateOf(0) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.note_edit_title)) },
+        title = { Text(stringResource(if (adding) R.string.note_add_title else R.string.note_edit_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (notes.size > 1) {
@@ -795,13 +830,13 @@ private fun NoteEditDialog(
                         }
                     }
                 }
-                Text(stringResource(R.string.note_edit_hint))
+                Text(stringResource(if (adding) R.string.note_add_hint else R.string.note_edit_hint))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     // Low to high, as notes are read.
                     tines.sortedBy { it.pitch }.forEach { tine ->
-                        val current = tine.index == notes[note].tine
+                        val current = tine.index == notes.getOrNull(note)?.tine
                         val inChord = !current && notes.any { it.tine == tine.index }
-                        val onClick = { if (!current) onChange(note, tine.index) else onDismiss() }
+                        val onClick = { if (!current) onPick(note, tine.index) else onDismiss() }
                         if (current) {
                             Button(onClick = onClick, contentPadding = TineButtonPadding) { Text(label(tine.index)) }
                         } else {
@@ -813,7 +848,7 @@ private fun NoteEditDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onChange(note, null) }) { Text(stringResource(R.string.note_remove)) } },
+        confirmButton = { onRemove?.let { TextButton(onClick = { it(note) }) { Text(stringResource(R.string.note_remove)) } } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

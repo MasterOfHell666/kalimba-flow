@@ -77,6 +77,8 @@
     <string name="note_edit_chord">Which note of the chord:</string>
     <string name="note_edit_hint">Tap the tine to play instead:</string>
     <string name="note_remove">Remove the note</string>
+    <string name="note_add_title">Add a note</string>
+    <string name="note_add_hint">Tap the tine to play here:</string>
     <string name="note_save_failed">The song was not saved: %1$s</string>
     <string name="edits_discard">Discard the changes</string>
     <string name="edits_save">Save</string>

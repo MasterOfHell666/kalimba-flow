@@ -31,9 +31,16 @@ fun tineLabel(tine: Tine, mode: LabelMode, lang: String, middleOctave: Int): Str
  * A note (or chord) or a dash of the tab.
  * [event] indexes song.events for notes and is -1 for dashes; [beat] is where the item starts,
  * so dashes are highlighted during playback too. [joinNext]: the next note is closer than an eighth,
- * no space between them.
+ * no space between them. [originalBeat] is where the item is in the song's file: [beat] moves when
+ * pauses are cut, it doesn't.
  */
-data class TabItem(val event: Int, val text: String, val beat: Double, val joinNext: Boolean = false) {
+data class TabItem(
+    val event: Int,
+    val text: String,
+    val beat: Double,
+    val joinNext: Boolean = false,
+    val originalBeat: Double = beat,
+) {
     val isNote: Boolean get() = event >= 0
 }
 

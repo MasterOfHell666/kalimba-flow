@@ -86,6 +86,8 @@ private class MeasureText(
  * While the microphone listens ([performance] is given), the notes graded take the color of their
  * grade (green when played in waiting mode), and the highlight turns red for a moment on a wrong note.
  *
+ * A tap reaches notes only; a long press reaches dashes too, to put a note in a pause.
+ *
  * Each measure is one Text: a composable per note made opening a long song visibly slow.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -110,7 +112,7 @@ fun TabView(
     /** While a loop is being chosen the tab doesn't scroll by itself: the user is looking for a note in it. */
     autoScroll: Boolean,
     onNoteTap: (event: Int) -> Unit,
-    onNoteLongPress: (event: Int) -> Unit,
+    onLongPress: (item: TabItem) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val events = loaded.song.events
@@ -189,7 +191,7 @@ fun TabView(
                 MeasureView(
                     measure, current, style, defaultColor, loopOn, pickColor, performance, revision, clock,
                     onTap = { k -> onNoteTap(measures[m][k].event) },
-                    onLongPress = { k -> onNoteLongPress(measures[m][k].event) },
+                    onLongPress = { k -> onLongPress(measures[m][k]) },
                     modifier = Modifier.onGloballyPositioned { measureTops[m] = it.positionInParent().y })
             }
         }
@@ -247,16 +249,17 @@ private fun MeasureView(
                 }
             }
             .pointerInput(measure) {
-                // The note nearest to the finger, if it is within a character of it: a note can be
-                // a single narrow character, and the offset under a finger is a cursor position,
-                // which on the right half of a character already belongs to the next item.
-                fun noteAt(position: Offset): Int? {
+                // The note (or, with [dashes], the item) nearest to the finger, if it is within a
+                // character of it: a note can be a single narrow character, and the offset under
+                // a finger is a cursor position, which on the right half of a character already
+                // belongs to the next item.
+                fun itemAt(position: Offset, dashes: Boolean): Int? {
                     val l = layout ?: return null
                     val reach = l.getBoundingBox(0).width
                     var best: Int? = null
                     var bestDistance = Float.MAX_VALUE
                     for (k in measure.starts.indices) {
-                        if (!measure.isNote[k]) continue
+                        if (!dashes && !measure.isNote[k]) continue
                         val left = l.getBoundingBox(measure.starts[k]).left
                         val right = l.getBoundingBox(measure.ends[k] - 1).right
                         val distance = maxOf(left - position.x, position.x - right, 0f)
@@ -268,8 +271,8 @@ private fun MeasureView(
                     return best?.takeIf { bestDistance <= reach }
                 }
                 detectTapGestures(
-                    onTap = { position -> noteAt(position)?.let(onTap) },
-                    onLongPress = { position -> noteAt(position)?.let(onLongPress) },
+                    onTap = { position -> itemAt(position, dashes = false)?.let(onTap) },
+                    onLongPress = { position -> itemAt(position, dashes = true)?.let(onLongPress) },
                 )
             },
     )

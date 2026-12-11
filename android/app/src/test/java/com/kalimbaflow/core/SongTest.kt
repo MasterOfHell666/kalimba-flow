@@ -102,6 +102,20 @@ class SongTest {
     }
 
     @Test
+    fun notesAreAddedInPauses() {
+        val loaded = parseSong(example(), catalog)
+        // A low A in the first dash lasts until the next note.
+        val first = loaded.song.withNoteAdded(loaded.instrument, beat = 0.5, tine = 11)
+        assertEquals(SongEvent(0.5, 0.5, listOf(SongNote(11, 57))), first.events[1])
+        // After the last note it lasts until the end of the song, which stays where it was.
+        val last = first.withNoteAdded(loaded.instrument, beat = 14.0, tine = 11)
+        assertEquals(loaded.song.endBeat, last.endBeat, 1e-9)
+        val reread = parseSong(last.toJson(), catalog)
+        assertEquals(last, reread.song)
+        assertEquals("(1 3 5) 6, 1 - 5 - 5 - | 6 - 6 - 5 - - - | 4 4 3 - 21 - 6, - | 2’ - - - 6, - - -\n", tabText(digits(reread)))
+    }
+
+    @Test
     fun tempoMapConvertsBeatsToSeconds() {
         val map = TempoMap(listOf(TempoChange(0.0, 60.0), TempoChange(4.0, 120.0)))
         assertEquals(4.0, map.secondsAt(4.0), 1e-9)

@@ -144,6 +144,18 @@ fun Song.withNoteChanged(instrument: Instrument, event: Int, note: Int, tine: In
     return copy(events = newEvents)
 }
 
+/**
+ * The song with a note of [tine] added at [beat], where the tab has a pause. It lasts until the
+ * next note; after the last one, until the end of the song, at least an eighth.
+ */
+fun Song.withNoteAdded(instrument: Instrument, beat: Double, tine: Int): Song {
+    val at = events.count { it.beat < beat }
+    val end = events.getOrNull(at)?.beat ?: maxOf(endBeat, beat + 0.5)
+    val newEvents = events.toMutableList()
+    newEvents.add(at, SongEvent(beat, end - beat, listOf(SongNote(tine, instrument.tines[tine].pitch))))
+    return copy(events = newEvents)
+}
+
 private val writer = Json { prettyPrint = true }
 
 /** The song as a file of SONG_FORMAT.md; fields left at their defaults are not written. */

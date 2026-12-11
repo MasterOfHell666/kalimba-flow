@@ -75,6 +75,8 @@
     <string name="note_edit_chord">Какую ноту аккорда:</string>
     <string name="note_edit_hint">Выберите язычок, на который заменить ноту:</string>
     <string name="note_remove">Убрать ноту</string>
+    <string name="note_add_title">Добавить ноту</string>
+    <string name="note_add_hint">Выберите язычок для новой ноты:</string>
     <string name="note_save_failed">Песня не сохранена: %1$s</string>
     <string name="edits_discard">Отменить изменения</string>
     <string name="edits_save">Сохранить</string>
