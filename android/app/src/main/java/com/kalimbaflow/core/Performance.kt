@@ -17,6 +17,10 @@ class Score {
     var wrongNotes = 0
         internal set
 
+    /** Notes (a chord as one) played in waiting mode, where nothing is graded. */
+    var awaitedPlayed = 0
+        internal set
+
     /** Sum of how much the played notes were off, in real seconds: later is positive. */
     internal var offsetSum = 0.0
 
@@ -34,7 +38,8 @@ class Score {
  * plucked tine is matched to the nearest note of that tine around its place in the song, a tine the
  * song doesn't have there is a wrong note. A chord counts as played once most of its notes are
  * heard: more than half, so both of two. A note played is graded exact, early or late by how far
- * from its time it was played; one not played by the end of the tolerance is missed.
+ * from its time it was played; one not played by the end of the tolerance is missed. In waiting
+ * mode the song stops at each note until it is played: see [hearAwaited].
  *
  * [latency] (real seconds) is taken off every pluck: what the microphone, the screen and the player
  * together add to it.
@@ -126,13 +131,42 @@ class Performance(loaded: LoadedSong, private val latency: Double = 0.0) {
                 score.offsetSum += offset
             }
         } else if (pluck.sure) {
-            wrongNotes.addLast(WrongNote(pluck.tine, pluck.time))
-            if (wrongNotes.size > MAX_WRONG) wrongNotes.removeFirst()
-            score.wrongNotes++
+            addWrong(pluck)
+            return
         } else {
             return
         }
         revision++
+    }
+
+    private fun addWrong(pluck: Pluck) {
+        wrongNotes.addLast(WrongNote(pluck.tine, pluck.time))
+        if (wrongNotes.size > MAX_WRONG) wrongNotes.removeFirst()
+        score.wrongNotes++
+        revision++
+    }
+
+    /**
+     * Waiting mode: matches a pluck to the event the song waits for, [event] (-1: none). The
+     * event's tines count from a moment before its time, as it is about to stop there; other
+     * tines are wrong notes. Returns true when the event has just been played: the song may go on.
+     */
+    fun hearAwaited(pluck: Pluck, event: Int, tempoFactor: Double): Boolean {
+        if (event < 0) return false
+        val at = tempoMap.secondsAt(pluck.beat) - latency * tempoFactor
+        val note = events[event].notes.indexOfFirst { it.tine == pluck.tine }
+        if (note < 0) {
+            if (pluck.sure) addWrong(pluck)
+            return false
+        }
+        val heard = heardAt[event]
+        if (at < seconds[event] - WINDOW * tempoFactor || heard[note] != 0L) return false
+        heard[note] = pluck.time
+        revision++
+        if (playedAt[event] != 0L || heard.count { it != 0L } * 2 <= heard.size) return false
+        playedAt[event] = pluck.time
+        score.awaitedPlayed++
+        return true
     }
 
     /** Grades as missed the notes whose time to be played has passed at [beat]; [time] is now, System.nanoTime(). */

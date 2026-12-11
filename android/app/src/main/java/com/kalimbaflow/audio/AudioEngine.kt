@@ -45,6 +45,13 @@ class AudioEngine(private val bank: ToneBank) {
     /** Where playing from the start begins: before beat 0 when notes must first fall into view. */
     private var startBeat = 0.0
 
+    /**
+     * Waiting mode (REQUIREMENTS.md, section 14): the song stops at each note until it is played,
+     * that is until [release] lets it through. Events up to [releasedThrough] may pass.
+     */
+    private var waiting = false
+    private var releasedThrough = -1
+
     /** Seeks so far, and the last one: its beat and the first frame written after it. */
     private var seeks = 0L
     private var seekBeat = 0.0
@@ -67,6 +74,7 @@ class AudioEngine(private val bank: ToneBank) {
     private val markFrame = LongArray(MARKS)
     private val markBeat = DoubleArray(MARKS)
     private val markRate = DoubleArray(MARKS)
+    private val markEnd = DoubleArray(MARKS) // where the block stopped: short of its end when the song waits for a note
     private var marks = 0L
     private var framesWritten = 0L
 
@@ -164,6 +172,21 @@ class AudioEngine(private val bank: ToneBank) {
 
     fun setSongMuted(muted: Boolean) = synchronized(lock) { songMuted = muted }
 
+    fun setWaiting(on: Boolean) = synchronized(lock) {
+        // Switched on: the next note is awaited, not those before the present place.
+        if (on && !waiting) releasedThrough = next - 1
+        waiting = on
+    }
+
+    /** In waiting mode, the event the song waits for (or will, once it gets there); -1 otherwise. */
+    fun awaitedEvent(): Int = synchronized(lock) {
+        val last = if (loopFirst >= 0) loopLast else events.lastIndex
+        if (waiting && releasedThrough + 1 <= last) releasedThrough + 1 else -1
+    }
+
+    /** Lets the song go on through event [event]: it was played. */
+    fun release(event: Int) = synchronized(lock) { releasedThrough = maxOf(releasedThrough, event) }
+
     fun isPlaying(): Boolean = synchronized(lock) { playing }
 
     /** Whether the song has played to its end (not a loop, which has none). */
@@ -208,7 +231,7 @@ class AudioEngine(private val bank: ToneBank) {
         val oldest = maxOf(0L, marks - MARKS)
         while (k > oldest && markFrame[(k % MARKS).toInt()] > frame) k--
         val i = (k % MARKS).toInt()
-        return markBeat[i] + maxOf(0L, frame - markFrame[i]) * markRate[i]
+        return minOf(markBeat[i] + maxOf(0L, frame - markFrame[i]) * markRate[i], markEnd[i])
     }
 
     private fun seekLocked(toBeat: Double) {
@@ -219,6 +242,7 @@ class AudioEngine(private val bank: ToneBank) {
         next = events.indexOfFirst { it.beat >= toBeat - EPS }.let { if (it < 0) events.size else it }
         // In the pause before a loop repeat the notes preceding the loop stay silent.
         if (loopFirst >= 0 && toBeat < loopStartBeat && toBeat >= loopStartBeat - loopGap - EPS) next = loopFirst
+        releasedThrough = next - 1
     }
 
     private fun renderLoop(audioTrack: AudioTrack) {
@@ -241,11 +265,16 @@ class AudioEngine(private val bank: ToneBank) {
         markFrame[m] = framesWritten
         markBeat[m] = beat
         markRate[m] = rate
+        markEnd[m] = beat
         marks++
 
         if (playing) {
-            val blockEnd = beat + n * rate
+            var blockEnd = beat + n * rate
             val lastEvent = if (looping) loopLast else events.lastIndex
+            // Waiting for a note: the song goes up to it and stays there.
+            if (waiting && next <= lastEvent && next > releasedThrough && events[next].beat < blockEnd) {
+                blockEnd = maxOf(beat, events[next].beat)
+            }
             while (next <= lastEvent && events[next].beat < blockEnd) {
                 val event = events[next]
                 val offset = ((event.beat - beat) / rate).toInt().coerceIn(0, n - 1)
@@ -260,6 +289,7 @@ class AudioEngine(private val bank: ToneBank) {
                 metronomeNextFrame -= n
             }
             beat = blockEnd
+            markEnd[m] = blockEnd
             if (!looping && beat >= endBeat) {
                 beat = endBeat
                 playing = false

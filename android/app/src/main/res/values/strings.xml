@@ -102,4 +102,7 @@
     <string name="score_reset">Start over</string>
     <string name="mic_latency">Microphone latency correction: %1$d ms</string>
     <string name="mic_latency_hint">Taken off every note heard. The score suggests it after a song.</string>
+    <string name="mode_waiting">Wait for me</string>
+    <string name="score_played">Notes played</string>
+    <string name="score_short_waiting" translatable="false">✓%1$d ✗%2$d</string>
 </resources>

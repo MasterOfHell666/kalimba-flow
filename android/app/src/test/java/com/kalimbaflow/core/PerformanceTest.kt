@@ -144,4 +144,22 @@ class PerformanceTest {
         assertEquals(Grade.EXACT, p.grade(0))
         assertEquals(0.05, p.score.meanOffset, 1e-9)
     }
+
+    @Test
+    fun waitingModeTakesOnlyTheAwaitedNote() {
+        val p = Performance(song(listOf("C4"), listOf("D4", "F4", "A4")))
+        // Too early for it, still falling: neither played nor wrong.
+        assertFalse(p.hearAwaited(pluck("C4", -0.5), 0, 1.0))
+        assertEquals(0, p.score.wrongNotes)
+        assertFalse(p.hearAwaited(pluck("E4", 0.0), 0, 1.0))
+        assertEquals(1, p.score.wrongNotes)
+        assertTrue(p.hearAwaited(pluck("C4", 0.0), 0, 1.0))
+        assertTrue(p.isPlayed(0))
+        // The song stands at the chord: most of it lets it go on.
+        assertFalse(p.hearAwaited(pluck("D4", 1.0), 1, 1.0))
+        assertFalse(p.hearAwaited(pluck("D4", 1.0), 1, 1.0))
+        assertTrue(p.hearAwaited(pluck("A4", 1.0), 1, 1.0))
+        assertEquals(2, p.score.awaitedPlayed)
+        assertEquals(0, p.score.judged)
+    }
 }

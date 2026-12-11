@@ -99,4 +99,6 @@
     <string name="score_reset">Сначала</string>
     <string name="mic_latency">Поправка на задержку микрофона: %1$d мс</string>
     <string name="mic_latency_hint">Вычитается из каждой услышанной ноты. Результат песни подскажет её.</string>
+    <string name="mode_waiting">Ожидание</string>
+    <string name="score_played">Сыграно нот</string>
 </resources>

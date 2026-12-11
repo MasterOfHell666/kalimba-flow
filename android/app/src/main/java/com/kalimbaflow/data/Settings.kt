@@ -66,6 +66,10 @@ class Settings(context: Context) {
     var micLatencyMs by mutableIntStateOf(prefs.getInt("micLatencyMs", 0))
         private set
 
+    /** With the microphone on, the song waits at each note until it is played (REQUIREMENTS.md, section 14). */
+    var practiceWaiting by mutableStateOf(prefs.getBoolean("practiceWaiting", false))
+        private set
+
     /** The order of the song list. */
     var songSort by mutableStateOf(
         prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
@@ -85,6 +89,11 @@ class Settings(context: Context) {
     fun updateMicLatency(ms: Int) {
         micLatencyMs = ms
         prefs.edit().putInt("micLatencyMs", ms).apply()
+    }
+
+    fun updatePracticeWaiting(on: Boolean) {
+        practiceWaiting = on
+        prefs.edit().putBoolean("practiceWaiting", on).apply()
     }
 
     fun updateApproachGlow(on: Boolean) {

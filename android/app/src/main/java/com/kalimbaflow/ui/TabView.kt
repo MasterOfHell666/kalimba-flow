@@ -84,7 +84,7 @@ private class MeasureText(
  * brackets included), and the view scrolls to keep it in the upper part of the screen.
  *
  * While the microphone listens ([performance] is given), the notes graded take the color of their
- * grade, and the highlight turns red for a moment on a wrong note.
+ * grade (green when played in waiting mode), and the highlight turns red for a moment on a wrong note.
  *
  * Each measure is one Text: a composable per note made opening a long song visibly slow.
  */
@@ -233,8 +233,10 @@ private fun MeasureView(
                     revision.value
                     for (j in measure.events.indices) {
                         val e = measure.events[j]
-                        val grade = if (e >= 0) performance.grade(e) else null
-                        if (grade != null) fill(measure.starts[j], measure.ends[j], gradeColor(grade).copy(alpha = 0.35f))
+                        if (e < 0) continue
+                        // Waiting mode grades nothing: a note played is just played.
+                        val color = performance.grade(e)?.let(::gradeColor) ?: PlayedColor.takeIf { performance.isPlayed(e) } ?: continue
+                        fill(measure.starts[j], measure.ends[j], color.copy(alpha = 0.35f))
                     }
                 }
                 val k = current.value - measure.firstItem

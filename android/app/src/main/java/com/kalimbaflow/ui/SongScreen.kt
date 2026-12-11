@@ -249,6 +249,9 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     val revision = remember { mutableIntStateOf(0) }
     SideEffect { listener.sensitivity = settings.micSensitivity }
     LaunchedEffect(micOn, settings.micSongSound) { engine.setSongMuted(micOn && !settings.micSongSound) }
+    val waitMode = micOn && settings.practiceWaiting
+    LaunchedEffect(waitMode) { engine.setWaiting(waitMode) }
+    val waiting by rememberUpdatedState(waitMode)
     DisposableEffect(micOn, listener) {
         if (micOn) {
             val allowed = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -349,9 +352,16 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             val wasPlaying = playing
             playing = engine.isPlaying()
             listener.poll { tine ->
-                if (playing) performance.hear(Pluck(tine.tine, engine.beatAt(tine.time), tine.sure, tine.time), tempoFactor)
+                if (!playing) return@poll
+                val pluck = Pluck(tine.tine, engine.beatAt(tine.time), tine.sure, tine.time)
+                if (waiting) {
+                    val awaited = engine.awaitedEvent()
+                    if (performance.hearAwaited(pluck, awaited, tempoFactor)) engine.release(awaited)
+                } else {
+                    performance.hear(pluck, tempoFactor)
+                }
             }
-            if (playing) performance.advance(now, tempoFactor, frame)
+            if (playing && !waiting) performance.advance(now, tempoFactor, frame)
             // Played to the end: the notes left are missed, and the score comes up.
             if (wasPlaying && !playing && micOn && engine.isAtEnd()) {
                 performance.advance(Double.MAX_VALUE, tempoFactor, frame)
@@ -432,7 +442,15 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             FilledIconToggleButton(checked = micOn, onCheckedChange = { toggleMic() }, modifier = center) {
                 Icon(MicIcon, stringResource(R.string.microphone))
             }
-            if (micOn) ScoreButton(performance, revision, onClick = { showScore = true }, modifier = center)
+            if (micOn) {
+                ScoreButton(performance, revision, waitMode, onClick = { showScore = true }, modifier = center)
+                FilterChip(
+                    selected = waitMode,
+                    onClick = { settings.updatePracticeWaiting(!settings.practiceWaiting) },
+                    label = { Text(stringResource(R.string.mode_waiting)) },
+                    modifier = center,
+                )
+            }
             SingleChoiceSegmentedButtonRow(center) {
                 SegmentedButton(
                     selected = !hero,
@@ -568,6 +586,7 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     if (showScore) {
         ScoreDialog(
             score = performance.score,
+            waiting = waitMode,
             onApplyOffset = { ms ->
                 settings.updateMicLatency((settings.micLatencyMs + ms).coerceIn(MIN_LATENCY, MAX_LATENCY))
                 showScore = false
@@ -612,11 +631,24 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
 
 /** The notes played out of those judged so far; recomposed alone as they change. */
 @Composable
-private fun ScoreButton(performance: Performance, revision: androidx.compose.runtime.State<Int>, onClick: () -> Unit, modifier: Modifier) {
+private fun ScoreButton(
+    performance: Performance,
+    revision: androidx.compose.runtime.State<Int>,
+    waiting: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+) {
     revision.value
     val score = performance.score
     TextButton(onClick = onClick, modifier = modifier) {
-        Text(stringResource(R.string.score_short, score.played, score.judged), style = MaterialTheme.typography.titleMedium)
+        Text(
+            if (waiting) {
+                stringResource(R.string.score_short_waiting, score.awaitedPlayed, score.wrongNotes)
+            } else {
+                stringResource(R.string.score_short, score.played, score.judged)
+            },
+            style = MaterialTheme.typography.titleMedium,
+        )
     }
 }
 
@@ -625,27 +657,32 @@ private fun ScoreButton(performance: Performance, revision: androidx.compose.run
  * can be taken off later plucks: the microphone's and the player's latency.
  */
 @Composable
-private fun ScoreDialog(score: Score, onApplyOffset: (ms: Int) -> Unit, onReset: () -> Unit, onDismiss: () -> Unit) {
+private fun ScoreDialog(score: Score, waiting: Boolean, onApplyOffset: (ms: Int) -> Unit, onReset: () -> Unit, onDismiss: () -> Unit) {
     val offsetMs = (score.meanOffset * 1000).roundToInt()
-    val showOffset = score.played >= MIN_FOR_OFFSET && abs(offsetMs) >= MIN_OFFSET_MS
+    val showOffset = !waiting && score.played >= MIN_FOR_OFFSET && abs(offsetMs) >= MIN_OFFSET_MS
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.score_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (score.judged > 0) {
+                if (score.judged > 0 && !waiting) {
                     Text(
                         stringResource(R.string.score_accuracy, score.played * 100 / score.judged),
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
-                listOf(
-                    R.string.grade_exact to score[Grade.EXACT],
-                    R.string.grade_early to score[Grade.EARLY],
-                    R.string.grade_late to score[Grade.LATE],
-                    R.string.grade_missed to score[Grade.MISSED],
-                    R.string.score_wrong to score.wrongNotes,
-                ).forEach { (label, n) ->
+                // Waiting mode grades nothing: what was played, and the wrong notes.
+                val rows = if (waiting) {
+                    listOf(R.string.score_played to score.awaitedPlayed)
+                } else {
+                    listOf(
+                        R.string.grade_exact to score[Grade.EXACT],
+                        R.string.grade_early to score[Grade.EARLY],
+                        R.string.grade_late to score[Grade.LATE],
+                        R.string.grade_missed to score[Grade.MISSED],
+                    )
+                }
+                (rows + (R.string.score_wrong to score.wrongNotes)).forEach { (label, n) ->
                     Row(Modifier.fillMaxWidth()) {
                         Text(stringResource(label), modifier = Modifier.weight(1f))
                         Text("$n", style = MaterialTheme.typography.titleMedium)
