@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kalimba-flow-song-v1",
+  "title": "Kalimba Flow song, format version 1 (see SONG_FORMAT.md)",
+  "type": "object",
+  "required": ["format", "version", "title", "instrument", "tuning", "timeSignature", "tempo", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "kalimba-flow-song" },
+    "version": { "const": 1 },
+    "title": { "type": "string" },
+    "artist": { "type": "string" },
+    "instrument": { "type": "string", "description": "Instrument id from instruments.json" },
+    "tuning": { "type": "string", "description": "Tuning id from instruments.json" },
+    "timeSignature": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "integer", "minimum": 1 },
+        { "enum": [1, 2, 4, 8, 16, 32] }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "tempo": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Tempo changes sorted by beat; the first one is at beat 0",
+      "items": {
+        "type": "object",
+        "required": ["beat", "bpm"],
+        "additionalProperties": false,
+        "properties": {
+          "beat": { "type": "number", "minimum": 0 },
+          "bpm": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Sorted by beat, one event per moment; a chord is one event with several notes",
+      "items": {
+        "type": "object",
+        "required": ["beat", "duration", "notes"],
+        "additionalProperties": false,
+        "properties": {
+          "beat": { "type": "number", "minimum": 0 },
+          "duration": { "type": "number", "exclusiveMinimum": 0 },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["tine", "pitch"],
+              "additionalProperties": false,
+              "properties": {
+                "tine": { "type": "integer", "minimum": 0 },
+                "pitch": { "type": "integer", "minimum": 0, "maximum": 127 },
+                "status": { "enum": ["exact", "octave", "replaced"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["midi", "manual"] },
+        "file": { "type": "string" },
+        "transpose": { "type": "integer" },
+        "url": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalimba Flow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 data-i18n="appTitle"></h1>
+    <span id="file-name" class="file-name"></span>
+    <div class="spacer"></div>
+    <label class="button primary">
+      <span data-i18n="openFile"></span>
+      <input id="file-input" type="file" accept=".mid,.midi,.json,audio/midi,application/json" hidden>
+    </label>
+    <div class="lang" role="group">
+      <button data-lang="ru">RU</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section id="file-section" hidden>
+        <h2 data-i18n="file"></h2>
+        <dl class="facts">
+          <dt data-i18n="bpm"></dt><dd id="fact-bpm"></dd>
+          <dt data-i18n="timeSig"></dt><dd id="fact-timesig"></dd>
+          <dt data-i18n="duration"></dt><dd id="fact-duration"></dd>
+        </dl>
+        <fieldset id="parts-block">
+          <h2 data-i18n="parts"></h2>
+          <p class="hint" data-i18n="partsHint"></p>
+          <ul id="parts" class="parts"></ul>
+        </fieldset>
+      </section>
+
+      <section>
+        <h2 data-i18n="kalimba"></h2>
+        <fieldset id="profile-fields">
+          <label class="field"><span data-i18n="instrument"></span><select id="opt-instrument"></select></label>
+          <label class="field"><span data-i18n="tuning"></span><select id="opt-tuning"></select></label>
+        </fieldset>
+        <p id="retune" class="hint"></p>
+        <p id="song-note" class="hint" data-i18n="songNote" hidden></p>
+      </section>
+
+      <section id="conversion-section">
+        <h2 data-i18n="conversion"></h2>
+        <div id="edited-note" class="edited-note" hidden>
+          <p class="hint" data-i18n="editedNote"></p>
+          <button id="edited-reset" class="button" data-i18n="resetEdits"></button>
+        </div>
+        <fieldset id="conversion-fields">
+        <label class="check"><input id="opt-chords" type="checkbox"><span data-i18n="chords"></span></label>
+        <label class="field" id="max-chord-field"><span data-i18n="maxChord"></span>
+          <select id="opt-max-chord"><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <div class="field">
+          <span data-i18n="transpose"></span>
+          <div class="row">
+            <input id="opt-transpose" type="number" min="-24" max="24" step="1">
+            <label class="check"><input id="opt-transpose-auto" type="checkbox" checked><span data-i18n="auto"></span></label>
+          </div>
+        </div>
+        <label class="field"><span data-i18n="outOfScale"></span>
+          <select id="opt-out-of-scale">
+            <option value="nearest" data-i18n="nearest"></option>
+            <option value="drop" data-i18n="drop"></option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="quantize"></span>
+          <select id="opt-quantize">
+            <option value="1/16">1/16</option>
+            <option value="1/8">1/8</option>
+            <option value="off" data-i18n="qOff"></option>
+          </select>
+        </label>
+        </fieldset>
+      </section>
+
+      <section>
+        <h2 data-i18n="display"></h2>
+        <label class="field"><span data-i18n="labels"></span>
+          <select id="opt-labels">
+            <option value="digits" data-i18n="digits"></option>
+            <option value="letters" data-i18n="letters"></option>
+            <option value="solfege" data-i18n="solfege"></option>
+          </select>
+        </label>
+      </section>
+
+      <section id="report-section" hidden>
+        <h2 data-i18n="report"></h2>
+        <dl class="facts" id="report"></dl>
+      </section>
+
+      <section id="export-section" hidden>
+        <h2 data-i18n="export"></h2>
+        <label class="field"><span data-i18n="songTitle"></span><input id="song-title" type="text"></label>
+        <div class="row">
+          <button id="save-song" class="button" data-i18n="saveSong"></button>
+          <button id="save-tab" class="button" data-i18n="saveTab"></button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <div class="transport">
+        <div class="segmented" role="group">
+          <button id="src-tab" class="active" data-i18n="tab"></button>
+          <button id="src-original" data-i18n="original"></button>
+        </div>
+        <label class="check" id="soundfont-field" data-i18n-title="soundfontHint" hidden>
+          <input id="opt-soundfont" type="checkbox"><span data-i18n="soundfont"></span>
+        </label>
+        <button id="play" class="button primary round" data-i18n-title="play" disabled>▶</button>
+        <button id="stop" class="button round" data-i18n-title="stop" disabled>■</button>
+        <span id="position" class="position">0:00 / 0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" disabled>
+        <label class="tempo"><span data-i18n="tempo"></span>
+          <input id="tempo" type="range" min="25" max="150" step="5" value="100">
+          <output id="tempo-value">100%</output>
+        </label>
+        <div class="edit-tools">
+          <button id="undo" class="button" data-i18n="undo" disabled></button>
+          <button id="redo" class="button" data-i18n="redo" disabled></button>
+          <button id="reset-edits" class="button" data-i18n="resetEdits" hidden></button>
+        </div>
+      </div>
+
+      <div id="drop-zone" class="tab-view">
+        <p id="tab-empty" class="empty" data-i18n="dropHint"></p>
+        <div id="tab" class="tab"></div>
+      </div>
+
+      <footer class="legend">
+        <span><i class="swatch octave"></i><span data-i18n="legendOctave"></span></span>
+        <span><i class="swatch replaced"></i><span data-i18n="legendReplaced"></span></span>
+        <span class="hint" data-i18n="clickHint"></span>
+        <span id="status" class="status"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="popup" class="popup" hidden></div>
+
+  <dialog id="error-dialog" class="error-dialog">
+    <form method="dialog">
+      <h3 id="error-title"></h3>
+      <p id="error-message"></p>
+      <div class="dialog-actions"><button class="button primary" data-i18n="ok"></button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

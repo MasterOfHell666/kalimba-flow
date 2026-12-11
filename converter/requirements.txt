@@ -1,0 +1,9 @@
+mido
+fastapi
+uvicorn
+python-multipart
+pywebview
+jsonschema
+# tests
+pytest
+httpx

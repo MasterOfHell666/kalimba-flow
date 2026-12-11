@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalimba Flow</string>
+
+    <string name="songs">Songs</string>
+    <string name="import_song">Import</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="library_empty">No songs yet. Tap + and choose one or more .kalimba.json files, or share the file to Kalimba Flow from a messenger.</string>
+    <string name="search_hint">Search by title or artist</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_nothing">No songs found.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="delete_title">Delete the song?</string>
+    <string name="delete_message">“%1$s” will be removed from the app.</string>
+    <string name="import_failed">Can\'t open the file</string>
+    <string name="import_failed_message">This doesn\'t look like a Kalimba Flow song.\n\n%1$s</string>
+    <string name="import_read_failed">The file can\'t be read.\n\n%1$s</string>
+    <string name="file_too_large">the file is larger than %1$d MB</string>
+    <string name="song_added">Added: %1$s</string>
+    <string name="song_updated">Updated: %1$s</string>
+    <string name="songs_imported">Added: %1$d, updated: %2$d</string>
+    <string name="import_some_failed">Not all files were imported</string>
+    <string name="import_some_failed_message">Added: %1$d, updated: %2$d.\n\nNot imported:\n\n%3$s</string>
+    <string name="song_broken">The file is damaged: %1$s</string>
+
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="to_start">To the start</string>
+    <string name="tempo">Tempo %1$d%%</string>
+    <string name="loop">Loop</string>
+    <string name="loop_choose">Choose a fragment</string>
+    <string name="loop_pick_first">Tap the first note of the fragment</string>
+    <string name="loop_pick_last">Now tap the last note of the fragment</string>
+    <string name="metronome">Metronome</string>
+    <string name="bpm">%1$d BPM</string>
+    <string name="metronome_on">Turn on</string>
+    <string name="tempo_title">Playback tempo</string>
+
+    <string name="note_labels">Note labels</string>
+    <string name="labels_digits">Numbers 1 2 3</string>
+    <string name="labels_letters">Letters C D E</string>
+    <string name="labels_solfege">Do Re Mi</string>
+    <string name="octave_colors">Color by octave</string>
+    <string name="tab_font_size">Tab text size</string>
+    <string name="hero_font_size">Note text size in Hero mode</string>
+    <string name="language">Language</string>
+    <string name="language_system">As in the system</string>
+    <string name="labels_none">No labels</string>
+    <string name="fall_time">Hero: a note falls for %1$s s</string>
+    <string name="mode_tab">Tab</string>
+    <string name="mode_hero">Hero</string>
+    <string name="skip_leading_pause">Skip the silence at the start</string>
+    <string name="max_pause">Shorten pauses</string>
+    <string name="max_pause_hint">A pause longer than this many dashes of the tab is cut down to it</string>
+    <string name="calibration">Calibrate</string>
+    <string name="calibration_hint">Drag and pinch the lanes with two fingers until they lie over the tines.</string>
+    <string name="calibration_width">Width %1$d mm</string>
+    <string name="calibration_offset">Shift %1$s mm</string>
+    <string name="calibration_reset">Reset</string>
+    <string name="calibration_done">Done</string>
+
+    <string name="sort">Sort</string>
+    <string name="sort_title">By title</string>
+    <string name="sort_added">By date added, newest first</string>
+    <string name="sort_duration">By length, shortest first</string>
+    <string name="sort_artist">By artist</string>
+    <string name="favorites_only">Favorites only</string>
+    <string name="favorites_empty">No favorites yet. Mark a song with the star to see it here.</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="approach_glow">Hero: light up the tine of a coming note</string>
+    <string name="note_edit_title">Change the note</string>
+    <string name="note_edit_chord">Which note of the chord:</string>
+    <string name="note_edit_hint">Tap the tine to play instead:</string>
+    <string name="note_remove">Remove the note</string>
+    <string name="note_save_failed">The song was not saved: %1$s</string>
+    <string name="edits_discard">Discard the changes</string>
+    <string name="edits_save">Save</string>
+    <string name="edits_dont_save">Don\'t save</string>
+    <string name="edits_unsaved_title">Save the changes?</string>
+    <string name="edits_unsaved_message">The notes changed in this song are not saved yet.</string>
+</resources>

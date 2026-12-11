@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kalimba tines: longest in the middle, shorter to the sides. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFB0B8C0" android:pathData="M33,34h4v30h-4z" />
+    <path android:fillColor="#FFC8D0D8" android:pathData="M40,34h4v36h-4z" />
+    <path android:fillColor="#FFD8E0E8" android:pathData="M47,34h4v42h-4z" />
+    <path android:fillColor="#FFFFC46B" android:pathData="M54,34h4v46h-4z" />
+    <path android:fillColor="#FFD8E0E8" android:pathData="M61,34h4v40h-4z" />
+    <path android:fillColor="#FFC8D0D8" android:pathData="M68,34h4v34h-4z" />
+    <path android:fillColor="#FFB0B8C0" android:pathData="M75,34h4v28h-4z" />
+    <path android:fillColor="#FF8A6A4A" android:pathData="M30,30h52v6h-52z" />
+</vector>

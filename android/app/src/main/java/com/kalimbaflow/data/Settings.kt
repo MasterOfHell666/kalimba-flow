@@ -1,0 +1,136 @@
+package com.kalimbaflow.data
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.kalimbaflow.core.LabelMode
+
+/** Display preferences (REQUIREMENTS.md, section 7), observable by Compose and kept between launches. */
+class Settings(context: Context) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+
+    var labelMode by mutableStateOf(
+        prefs.getString("labelMode", null)?.let { name -> LabelMode.entries.find { it.name == name } } ?: LabelMode.DIGITS,
+    )
+        private set
+
+    var octaveColors by mutableStateOf(prefs.getBoolean("octaveColors", true))
+        private set
+
+    /** Tab text size in sp: the tab is read from a phone standing on the kalimba. */
+    var tabFontSize by mutableFloatStateOf(prefs.getFloat("tabFontSize", 30f))
+        private set
+
+    /**
+     * Text size in sp of the lane labels and the falling notes in hero-mode; the notes grow to fit it.
+     * A size too wide for the lanes is drawn as large as they allow.
+     */
+    var heroFontSize by mutableFloatStateOf(prefs.getFloat("heroFontSize", 12f))
+        private set
+
+    /** Seconds a falling note takes to cross the field (REQUIREMENTS.md, section 4); independent of the tempo. */
+    var fallSeconds by mutableFloatStateOf(prefs.getFloat("fallSeconds", 3f))
+        private set
+
+    /** The song screen opens in the mode used last. */
+    var heroMode by mutableStateOf(prefs.getBoolean("heroMode", false))
+        private set
+
+    /** A pause between notes longer than this many dashes (eighths) of the tab is cut down to it. */
+    var maxPauseDashes by mutableIntStateOf(prefs.getInt("maxPauseDashes", 3))
+        private set
+
+    /** Playback starts at the first note rather than at the silence some files open with. */
+    var skipLeadingPause by mutableStateOf(prefs.getBoolean("skipLeadingPause", true))
+        private set
+
+    /** In hero-mode the hit strip lights up under a falling note, brighter as it comes closer. */
+    var approachGlow by mutableStateOf(prefs.getBoolean("approachGlow", true))
+        private set
+
+    /** The order of the song list. */
+    var songSort by mutableStateOf(
+        prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
+    )
+        private set
+
+    fun updateApproachGlow(on: Boolean) {
+        approachGlow = on
+        prefs.edit().putBoolean("approachGlow", on).apply()
+    }
+
+    fun updateSongSort(sort: SongSort) {
+        songSort = sort
+        prefs.edit().putString("songSort", sort.name).apply()
+    }
+
+    fun updateMaxPauseDashes(dashes: Int) {
+        maxPauseDashes = dashes
+        prefs.edit().putInt("maxPauseDashes", dashes).apply()
+    }
+
+    fun updateSkipLeadingPause(on: Boolean) {
+        skipLeadingPause = on
+        prefs.edit().putBoolean("skipLeadingPause", on).apply()
+    }
+
+    fun updateHeroFontSize(size: Float) {
+        heroFontSize = size
+        prefs.edit().putFloat("heroFontSize", size).apply()
+    }
+
+    fun updateFallSeconds(seconds: Float) {
+        fallSeconds = seconds
+        prefs.edit().putFloat("fallSeconds", seconds).apply()
+    }
+
+    fun updateHeroMode(on: Boolean) {
+        heroMode = on
+        prefs.edit().putBoolean("heroMode", on).apply()
+    }
+
+    /** Where the lanes lie on the screen, fitted to the real tines; kept per instrument profile. */
+    fun calibration(instrumentId: String) = LaneCalibration(
+        widthMm = prefs.getFloat("laneWidthMm.$instrumentId", LaneCalibration.DEFAULT.widthMm),
+        offsetMm = prefs.getFloat("laneOffsetMm.$instrumentId", LaneCalibration.DEFAULT.offsetMm),
+    )
+
+    fun updateCalibration(instrumentId: String, calibration: LaneCalibration) {
+        prefs.edit()
+            .putFloat("laneWidthMm.$instrumentId", calibration.widthMm)
+            .putFloat("laneOffsetMm.$instrumentId", calibration.offsetMm)
+            .apply()
+    }
+
+    fun updateLabelMode(mode: LabelMode) {
+        labelMode = mode
+        prefs.edit().putString("labelMode", mode.name).apply()
+    }
+
+    fun updateOctaveColors(on: Boolean) {
+        octaveColors = on
+        prefs.edit().putBoolean("octaveColors", on).apply()
+    }
+
+    fun updateTabFontSize(size: Float) {
+        tabFontSize = size
+        prefs.edit().putFloat("tabFontSize", size).apply()
+    }
+}
+
+/** Song list orders: by title and by artist A to Z, the newest first, the shortest first. */
+enum class SongSort { TITLE, ADDED, DURATION, ARTIST }
+
+/**
+ * The block of lanes, calibrated as a whole: its width and its shift from the screen center,
+ * in millimeters, so a calibration fits the physical kalimba rather than a pixel density.
+ */
+data class LaneCalibration(val widthMm: Float, val offsetMm: Float) {
+    companion object {
+        /** A standard 13 cm kalimba has its tines over about 110 mm. */
+        val DEFAULT = LaneCalibration(widthMm = 110f, offsetMm = 0f)
+    }
+}

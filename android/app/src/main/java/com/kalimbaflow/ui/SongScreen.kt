@@ -1,0 +1,613 @@
+package com.kalimbaflow.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledIconToggleButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.kalimbaflow.KalimbaApp
+import com.kalimbaflow.R
+import com.kalimbaflow.audio.AudioEngine
+import com.kalimbaflow.core.LabelMode
+import com.kalimbaflow.core.LoadedSong
+import com.kalimbaflow.core.Song
+import com.kalimbaflow.core.PauseCut
+import com.kalimbaflow.core.SongFormatException
+import com.kalimbaflow.core.buildTab
+import com.kalimbaflow.core.tineLabel
+import com.kalimbaflow.core.withNoteChanged
+import com.kalimbaflow.core.withPausesCut
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+private enum class LoopPick { NONE, FIRST, LAST }
+
+@Composable
+fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit, onSettings: () -> Unit) {
+    var loaded by remember { mutableStateOf<LoadedSong?>(null) }
+    // The song as its file has it; [loaded] differs from it while there are unsaved edits.
+    var saved by remember { mutableStateOf<LoadedSong?>(null) }
+    val edited = loaded !== saved
+    var confirmLeave by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(songId) {
+        try {
+            loaded = withContext(Dispatchers.Default) {
+                app.songs.load(songId).also { song -> app.tones.prepare(song.instrument.tines.map { it.pitch }) }
+            }
+            saved = loaded
+        } catch (e: IOException) {
+            error = e.message
+        } catch (e: SongFormatException) {
+            error = e.message
+        }
+    }
+
+    val engine = remember { AudioEngine(app.tones) }
+    DisposableEffect(engine) {
+        engine.start()
+        onDispose { engine.release() }
+    }
+    // The music stops when the app goes to the background.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) engine.pause() }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+
+    /** Writes the edits to the song's file; returns whether they were written. */
+    suspend fun save(): Boolean {
+        val song = loaded ?: return false
+        return try {
+            withContext(Dispatchers.IO) { app.songs.save(songId, song.song) }
+            saved = song
+            true
+        } catch (e: IOException) {
+            snackbar.showSnackbar(context.getString(R.string.note_save_failed, e.message ?: ""))
+            false
+        }
+    }
+
+    // Edits are not lost by leaving: the system back gesture asks too.
+    fun leave() {
+        if (edited) confirmLeave = true else onBack()
+    }
+    BackHandler(enabled = edited) { leave() }
+
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 4.dp)) {
+                IconButton(onClick = ::leave) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
+                Text(
+                    loaded?.song?.let { s -> listOfNotNull(s.title, s.artist?.takeIf { it.isNotBlank() }).joinToString(" — ") } ?: "",
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { loaded = saved }, enabled = edited) { Icon(UndoIcon, stringResource(R.string.edits_discard)) }
+                IconButton(onClick = { scope.launch { save() } }, enabled = edited) { Icon(SaveIcon, stringResource(R.string.edits_save)) }
+                IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
+            }
+            val song = loaded
+            when {
+                song != null -> SongPlayer(app, song, engine, onEdit = { loaded = LoadedSong(it, song.instrument) })
+                error != null -> Text(
+                    stringResource(R.string.song_broken, error ?: ""),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(16.dp),
+                )
+                else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            }
+        }
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+    }
+
+    if (confirmLeave) {
+        AlertDialog(
+            onDismissRequest = { confirmLeave = false },
+            title = { Text(stringResource(R.string.edits_unsaved_title)) },
+            text = { Text(stringResource(R.string.edits_unsaved_message)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmLeave = false
+                    scope.launch { if (save()) onBack() }
+                }) { Text(stringResource(R.string.edits_save)) }
+            },
+            dismissButton = {
+                Row {
+                    TextButton(onClick = { confirmLeave = false }) { Text(stringResource(R.string.cancel)) }
+                    TextButton(onClick = {
+                        confirmLeave = false
+                        onBack()
+                    }) { Text(stringResource(R.string.edits_dont_save)) }
+                }
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngine, onEdit: (Song) -> Unit) {
+    val settings = app.settings
+    val pauseCut = remember(original, settings.maxPauseDashes) { PauseCut.of(original.song, settings.maxPauseDashes) }
+    val loaded = remember(pauseCut) { original.withPausesCut(pauseCut) }
+    val events = loaded.song.events
+    remember(loaded) {
+        // An edited song is loaded again: the place in it stays.
+        val at = engine.position()
+        engine.load(loaded)
+        engine.seek(at)
+    }
+
+    var tempoPercent by rememberSaveable { mutableIntStateOf(100) }
+    LaunchedEffect(tempoPercent) { engine.setTempoFactor(tempoPercent / 100.0) }
+
+    var metronomeOn by remember { mutableStateOf(false) }
+    var metronomeBpm by remember { mutableIntStateOf(loaded.song.tempo[0].bpm.roundToInt().coerceIn(MIN_BPM, MAX_BPM)) }
+    var editMetronome by remember { mutableStateOf(false) }
+    var editTempo by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<Int?>(null) } // the event whose note is being changed
+    LaunchedEffect(metronomeOn, metronomeBpm) { engine.setMetronome(metronomeOn, metronomeBpm) }
+
+    val hero = settings.heroMode
+    var calibrating by remember { mutableStateOf(false) }
+    var calibration by remember { mutableStateOf(settings.calibration(loaded.song.instrument)) }
+    // Hero-mode starts this many beats before the song, and pauses as long before each loop
+    // repeat, so the first notes have time to fall into view.
+    val songStart = if (settings.skipLeadingPause) events.firstOrNull()?.beat ?: 0.0 else 0.0
+    val leadBeats = settings.fallSeconds * loaded.tempoMap.bpmAt(songStart) * (tempoPercent / 100.0) / 60.0
+    val startBeat = if (hero) songStart - leadBeats else songStart
+    val loopGap = if (hero) leadBeats else 0.0
+
+    // The loop's notes are indices into the song they were chosen in: an edit moves them along,
+    // discarding the edits brings back another song and drops the loop.
+    var loop by remember { mutableStateOf<Pair<Song, IntRange>?>(null) }
+    val loopRange = loop?.takeIf { it.first === original.song }?.second
+    var loopSwitch by remember { mutableStateOf(false) }
+    val loopOn = loopSwitch && loopRange != null
+    var loopSeekPending by remember { mutableStateOf(false) } // a loop just switched on starts from its beginning
+    var pick by remember { mutableStateOf(LoopPick.NONE) }
+    var pickedFirst by remember { mutableIntStateOf(-1) }
+    LaunchedEffect(loaded, loopOn, loopRange, loopGap) {
+        val range = loopRange?.takeIf { loopOn }
+        if (range != null) {
+            engine.setLoop(range.first, range.last, loopGap)
+            if (loopSeekPending) engine.seek(events[range.first].beat - loopGap)
+        } else {
+            engine.clearLoop()
+        }
+        loopSeekPending = false
+    }
+    var appliedStart by remember { mutableDoubleStateOf(0.0) }
+    LaunchedEffect(loaded, startBeat) {
+        engine.setStartBeat(startBeat)
+        // Still at the start (a mode switch, a new tempo, a song just loaded at beat 0): move to the new starting point.
+        val at = engine.position()
+        if (!engine.isPlaying() && !loopOn && (abs(at - appliedStart) < 1e-6 || abs(at) < 1e-6)) engine.seek(startBeat)
+        appliedStart = startBeat
+    }
+
+    /** Fragments are chosen on the tab (REQUIREMENTS.md, section 9). */
+    fun chooseLoop() {
+        settings.updateHeroMode(false)
+        calibrating = false
+        pick = LoopPick.FIRST
+    }
+
+    // The engine's clock, read once per screen frame.
+    val position = remember { mutableDoubleStateOf(0.0) }
+    var playing by remember { mutableStateOf(false) }
+    LaunchedEffect(engine) {
+        while (true) {
+            withFrameNanos { }
+            position.doubleValue = engine.position()
+            playing = engine.isPlaying()
+        }
+    }
+
+    val lang = currentLang()
+    val middleOctave = app.catalog.labelMiddleOctave
+    // The original song's tab, so the bar lines stay between the notes they were between.
+    val measures = remember(pauseCut, settings.labelMode, lang) {
+        buildTab(original.song, original.instrument) { tineLabel(it, settings.labelMode, lang, middleOctave) }.withPausesCut(pauseCut)
+    }
+
+    Column(Modifier.fillMaxSize()) {
+        // Wraps onto a second line on a narrow screen (a folded phone, portrait).
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        ) {
+            val center = Modifier.align(Alignment.CenterVertically)
+            IconButton(onClick = {
+                val range = loopRange?.takeIf { loopOn }
+                engine.seek(if (range != null) events[range.first].beat - loopGap else startBeat)
+            }, modifier = center) { Icon(ToStartIcon, stringResource(R.string.to_start)) }
+            FilledIconButton(onClick = { if (playing) engine.pause() else engine.play() }, modifier = center.size(56.dp)) {
+                if (playing) {
+                    Icon(PauseIcon, stringResource(R.string.pause), Modifier.size(32.dp))
+                } else {
+                    Icon(Icons.Filled.PlayArrow, stringResource(R.string.play), Modifier.size(32.dp))
+                }
+            }
+            // The tempo and the metronome side by side, alike: round, filled while they change the playback.
+            val tempoLabel = stringResource(R.string.tempo, tempoPercent)
+            FilledIconToggleButton(
+                checked = tempoPercent != 100,
+                onCheckedChange = { editTempo = true },
+                modifier = center.semantics { contentDescription = tempoLabel },
+            ) {
+                Text("$tempoPercent", style = MaterialTheme.typography.labelLarge)
+            }
+            // Filled while the metronome ticks; a tap opens its settings, where it is switched on and off.
+            FilledIconToggleButton(checked = metronomeOn, onCheckedChange = { editMetronome = true }, modifier = center) {
+                Icon(MetronomeIcon, stringResource(R.string.metronome))
+            }
+            FilterChip(
+                selected = loopOn,
+                onClick = {
+                    if (loopRange == null) {
+                        chooseLoop()
+                    } else {
+                        loopSwitch = !loopOn
+                        loopSeekPending = loopSwitch
+                    }
+                },
+                label = { Text(stringResource(R.string.loop)) },
+                leadingIcon = { Icon(LoopIcon, null, Modifier.size(18.dp)) },
+                // Colored and shaped as the metronome's button.
+                shape = CircleShape,
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    labelColor = MaterialTheme.colorScheme.primary,
+                    iconColor = MaterialTheme.colorScheme.primary,
+                    selectedContainerColor = MaterialTheme.colorScheme.primary,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+                border = null,
+                modifier = center.height(40.dp),
+            )
+            if (loopRange != null) {
+                IconButton(onClick = { chooseLoop() }, modifier = center) { Icon(Icons.Filled.Edit, stringResource(R.string.loop_choose)) }
+            }
+            SingleChoiceSegmentedButtonRow(center) {
+                SegmentedButton(
+                    selected = !hero,
+                    onClick = {
+                        settings.updateHeroMode(false)
+                        calibrating = false
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(0, 2),
+                ) { Text(stringResource(R.string.mode_tab)) }
+                SegmentedButton(
+                    selected = hero,
+                    onClick = {
+                        settings.updateHeroMode(true)
+                        pick = LoopPick.NONE
+                        pickedFirst = -1
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(1, 2),
+                ) { Text(stringResource(R.string.mode_hero)) }
+            }
+            if (hero) {
+                FilledIconToggleButton(checked = calibrating, onCheckedChange = { calibrating = it }, modifier = center) {
+                    Icon(CalibrationIcon, stringResource(R.string.calibration))
+                }
+            }
+        }
+
+        if (pick != LoopPick.NONE) {
+            Surface(color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 16.dp)) {
+                    Text(
+                        stringResource(if (pick == LoopPick.FIRST) R.string.loop_pick_first else R.string.loop_pick_last),
+                        modifier = Modifier.weight(1f),
+                    )
+                    IconButton(onClick = {
+                        pick = LoopPick.NONE
+                        pickedFirst = -1
+                    }) { Icon(Icons.Filled.Close, stringResource(R.string.cancel)) }
+                }
+            }
+        }
+
+        if (hero) {
+            HeroView(
+                loaded = loaded,
+                position = position,
+                tempoFactor = tempoPercent / 100.0,
+                fallSeconds = settings.fallSeconds,
+                calibration = calibration,
+                loopRange = if (loopOn) loopRange else null,
+                loopFrom = loopRange?.let { events[it.first].beat - loopGap } ?: 0.0,
+                labelMode = settings.labelMode,
+                fontSize = settings.heroFontSize,
+                lang = lang,
+                middleOctave = middleOctave,
+                octaveColors = settings.octaveColors,
+                approachGlow = settings.approachGlow,
+                calibrating = calibrating,
+                onCalibrationChange = { calibration = it },
+                onCalibrationDone = {
+                    settings.updateCalibration(loaded.song.instrument, calibration)
+                    calibrating = false
+                },
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            TabView(
+                measures = measures,
+                loaded = loaded,
+                position = position,
+                loopRange = loopRange,
+                loopOn = loopOn,
+                pickedFirst = pickedFirst,
+                labelMode = settings.labelMode,
+                lang = lang,
+                middleOctave = middleOctave,
+                octaveColors = settings.octaveColors,
+                fontSize = settings.tabFontSize,
+                autoScroll = pick == LoopPick.NONE,
+                onNoteTap = { event ->
+                    when (pick) {
+                        LoopPick.FIRST -> {
+                            pickedFirst = event
+                            pick = LoopPick.LAST
+                        }
+                        LoopPick.LAST -> {
+                            loop = original.song to min(pickedFirst, event)..max(pickedFirst, event)
+                            loopSwitch = true
+                            loopSeekPending = true
+                            pick = LoopPick.NONE
+                            pickedFirst = -1
+                        }
+                        LoopPick.NONE -> engine.seek(events[event].beat)
+                    }
+                },
+                onNoteLongPress = { event -> if (pick == LoopPick.NONE) editing = event },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+
+    editing?.let { event ->
+        NoteEditDialog(
+            loaded = original,
+            event = event,
+            labelMode = settings.labelMode,
+            lang = lang,
+            middleOctave = middleOctave,
+            onChange = { note, tine ->
+                val edited = original.song.withNoteChanged(original.instrument, event, note, tine)
+                loop = loopRange?.let { range ->
+                    if (edited.events.size < events.size) {
+                        // The event is gone: the loop's notes after it move up by one.
+                        val first = if (event < range.first) range.first - 1 else range.first
+                        val last = if (event <= range.last) range.last - 1 else range.last
+                        if (last >= first) edited to first..last else null
+                    } else {
+                        edited to range
+                    }
+                }
+                editing = null
+                onEdit(edited)
+            },
+            onDismiss = { editing = null },
+        )
+    }
+
+    if (editTempo) {
+        ValueDialog(
+            title = stringResource(R.string.tempo_title),
+            valueText = "$tempoPercent%",
+            value = tempoPercent,
+            range = MIN_TEMPO..MAX_TEMPO,
+            step = TEMPO_STEP,
+            onValueChange = { tempoPercent = it },
+            onDismiss = { editTempo = false },
+        )
+    }
+
+    if (editMetronome) {
+        ValueDialog(
+            title = stringResource(R.string.metronome),
+            valueText = stringResource(R.string.bpm, metronomeBpm),
+            value = metronomeBpm,
+            range = MIN_BPM..MAX_BPM,
+            step = 1,
+            onValueChange = { metronomeBpm = it },
+            onDismiss = { editMetronome = false },
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.metronome_on), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Switch(checked = metronomeOn, onCheckedChange = { metronomeOn = it })
+            }
+        }
+    }
+}
+
+/**
+ * Changes a note of the tab: to another tine, or to nothing. In a chord, the note to change is
+ * chosen first; the tines already in the chord can't be chosen.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NoteEditDialog(
+    loaded: LoadedSong,
+    event: Int,
+    labelMode: LabelMode,
+    lang: String,
+    middleOctave: Int,
+    onChange: (note: Int, tine: Int?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val notes = loaded.song.events[event].notes
+    val tines = loaded.instrument.tines
+    // A tab can't do without labels: without them, digits.
+    val mode = if (labelMode == LabelMode.NONE) LabelMode.DIGITS else labelMode
+    fun label(tine: Int) = tineLabel(tines[tine], mode, lang, middleOctave)
+    var note by remember(event) { mutableIntStateOf(0) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.note_edit_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (notes.size > 1) {
+                    Text(stringResource(R.string.note_edit_chord))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        notes.forEachIndexed { j, n ->
+                            FilterChip(selected = note == j, onClick = { note = j }, label = { Text(label(n.tine)) })
+                        }
+                    }
+                }
+                Text(stringResource(R.string.note_edit_hint))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    // Low to high, as notes are read.
+                    tines.sortedBy { it.pitch }.forEach { tine ->
+                        val current = tine.index == notes[note].tine
+                        val inChord = !current && notes.any { it.tine == tine.index }
+                        val onClick = { if (!current) onChange(note, tine.index) else onDismiss() }
+                        if (current) {
+                            Button(onClick = onClick, contentPadding = TineButtonPadding) { Text(label(tine.index)) }
+                        } else {
+                            OutlinedButton(onClick = onClick, enabled = !inChord, contentPadding = TineButtonPadding) {
+                                Text(label(tine.index))
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onChange(note, null) }) { Text(stringResource(R.string.note_remove)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+private val TineButtonPadding = PaddingValues(horizontal = 8.dp)
+
+/** A number set with − / + buttons and a slider, e.g. the playback tempo or the metronome's. */
+@Composable
+private fun ValueDialog(
+    title: String,
+    valueText: String,
+    value: Int,
+    range: IntRange,
+    step: Int,
+    onValueChange: (Int) -> Unit,
+    onDismiss: () -> Unit,
+    header: @Composable () -> Unit = {},
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                header()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { onValueChange((value - step).coerceAtLeast(range.first)) }) {
+                        Text("−", style = MaterialTheme.typography.headlineMedium)
+                    }
+                    Text(valueText, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(horizontal = 16.dp))
+                    TextButton(onClick = { onValueChange((value + step).coerceAtMost(range.last)) }) {
+                        Text("+", style = MaterialTheme.typography.headlineMedium)
+                    }
+                }
+                Slider(
+                    value = value.toFloat(),
+                    onValueChange = { onValueChange((it / step).roundToInt() * step) },
+                    valueRange = range.first.toFloat()..range.last.toFloat(),
+                    // Tick marks only for coarse steps: one per beat per minute would blur into a line.
+                    steps = if (step > 1) (range.last - range.first) / step - 1 else 0,
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+    )
+}
+
+private const val MIN_TEMPO = 25
+private const val MAX_TEMPO = 150
+private const val TEMPO_STEP = 5
+private const val MIN_BPM = 30
+private const val MAX_BPM = 240
