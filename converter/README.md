@@ -5,7 +5,7 @@
 ## Установка (один раз)
 
 ```powershell
-cd C:\Users\Photomechanics\Desktop\Kalimba\converter
+cd C:\Users\Photomechanics\Desktop\Kalimba\src\converter
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```

@@ -11,7 +11,7 @@
 Проверка файла (структура и все правила ниже):
 
 ```powershell
-cd C:\Users\Photomechanics\Desktop\Kalimba\converter
+cd C:\Users\Photomechanics\Desktop\Kalimba\src\converter
 .venv\Scripts\python -m kalimba_flow.validate путь\к\песне.kalimba.json
 ```
 
