@@ -84,6 +84,7 @@ import com.kalimbaflow.audio.PluckListener
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.Song
+import com.kalimbaflow.core.ClickGrid
 import com.kalimbaflow.core.Grade
 import com.kalimbaflow.core.PauseCut
 import com.kalimbaflow.core.Performance
@@ -285,7 +286,9 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     var editMetronome by remember { mutableStateOf(false) }
     var editTempo by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Int?>(null) } // the event whose note is being changed
-    LaunchedEffect(metronomeOn, metronomeBpm) { engine.setMetronome(metronomeOn, metronomeBpm) }
+    LaunchedEffect(metronomeOn, metronomeBpm, settings.metronomeSync) { engine.setMetronome(metronomeOn, metronomeBpm, settings.metronomeSync) }
+    val clickGrid = remember(original, pauseCut) { ClickGrid.of(original.song, pauseCut) }
+    LaunchedEffect(engine, clickGrid) { engine.setClickGrid(clickGrid) }
 
     val hero = settings.heroMode
     var calibrating by remember { mutableStateOf(false) }
@@ -612,6 +615,7 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     }
 
     if (editMetronome) {
+        val sync = settings.metronomeSync
         ValueDialog(
             title = stringResource(R.string.metronome),
             valueText = stringResource(R.string.bpm, metronomeBpm),
@@ -620,10 +624,25 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             step = 1,
             onValueChange = { metronomeBpm = it },
             onDismiss = { editMetronome = false },
+            // In the song's tempo there is no tempo of its own to set.
+            showValue = !sync,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.metronome_on), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Switch(checked = metronomeOn, onCheckedChange = { metronomeOn = it })
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.metronome_sync), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Switch(checked = sync, onCheckedChange = settings::updateMetronomeSync)
+            }
+            if (sync) {
+                val bpm = (loaded.tempoMap.bpmAt(position.doubleValue) * tempoPercent / 100).roundToInt()
+                Text(
+                    stringResource(R.string.metronome_sync_hint, bpm),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
             }
         }
     }
@@ -775,6 +794,7 @@ private fun ValueDialog(
     step: Int,
     onValueChange: (Int) -> Unit,
     onDismiss: () -> Unit,
+    showValue: Boolean = true,
     header: @Composable () -> Unit = {},
 ) {
     AlertDialog(
@@ -783,22 +803,24 @@ private fun ValueDialog(
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 header()
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = { onValueChange((value - step).coerceAtLeast(range.first)) }) {
-                        Text("−", style = MaterialTheme.typography.headlineMedium)
+                if (showValue) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { onValueChange((value - step).coerceAtLeast(range.first)) }) {
+                            Text("−", style = MaterialTheme.typography.headlineMedium)
+                        }
+                        Text(valueText, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(horizontal = 16.dp))
+                        TextButton(onClick = { onValueChange((value + step).coerceAtMost(range.last)) }) {
+                            Text("+", style = MaterialTheme.typography.headlineMedium)
+                        }
                     }
-                    Text(valueText, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(horizontal = 16.dp))
-                    TextButton(onClick = { onValueChange((value + step).coerceAtMost(range.last)) }) {
-                        Text("+", style = MaterialTheme.typography.headlineMedium)
-                    }
+                    Slider(
+                        value = value.toFloat(),
+                        onValueChange = { onValueChange((it / step).roundToInt() * step) },
+                        valueRange = range.first.toFloat()..range.last.toFloat(),
+                        // Tick marks only for coarse steps: one per beat per minute would blur into a line.
+                        steps = if (step > 1) (range.last - range.first) / step - 1 else 0,
+                    )
                 }
-                Slider(
-                    value = value.toFloat(),
-                    onValueChange = { onValueChange((it / step).roundToInt() * step) },
-                    valueRange = range.first.toFloat()..range.last.toFloat(),
-                    // Tick marks only for coarse steps: one per beat per minute would blur into a line.
-                    steps = if (step > 1) (range.last - range.first) / step - 1 else 0,
-                )
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },

@@ -101,4 +101,6 @@
     <string name="mic_latency_hint">Вычитается из каждой услышанной ноты. Результат песни подскажет её.</string>
     <string name="mode_waiting">Ожидание</string>
     <string name="score_played">Сыграно нот</string>
+    <string name="metronome_sync">В темпе песни</string>
+    <string name="metronome_sync_hint">Щелчки на долях песни, первая доля такта громче; темп воспроизведения они учитывают. Сейчас %1$d BPM.</string>
 </resources>

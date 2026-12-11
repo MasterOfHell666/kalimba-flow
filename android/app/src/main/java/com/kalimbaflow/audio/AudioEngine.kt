@@ -5,6 +5,7 @@ import android.media.AudioFormat
 import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.os.Process
+import com.kalimbaflow.core.ClickGrid
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.SongEvent
 import com.kalimbaflow.core.TempoChange
@@ -63,6 +64,12 @@ class AudioEngine(private val bank: ToneBank) {
     private var metronomeOn = false
     private var metronomeBpm = 80.0
     private var metronomeNextFrame = 0.0
+
+    /** The metronome clicks on the song's beats ([clickBeats], accented [clickAccents]) rather than at [metronomeBpm]. */
+    private var metronomeSync = false
+    private var clickBeats = DoubleArray(0)
+    private var clickAccents = BooleanArray(0)
+    private var nextClick = 0
 
     private class Voice(val data: FloatArray, var pos: Int, val key: Int) {
         var fade = -1 // samples left of a fade-out, -1 = not fading
@@ -164,10 +171,28 @@ class AudioEngine(private val bank: ToneBank) {
         loopLast = -1
     }
 
-    fun setMetronome(on: Boolean, bpm: Int) = synchronized(lock) {
+    /** [sync]: clicks on the song's beats from [setClickGrid]; otherwise at [bpm]. */
+    fun setMetronome(on: Boolean, bpm: Int, sync: Boolean) = synchronized(lock) {
         if (on && !metronomeOn) metronomeNextFrame = 0.0
         metronomeOn = on
         metronomeBpm = bpm.toDouble()
+        metronomeSync = sync
+    }
+
+    fun setClickGrid(grid: ClickGrid) = synchronized(lock) {
+        clickBeats = grid.beats
+        clickAccents = grid.accents
+        nextClick = firstClickAtOrAfter(beat)
+    }
+
+    private fun firstClickAtOrAfter(b: Double): Int {
+        var lo = 0
+        var hi = clickBeats.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (clickBeats[mid] < b - EPS) lo = mid + 1 else hi = mid
+        }
+        return lo
     }
 
     fun setSongMuted(muted: Boolean) = synchronized(lock) { songMuted = muted }
@@ -243,6 +268,7 @@ class AudioEngine(private val bank: ToneBank) {
         // In the pause before a loop repeat the notes preceding the loop stay silent.
         if (loopFirst >= 0 && toBeat < loopStartBeat && toBeat >= loopStartBeat - loopGap - EPS) next = loopFirst
         releasedThrough = next - 1
+        nextClick = firstClickAtOrAfter(toBeat)
     }
 
     private fun renderLoop(audioTrack: AudioTrack) {
@@ -281,7 +307,15 @@ class AudioEngine(private val bank: ToneBank) {
                 if (!songMuted) event.notes.forEach { startVoice(bank.tone(it.pitch), offset, it.tine) }
                 next++
             }
-            if (metronomeOn) {
+            if (metronomeOn && metronomeSync) {
+                // On the song's beats in this block: none while the song waits for a note.
+                while (nextClick < clickBeats.size && clickBeats[nextClick] < blockEnd) {
+                    val b = clickBeats[nextClick++]
+                    if (b < beat - EPS) continue
+                    val offset = ((b - beat) / rate).toInt().coerceIn(0, n - 1)
+                    startVoice(if (clickAccents[nextClick - 1]) bank.accent else bank.click, offset, CLICK_KEY)
+                }
+            } else if (metronomeOn) {
                 while (metronomeNextFrame < n) {
                     startVoice(bank.click, metronomeNextFrame.toInt(), CLICK_KEY)
                     metronomeNextFrame += sampleRate * 60.0 / metronomeBpm

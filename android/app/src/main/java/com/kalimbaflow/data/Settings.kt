@@ -70,6 +70,10 @@ class Settings(context: Context) {
     var practiceWaiting by mutableStateOf(prefs.getBoolean("practiceWaiting", false))
         private set
 
+    /** The metronome clicks on the song's beats, accenting each measure's first, instead of at a tempo of its own. */
+    var metronomeSync by mutableStateOf(prefs.getBoolean("metronomeSync", true))
+        private set
+
     /** The order of the song list. */
     var songSort by mutableStateOf(
         prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
@@ -94,6 +98,11 @@ class Settings(context: Context) {
     fun updatePracticeWaiting(on: Boolean) {
         practiceWaiting = on
         prefs.edit().putBoolean("practiceWaiting", on).apply()
+    }
+
+    fun updateMetronomeSync(on: Boolean) {
+        metronomeSync = on
+        prefs.edit().putBoolean("metronomeSync", on).apply()
     }
 
     fun updateApproachGlow(on: Boolean) {

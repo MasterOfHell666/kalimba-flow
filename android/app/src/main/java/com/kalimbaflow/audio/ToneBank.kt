@@ -7,13 +7,16 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Ready-to-mix mono sounds: one per pitch, plus the metronome click. */
+/** Ready-to-mix mono sounds: one per pitch, plus the metronome's click and its accented click. */
 interface ToneBank {
     val sampleRate: Int
 
     fun tone(pitch: Int): FloatArray
 
     val click: FloatArray
+
+    /** The first beat of a measure: higher and louder. */
+    val accent: FloatArray
 }
 
 /**
@@ -32,7 +35,9 @@ class SynthToneBank(override val sampleRate: Int) : ToneBank {
     @Synchronized
     override fun tone(pitch: Int): FloatArray = tones.getOrPut(pitch) { renderKalimba(pitch) }
 
-    override val click: FloatArray by lazy { renderClick() }
+    override val click: FloatArray by lazy { renderClick(CLICK_HZ, 0.35) }
+
+    override val accent: FloatArray by lazy { renderClick(ACCENT_HZ, 0.5) }
 
     private fun renderKalimba(pitch: Int, velocity: Double = 0.8): FloatArray {
         val f = 440.0 * 2.0.pow((pitch - 69) / 12.0)
@@ -59,19 +64,20 @@ class SynthToneBank(override val sampleRate: Int) : ToneBank {
      * A short beep high above the tines, starting softly: an abrupt start would sound in every
      * band of the note recognition for a moment.
      */
-    private fun renderClick(): FloatArray {
+    private fun renderClick(frequency: Double, peak: Double): FloatArray {
         val sr = sampleRate.toDouble()
         val out = FloatArray((0.06 * sr).toInt())
         for (i in out.indices) {
             val t = i / sr
             val attack = if (t < CLICK_ATTACK) 0.5 - 0.5 * cos(PI * t / CLICK_ATTACK) else 1.0
-            out[i] = (0.35 * sin(2 * PI * CLICK_HZ * t) * attack * exp(-t / 0.012)).toFloat()
+            out[i] = (peak * sin(2 * PI * frequency * t) * attack * exp(-t / 0.012)).toFloat()
         }
         return out
     }
 
     private companion object {
         const val CLICK_HZ = 3000.0
+        const val ACCENT_HZ = 3600.0
         const val CLICK_ATTACK = 0.003
     }
 
