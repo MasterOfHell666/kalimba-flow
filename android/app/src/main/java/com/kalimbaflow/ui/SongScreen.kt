@@ -7,6 +7,9 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +20,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -42,9 +46,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -66,6 +67,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -107,12 +111,13 @@ import kotlin.math.roundToInt
 private enum class LoopPick { NONE, FIRST, LAST }
 
 @Composable
-fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit, onSettings: () -> Unit) {
+fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit) {
     var loaded by remember { mutableStateOf<LoadedSong?>(null) }
     // The song as its file has it; [loaded] differs from it while there are unsaved edits.
     var saved by remember { mutableStateOf<LoadedSong?>(null) }
     val edited = loaded !== saved
     var confirmLeave by remember { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(songId) {
         try {
@@ -181,11 +186,18 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit, onSettings: 
                 )
                 IconButton(onClick = { loaded = saved }, enabled = edited) { Icon(UndoIcon, stringResource(R.string.edits_discard)) }
                 IconButton(onClick = { scope.launch { save() } }, enabled = edited) { Icon(SaveIcon, stringResource(R.string.edits_save)) }
-                IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
+                IconButton(onClick = { showSettings = true }) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
             }
             val song = loaded
             when {
-                song != null -> SongPlayer(app, song, engine, onEdit = { loaded = LoadedSong(it, song.instrument) })
+                song != null -> SongPlayer(
+                    app,
+                    song,
+                    engine,
+                    onEdit = { loaded = LoadedSong(it, song.instrument) },
+                    showSettings = showSettings,
+                    onSettingsDismiss = { showSettings = false },
+                )
                 error != null -> Text(
                     stringResource(R.string.song_broken, error ?: ""),
                     color = MaterialTheme.colorScheme.error,
@@ -196,6 +208,9 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit, onSettings: 
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
+
+    // With the song loaded, its player shows the settings: they can calibrate its lanes.
+    if (showSettings && loaded == null) SettingsDialog(app.settings, onDismiss = { showSettings = false })
 
     if (confirmLeave) {
         AlertDialog(
@@ -223,7 +238,14 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit, onSettings: 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngine, onEdit: (Song) -> Unit) {
+private fun SongPlayer(
+    app: KalimbaApp,
+    original: LoadedSong,
+    engine: AudioEngine,
+    onEdit: (Song) -> Unit,
+    showSettings: Boolean,
+    onSettingsDismiss: () -> Unit,
+) {
     val settings = app.settings
     val pauseCut = remember(original, settings.maxPauseDashes) { PauseCut.of(original.song, settings.maxPauseDashes) }
     val loaded = remember(pauseCut) { original.withPausesCut(pauseCut) }
@@ -328,10 +350,19 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
         appliedStart = startBeat
     }
 
+    fun switchMode(toHero: Boolean) {
+        settings.updateHeroMode(toHero)
+        if (toHero) {
+            pick = LoopPick.NONE
+            pickedFirst = -1
+        } else {
+            calibrating = false
+        }
+    }
+
     /** Fragments are chosen on the tab (REQUIREMENTS.md, section 9). */
     fun chooseLoop() {
-        settings.updateHeroMode(false)
-        calibrating = false
+        switchMode(false)
         pick = LoopPick.FIRST
     }
 
@@ -414,6 +445,10 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             FilledIconToggleButton(checked = metronomeOn, onCheckedChange = { editMetronome = true }, modifier = center) {
                 Icon(MetronomeIcon, stringResource(R.string.metronome))
             }
+            FilledIconToggleButton(checked = micOn, onCheckedChange = { toggleMic() }, modifier = center) {
+                Icon(MicIcon, stringResource(R.string.microphone))
+            }
+            if (micOn) ScoreButton(performance, revision, waitMode, onClick = { showScore = true }, modifier = center)
             FilterChip(
                 selected = loopOn,
                 onClick = {
@@ -442,42 +477,7 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             if (loopRange != null) {
                 IconButton(onClick = { chooseLoop() }, modifier = center) { Icon(Icons.Filled.Edit, stringResource(R.string.loop_choose)) }
             }
-            FilledIconToggleButton(checked = micOn, onCheckedChange = { toggleMic() }, modifier = center) {
-                Icon(MicIcon, stringResource(R.string.microphone))
-            }
-            if (micOn) {
-                ScoreButton(performance, revision, waitMode, onClick = { showScore = true }, modifier = center)
-                FilterChip(
-                    selected = waitMode,
-                    onClick = { settings.updatePracticeWaiting(!settings.practiceWaiting) },
-                    label = { Text(stringResource(R.string.mode_waiting)) },
-                    modifier = center,
-                )
-            }
-            SingleChoiceSegmentedButtonRow(center) {
-                SegmentedButton(
-                    selected = !hero,
-                    onClick = {
-                        settings.updateHeroMode(false)
-                        calibrating = false
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(0, 2),
-                ) { Text(stringResource(R.string.mode_tab)) }
-                SegmentedButton(
-                    selected = hero,
-                    onClick = {
-                        settings.updateHeroMode(true)
-                        pick = LoopPick.NONE
-                        pickedFirst = -1
-                    },
-                    shape = SegmentedButtonDefaults.itemShape(1, 2),
-                ) { Text(stringResource(R.string.mode_hero)) }
-            }
-            if (hero) {
-                FilledIconToggleButton(checked = calibrating, onCheckedChange = { calibrating = it }, modifier = center) {
-                    Icon(CalibrationIcon, stringResource(R.string.calibration))
-                }
-            }
+            ModeSwitch(hero, onChange = ::switchMode, modifier = center)
         }
 
         if (pick != LoopPick.NONE) {
@@ -586,6 +586,14 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
         )
     }
 
+    if (showSettings) {
+        SettingsDialog(settings, onDismiss = onSettingsDismiss, onCalibrate = {
+            onSettingsDismiss()
+            switchMode(true)
+            calibrating = true
+        })
+    }
+
     if (showScore) {
         ScoreDialog(
             score = performance.score,
@@ -643,6 +651,34 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
+            }
+        }
+    }
+}
+
+/** Tab or Hero: a pill as small as its two words, colored as the buttons beside it. */
+@Composable
+private fun ModeSwitch(hero: Boolean, onChange: (hero: Boolean) -> Unit, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier
+            .height(40.dp)
+            .clip(CircleShape)
+            .background(colors.surfaceContainerHighest)
+            .selectableGroup(),
+    ) {
+        listOf(false to R.string.mode_tab, true to R.string.mode_hero).forEach { (value, label) ->
+            val selected = hero == value
+            Box(
+                Modifier
+                    .fillMaxHeight()
+                    .clip(CircleShape)
+                    .background(if (selected) colors.primary else Color.Transparent)
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = { onChange(value) })
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(label), style = MaterialTheme.typography.labelLarge, color = if (selected) colors.onPrimary else colors.primary)
             }
         }
     }

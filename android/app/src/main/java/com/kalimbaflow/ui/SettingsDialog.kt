@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -16,7 +17,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -47,10 +50,13 @@ import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.data.Settings
 import kotlin.math.roundToInt
 
-/** Settings as a dialog, so they can be changed over a playing song without leaving it. */
+/**
+ * Settings as a dialog, so they can be changed over a playing song without leaving it.
+ * [onCalibrate] fits the Hero lanes to the open song's kalimba; without a song there is none.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsDialog(settings: Settings, onDismiss: () -> Unit) {
+fun SettingsDialog(settings: Settings, onDismiss: () -> Unit, onCalibrate: (() -> Unit)? = null) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             shape = MaterialTheme.shapes.large,
@@ -138,6 +144,16 @@ fun SettingsDialog(settings: Settings, onDismiss: () -> Unit) {
                     Switch(checked = settings.approachGlow, onCheckedChange = settings::updateApproachGlow)
                 }
 
+                if (onCalibrate != null) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.calibration_lanes), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        OutlinedButton(onClick = onCalibrate, modifier = Modifier.padding(start = 16.dp)) {
+                            Icon(CalibrationIcon, null, Modifier.size(18.dp))
+                            Text(stringResource(R.string.calibration), modifier = Modifier.padding(start = 8.dp))
+                        }
+                    }
+                }
+
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.skip_leading_pause), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     Switch(checked = settings.skipLeadingPause, onCheckedChange = settings::updateSkipLeadingPause)
@@ -149,6 +165,17 @@ fun SettingsDialog(settings: Settings, onDismiss: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.mic_song_sound), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     Switch(checked = settings.micSongSound, onCheckedChange = settings::updateMicSongSound)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.mode_waiting), style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            stringResource(R.string.mode_waiting_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(checked = settings.practiceWaiting, onCheckedChange = settings::updatePracticeWaiting)
                 }
                 Text(stringResource(R.string.mic_sensitivity), style = MaterialTheme.typography.titleMedium)
                 Row(verticalAlignment = Alignment.CenterVertically) {

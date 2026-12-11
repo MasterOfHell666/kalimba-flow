@@ -56,6 +56,7 @@
     <string name="max_pause">Shorten pauses</string>
     <string name="max_pause_hint">A pause longer than this many dashes of the tab is cut down to it</string>
     <string name="calibration">Calibrate</string>
+    <string name="calibration_lanes">Hero: lane width and position</string>
     <string name="calibration_hint">Drag and pinch the lanes with two fingers until they lie over the tines.</string>
     <string name="calibration_width">Width %1$d mm</string>
     <string name="calibration_offset">Shift %1$s mm</string>
@@ -102,7 +103,8 @@
     <string name="score_reset">Start over</string>
     <string name="mic_latency">Microphone latency correction: %1$d ms</string>
     <string name="mic_latency_hint">Taken off every note heard. The score suggests it after a song.</string>
-    <string name="mode_waiting">Wait for me</string>
+    <string name="mode_waiting">Waiting mode</string>
+    <string name="mode_waiting_hint">The song stops at each note until you play it.</string>
     <string name="score_played">Notes played</string>
     <string name="score_short_waiting" translatable="false">✓%1$d ✗%2$d</string>
     <string name="metronome_sync">In the song\'s tempo</string>

@@ -48,12 +48,13 @@
     <string name="language_system">Как в системе</string>
     <string name="labels_none">Без подписей</string>
     <string name="fall_time">Hero: нота падает %1$s с</string>
-    <string name="mode_tab">Табулатура</string>
+    <string name="mode_tab">Табы</string>
     <string name="mode_hero">Hero</string>
     <string name="skip_leading_pause">Пропускать паузу в начале</string>
     <string name="max_pause">Сокращение пауз</string>
     <string name="max_pause_hint">Пауза длиннее этого числа прочерков табулатуры сокращается до него</string>
     <string name="calibration">Калибровка</string>
+    <string name="calibration_lanes">Hero: ширина и положение дорожек</string>
     <string name="calibration_hint">Двигайте и растягивайте дорожки двумя пальцами, пока они не лягут над язычками.</string>
     <string name="calibration_width">Ширина %1$d мм</string>
     <string name="calibration_offset">Сдвиг %1$s мм</string>
@@ -99,7 +100,8 @@
     <string name="score_reset">Сначала</string>
     <string name="mic_latency">Поправка на задержку микрофона: %1$d мс</string>
     <string name="mic_latency_hint">Вычитается из каждой услышанной ноты. Результат песни подскажет её.</string>
-    <string name="mode_waiting">Ожидание</string>
+    <string name="mode_waiting">Режим ожидания</string>
+    <string name="mode_waiting_hint">Песня останавливается на каждой ноте, пока вы её не сыграете.</string>
     <string name="score_played">Сыграно нот</string>
     <string name="metronome_sync">В темпе песни</string>
     <string name="metronome_sync_hint">Щелчки на долях песни, первая доля такта громче; темп воспроизведения они учитывают. Сейчас %1$d BPM.</string>

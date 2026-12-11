@@ -128,7 +128,6 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
                         app = app,
                         songId = route.removePrefix(SONG),
                         onBack = { route = LIBRARY },
-                        onSettings = { showSettings = true },
                     )
                 }
             } else {
