@@ -207,9 +207,10 @@ class PluckDetector(sampleRate: Int, pitches: List<Int>) {
     }
 
     /**
-     * Decides on the rises of a closed cluster, measured now: the largest first, each against the
-     * plucks taken before it. (Not the loudest estimated pluck first: a band only touched by the
-     * start of another tine's sound has hardly begun to rise, and its loudness would come out large.)
+     * Decides on the rises of a closed cluster, measured now: the loudest pluck first (how loud,
+     * from the rise and how far the band has risen by now), each against the plucks taken before it.
+     * (Not the largest rise first: a finger damping a ringing tine to pluck it again holds back its
+     * own band's rise, while the neighbors' bands catch the change at once.)
      */
     private fun judge(now: Long): List<HeardTine> {
         val at = slot(now)
@@ -224,7 +225,7 @@ class PluckDetector(sampleRate: Int, pitches: List<Int>) {
             val start = onset(c, now)
             val shape = response[c.tine][c.tine][age(now, start)]
             Rise(c, rise, start, rise / max(shape, MIN_SHAPE))
-        }.sortedByDescending { it.rise }
+        }.sortedByDescending { it.amplitude }
 
         val heard = ArrayList<HeardTine>()
         val fresh = FloatArray(count)
@@ -393,8 +394,11 @@ class PluckDetector(sampleRate: Int, pitches: List<Int>) {
         /** by this share of the level it rises from (a ringing tine plucked again), */
         const val REL_RISE = 0.5f
 
-        /** and by this much at the middle sensitivity, in input amplitude. */
-        const val MIN_LEVEL = 0.003f
+        /**
+         * and by this much at the middle sensitivity, in input amplitude. The phone's own speaker at a
+         * low volume, heard through its unprocessed microphone, comes in at about 0.002.
+         */
+        const val MIN_LEVEL = 0.0012f
 
         /** A rise this share of the threshold counts only where the song expects the tine. */
         const val WEAK = 0.5f
