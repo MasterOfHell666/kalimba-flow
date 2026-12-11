@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.kalimbaflow.R
+import com.kalimbaflow.core.Grade
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.Performance
@@ -60,8 +61,9 @@ private const val GLOW_SECONDS = 0.3
 
 /** How long the hit strip of a tine lights up after the microphone heard it, in nanoseconds. */
 private const val HEARD_NANOS = 400_000_000L
-private val PlayedColor = Color(0xFF5BD46A)
-private val WrongColor = Color(0xFFE5484D)
+
+/** How long a note's grade shows over the hit line, in nanoseconds. */
+private const val GRADE_NANOS = 700_000_000L
 
 /**
  * Hero-mode (REQUIREMENTS.md, section 4): notes fall down lanes that lie over the real tines and
@@ -73,7 +75,8 @@ private val WrongColor = Color(0xFFE5484D)
  * pause before the loop: the notes before it are not played then.
  *
  * While the microphone listens ([performance] is given), a note heard played leaves the field and
- * its tine's strip lights up green, a chord once most of it is heard; a wrong tine's strip lights up red.
+ * its tine's strip lights up in the color of its grade, a chord once most of it is heard; a wrong
+ * tine's strip lights up red. The grade shows over the hit line for a moment.
  */
 @Composable
 fun HeroView(
@@ -112,6 +115,10 @@ fun HeroView(
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     val currentCalibration by rememberUpdatedState(calibration)
     val closeness = remember(tines.size) { FloatArray(tines.size) } // per tine, filled on every frame
+    val gradeNames = Grade.entries.map { stringResource(gradeName(it)) }
+    val gradeLabels = remember(gradeNames) {
+        gradeNames.map { textMeasurer.measure(it, TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Bold), softWrap = false) }
+    }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val widthPx = constraints.maxWidth.toFloat()
@@ -242,7 +249,8 @@ fun HeroView(
                 }
                 var k = firstAtOrAfter(eventSeconds, now - HEARD_SPAN).coerceAtLeast(visibleFrom)
                 while (k <= visibleTo && k < events.size && eventSeconds[k] <= now + window) {
-                    events[k].notes.forEachIndexed { j, note -> flash(note.tine, PlayedColor, performance.heardAt(k, j)) }
+                    val color = gradeColor(performance.grade(k) ?: Grade.EXACT)
+                    events[k].notes.forEachIndexed { j, note -> flash(note.tine, color, performance.heardAt(k, j)) }
                     k++
                 }
                 performance.wrongNotes.forEach { flash(it.tine, WrongColor, it.time) }
@@ -290,6 +298,28 @@ fun HeroView(
                     }
                 }
                 i++
+            }
+
+            // Grades over the hit line, above the event's lowest-sounding tine.
+            if (performance != null) {
+                val frameTime = clock.value
+                var k = firstAtOrAfter(eventSeconds, now - HEARD_SPAN).coerceAtLeast(visibleFrom)
+                while (k <= visibleTo && k < events.size && eventSeconds[k] <= now + window) {
+                    val grade = performance.grade(k)
+                    val age = frameTime - performance.gradedAt(k)
+                    if (grade != null && age in 0..GRADE_NANOS) {
+                        val label = gradeLabels[grade.ordinal]
+                        val cx = (blockLeft + (events[k].notes[0].tine + 0.5f) * laneWidth)
+                            .coerceIn(blockLeft + label.size.width / 2f, blockLeft + blockWidth - label.size.width / 2f)
+                        val rise = age.toFloat() / GRADE_NANOS
+                        drawText(
+                            label,
+                            color = gradeColor(grade).copy(alpha = 1 - rise),
+                            topLeft = Offset(cx - label.size.width / 2f, stripTop - label.size.height * (1.2f + rise)),
+                        )
+                    }
+                    k++
+                }
             }
         }
 

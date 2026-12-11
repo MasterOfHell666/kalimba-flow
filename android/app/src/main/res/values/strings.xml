@@ -88,4 +88,18 @@
     <string name="mic_sensitivity">Microphone sensitivity</string>
     <string name="mic_denied">Without access to the microphone the app can\'t hear the kalimba</string>
     <string name="mic_failed">The microphone can\'t be opened</string>
+    <string name="grade_exact">Exact</string>
+    <string name="grade_early">Early</string>
+    <string name="grade_late">Late</string>
+    <string name="grade_missed">Missed</string>
+    <string name="score_title">Score</string>
+    <string name="score_short" translatable="false">%1$d/%2$d</string>
+    <string name="score_accuracy">%1$d%% of the notes played</string>
+    <string name="score_wrong">Wrong notes</string>
+    <string name="score_offset_late">On average you play %1$d ms late.</string>
+    <string name="score_offset_early">On average you play %1$d ms early.</string>
+    <string name="score_apply_offset">Take it into account</string>
+    <string name="score_reset">Start over</string>
+    <string name="mic_latency">Microphone latency correction: %1$d ms</string>
+    <string name="mic_latency_hint">Taken off every note heard. The score suggests it after a song.</string>
 </resources>

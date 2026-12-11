@@ -86,4 +86,17 @@
     <string name="mic_sensitivity">Чувствительность микрофона</string>
     <string name="mic_denied">Без доступа к микрофону приложение не слышит калимбу</string>
     <string name="mic_failed">Не удалось включить микрофон</string>
+    <string name="grade_exact">Точно</string>
+    <string name="grade_early">Рано</string>
+    <string name="grade_late">Поздно</string>
+    <string name="grade_missed">Мимо</string>
+    <string name="score_title">Результат</string>
+    <string name="score_accuracy">Сыграно %1$d%% нот</string>
+    <string name="score_wrong">Лишние ноты</string>
+    <string name="score_offset_late">В среднем вы играете на %1$d мс позже.</string>
+    <string name="score_offset_early">В среднем вы играете на %1$d мс раньше.</string>
+    <string name="score_apply_offset">Учесть</string>
+    <string name="score_reset">Сначала</string>
+    <string name="mic_latency">Поправка на задержку микрофона: %1$d мс</string>
+    <string name="mic_latency_hint">Вычитается из каждой услышанной ноты. Результат песни подскажет её.</string>
 </resources>

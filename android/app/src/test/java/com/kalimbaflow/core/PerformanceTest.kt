@@ -89,13 +89,59 @@ class PerformanceTest {
     }
 
     @Test
-    fun rewindForgetsWhatFollows() {
+    fun jumpBackForgetsWhatFollowsButNotTheScore() {
         val p = Performance(song(listOf("C4"), listOf("D4"), listOf("E4")))
         p.hear(pluck("C4", 0.0), 1.0)
         p.hear(pluck("D4", 1.0), 1.0)
         p.hear(pluck("E4", 2.0), 1.0)
-        p.rewind(1.0)
+        p.jumpTo(1.0)
         assertTrue(p.isPlayed(0))
         assertFalse(p.isPlayed(1) || p.isPlayed(2))
+        assertEquals(3, p.score.played)
+        p.hear(pluck("D4", 1.0), 1.0)
+        assertEquals(4, p.score.played)
+    }
+
+    @Test
+    fun gradesByTimeInRealSeconds() {
+        val p = Performance(song(listOf("C4"), listOf("D4"), listOf("E4"), listOf("F4")))
+        p.hear(pluck("C4", 0.05), 1.0)
+        p.hear(pluck("D4", 0.85), 1.0)
+        p.hear(pluck("E4", 2.2), 1.0)
+        // At half speed 0.1 song seconds are 0.2 real ones: late.
+        p.hear(pluck("F4", 3.1), 0.5)
+        assertEquals(listOf(Grade.EXACT, Grade.EARLY, Grade.LATE, Grade.LATE), (0..3).map { p.grade(it) })
+        assertEquals((0.05 - 0.15 + 0.2 + 0.2) / 4, p.score.meanOffset, 1e-9)
+    }
+
+    @Test
+    fun noteNotPlayedInTimeIsMissed() {
+        val p = Performance(song(listOf("C4"), listOf("D4"), listOf("E4")))
+        p.hear(pluck("C4", 0.0), 1.0)
+        p.advance(1.2, 1.0, 0L)
+        assertEquals(null, p.grade(1))
+        p.advance(1.31, 1.0, 0L)
+        assertEquals(Grade.MISSED, p.grade(1))
+        // Too late to play it now: a wrong note.
+        p.hear(pluck("D4", 1.31), 1.0)
+        assertEquals(1, p.score.wrongNotes)
+        assertEquals(1, p.score[Grade.MISSED])
+    }
+
+    @Test
+    fun notesJumpedOverAreNotMissed() {
+        val p = Performance(song(listOf("C4"), listOf("D4"), listOf("E4"), listOf("F4")))
+        p.jumpTo(2.0)
+        p.advance(3.5, 1.0, 0L)
+        assertEquals(listOf(null, null, Grade.MISSED, Grade.MISSED), (0..3).map { p.grade(it) })
+        assertEquals(2, p.score.judged)
+    }
+
+    @Test
+    fun latencyIsTakenOffEveryPluck() {
+        val p = Performance(song(listOf("C4"), listOf("D4")), latency = 0.1)
+        p.hear(pluck("C4", 0.15), 1.0)
+        assertEquals(Grade.EXACT, p.grade(0))
+        assertEquals(0.05, p.score.meanOffset, 1e-9)
     }
 }

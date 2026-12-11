@@ -54,8 +54,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 private val HighlightColor = Color(0xFF8A5A1E)
 private val LoopColor = Color(0xFF4FA3E0)
-private val PlayedColor = Color(0xFF5BD46A)
-private val WrongColor = Color(0xFFE5484D)
 
 /** How long the highlight stays red after a wrong note, in nanoseconds. */
 private const val WRONG_NANOS = 400_000_000L
@@ -85,8 +83,8 @@ private class MeasureText(
  * notes and dashes, as in the converter's text. The item being heard is filled (a whole chord,
  * brackets included), and the view scrolls to keep it in the upper part of the screen.
  *
- * While the microphone listens ([performance] is given), the notes heard played turn green, and
- * the highlight turns red for a moment on a wrong note.
+ * While the microphone listens ([performance] is given), the notes graded take the color of their
+ * grade, and the highlight turns red for a moment on a wrong note.
  *
  * Each measure is one Text: a composable per note made opening a long song visibly slow.
  */
@@ -235,7 +233,8 @@ private fun MeasureView(
                     revision.value
                     for (j in measure.events.indices) {
                         val e = measure.events[j]
-                        if (e >= 0 && performance.isPlayed(e)) fill(measure.starts[j], measure.ends[j], PlayedColor.copy(alpha = 0.35f))
+                        val grade = if (e >= 0) performance.grade(e) else null
+                        if (grade != null) fill(measure.starts[j], measure.ends[j], gradeColor(grade).copy(alpha = 0.35f))
                     }
                 }
                 val k = current.value - measure.firstItem

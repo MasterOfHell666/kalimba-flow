@@ -45,6 +45,11 @@ class AudioEngine(private val bank: ToneBank) {
     /** Where playing from the start begins: before beat 0 when notes must first fall into view. */
     private var startBeat = 0.0
 
+    /** Seeks so far, and the last one: its beat and the first frame written after it. */
+    private var seeks = 0L
+    private var seekBeat = 0.0
+    private var seekFrame = 0L
+
     /** The song's notes are not played, the metronome is: while the microphone listens to the kalimba. */
     private var songMuted = false
 
@@ -161,11 +166,26 @@ class AudioEngine(private val bank: ToneBank) {
 
     fun isPlaying(): Boolean = synchronized(lock) { playing }
 
-    /** The beat being heard now. */
+    /** Whether the song has played to its end (not a loop, which has none). */
+    fun isAtEnd(): Boolean = synchronized(lock) { loopFirst < 0 && beat >= endBeat - EPS }
+
+    /**
+     * The beat being heard now. Right after a seek it is the new place already, though the speaker
+     * still plays the last few milliseconds before it.
+     */
     fun position(): Double {
         val head = track?.playbackHeadPosition?.toLong()?.and(0xFFFFFFFFL)
-        synchronized(lock) { return if (head == null) beat else beatAtFrame(head) }
+        synchronized(lock) {
+            return when {
+                head == null -> beat
+                head < seekFrame -> seekBeat
+                else -> beatAtFrame(head)
+            }
+        }
     }
+
+    /** Grows with every seek, a loop's repeat included: the song goes on from another place. */
+    fun seekCount(): Long = synchronized(lock) { seeks }
 
     /**
      * The beat the speaker was playing (or will play) at [time], a System.nanoTime() moment close to
@@ -192,6 +212,9 @@ class AudioEngine(private val bank: ToneBank) {
     }
 
     private fun seekLocked(toBeat: Double) {
+        seeks++
+        seekBeat = toBeat
+        seekFrame = framesWritten
         beat = toBeat
         next = events.indexOfFirst { it.beat >= toBeat - EPS }.let { if (it < 0) events.size else it }
         // In the pause before a loop repeat the notes preceding the loop stay silent.

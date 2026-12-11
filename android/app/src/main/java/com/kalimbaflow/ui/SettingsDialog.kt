@@ -165,6 +165,17 @@ fun SettingsDialog(settings: Settings, onDismiss: () -> Unit) {
                         modifier = Modifier.padding(start = 16.dp),
                     )
                 }
+                Text(stringResource(R.string.mic_latency, settings.micLatencyMs), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.mic_latency_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Slider(
+                    value = settings.micLatencyMs.toFloat(),
+                    onValueChange = { settings.updateMicLatency((it / LATENCY_STEP).roundToInt() * LATENCY_STEP) },
+                    valueRange = MIN_LATENCY.toFloat()..MAX_LATENCY.toFloat(),
+                )
 
                 if (Build.VERSION.SDK_INT >= 33) LanguageChoice()
 
@@ -202,6 +213,10 @@ private fun MaxPauseField(settings: Settings) {
 }
 
 private fun parsePause(text: String) = text.trim().toIntOrNull()?.takeIf { it in MIN_PAUSE..MAX_PAUSE }
+
+const val MIN_LATENCY = -200
+const val MAX_LATENCY = 400
+private const val LATENCY_STEP = 10
 
 private const val MIN_PAUSE = 1
 private const val MAX_PAUSE = 64

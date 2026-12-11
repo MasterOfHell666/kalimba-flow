@@ -84,9 +84,11 @@ import com.kalimbaflow.audio.PluckListener
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.Song
+import com.kalimbaflow.core.Grade
 import com.kalimbaflow.core.PauseCut
 import com.kalimbaflow.core.Performance
 import com.kalimbaflow.core.Pluck
+import com.kalimbaflow.core.Score
 import com.kalimbaflow.core.SongFormatException
 import com.kalimbaflow.core.buildTab
 import com.kalimbaflow.core.tineLabel
@@ -242,7 +244,8 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     val listener = remember(original.instrument) {
         PluckListener(context.getSystemService(AudioManager::class.java), original.instrument.tines.map { it.pitch })
     }
-    val performance = remember(loaded, micOn) { Performance(loaded) }
+    val performance = remember(loaded, micOn, settings.micLatencyMs) { Performance(loaded, settings.micLatencyMs / 1000.0) }
+    var showScore by remember { mutableStateOf(false) }
     val revision = remember { mutableIntStateOf(0) }
     SideEffect { listener.sensitivity = settings.micSensitivity }
     LaunchedEffect(micOn, settings.micSongSound) { engine.setSongMuted(micOn && !settings.micSongSound) }
@@ -332,17 +335,27 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
     val clock = remember { mutableLongStateOf(0L) }
     var playing by remember { mutableStateOf(false) }
     LaunchedEffect(engine, performance) {
-        var last = engine.position()
+        var seeks = engine.seekCount()
         while (true) {
             val frame = withFrameNanos { it }
             val now = engine.position()
-            // Back to an earlier place (a loop's repeat, a jump): its notes are to be played again.
-            if (now < last - 1e-6) performance.rewind(now)
-            last = now
+            // Another place (a loop's repeat, a jump): its notes are to be played again, those jumped over are not missed.
+            val seek = engine.seekCount()
+            if (seek != seeks) {
+                performance.jumpTo(now)
+                seeks = seek
+            }
             position.doubleValue = now
+            val wasPlaying = playing
             playing = engine.isPlaying()
             listener.poll { tine ->
                 if (playing) performance.hear(Pluck(tine.tine, engine.beatAt(tine.time), tine.sure, tine.time), tempoFactor)
+            }
+            if (playing) performance.advance(now, tempoFactor, frame)
+            // Played to the end: the notes left are missed, and the score comes up.
+            if (wasPlaying && !playing && micOn && engine.isAtEnd()) {
+                performance.advance(Double.MAX_VALUE, tempoFactor, frame)
+                if (performance.score.judged > 0) showScore = true
             }
             revision.intValue = performance.revision
             if (micOn) clock.longValue = frame
@@ -366,6 +379,7 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             IconButton(onClick = {
                 val range = loopRange?.takeIf { loopOn }
                 engine.seek(if (range != null) events[range.first].beat - loopGap else startBeat)
+                performance.resetScore()
             }, modifier = center) { Icon(ToStartIcon, stringResource(R.string.to_start)) }
             FilledIconButton(onClick = { if (playing) engine.pause() else engine.play() }, modifier = center.size(56.dp)) {
                 if (playing) {
@@ -418,6 +432,7 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
             FilledIconToggleButton(checked = micOn, onCheckedChange = { toggleMic() }, modifier = center) {
                 Icon(MicIcon, stringResource(R.string.microphone))
             }
+            if (micOn) ScoreButton(performance, revision, onClick = { showScore = true }, modifier = center)
             SingleChoiceSegmentedButtonRow(center) {
                 SegmentedButton(
                     selected = !hero,
@@ -550,6 +565,21 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
         )
     }
 
+    if (showScore) {
+        ScoreDialog(
+            score = performance.score,
+            onApplyOffset = { ms ->
+                settings.updateMicLatency((settings.micLatencyMs + ms).coerceIn(MIN_LATENCY, MAX_LATENCY))
+                showScore = false
+            },
+            onReset = {
+                performance.resetScore()
+                showScore = false
+            },
+            onDismiss = { showScore = false },
+        )
+    }
+
     if (editTempo) {
         ValueDialog(
             title = stringResource(R.string.tempo_title),
@@ -579,6 +609,65 @@ private fun SongPlayer(app: KalimbaApp, original: LoadedSong, engine: AudioEngin
         }
     }
 }
+
+/** The notes played out of those judged so far; recomposed alone as they change. */
+@Composable
+private fun ScoreButton(performance: Performance, revision: androidx.compose.runtime.State<Int>, onClick: () -> Unit, modifier: Modifier) {
+    revision.value
+    val score = performance.score
+    TextButton(onClick = onClick, modifier = modifier) {
+        Text(stringResource(R.string.score_short, score.played, score.judged), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+/**
+ * The score of a run (REQUIREMENTS.md, section 14). How early or late the notes were on average
+ * can be taken off later plucks: the microphone's and the player's latency.
+ */
+@Composable
+private fun ScoreDialog(score: Score, onApplyOffset: (ms: Int) -> Unit, onReset: () -> Unit, onDismiss: () -> Unit) {
+    val offsetMs = (score.meanOffset * 1000).roundToInt()
+    val showOffset = score.played >= MIN_FOR_OFFSET && abs(offsetMs) >= MIN_OFFSET_MS
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.score_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (score.judged > 0) {
+                    Text(
+                        stringResource(R.string.score_accuracy, score.played * 100 / score.judged),
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                }
+                listOf(
+                    R.string.grade_exact to score[Grade.EXACT],
+                    R.string.grade_early to score[Grade.EARLY],
+                    R.string.grade_late to score[Grade.LATE],
+                    R.string.grade_missed to score[Grade.MISSED],
+                    R.string.score_wrong to score.wrongNotes,
+                ).forEach { (label, n) ->
+                    Row(Modifier.fillMaxWidth()) {
+                        Text(stringResource(label), modifier = Modifier.weight(1f))
+                        Text("$n", style = MaterialTheme.typography.titleMedium)
+                    }
+                }
+                if (showOffset) {
+                    Text(
+                        stringResource(if (offsetMs > 0) R.string.score_offset_late else R.string.score_offset_early, abs(offsetMs)),
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    OutlinedButton(onClick = { onApplyOffset(offsetMs) }) { Text(stringResource(R.string.score_apply_offset)) }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onClick = onReset) { Text(stringResource(R.string.score_reset)) } },
+    )
+}
+
+/** Notes played before how early or late they were on average is worth taking off. */
+private const val MIN_FOR_OFFSET = 8
+private const val MIN_OFFSET_MS = 15
 
 /**
  * Changes a note of the tab: to another tine, or to nothing. In a chord, the note to change is

@@ -59,6 +59,13 @@ class Settings(context: Context) {
     var micSensitivity by mutableFloatStateOf(prefs.getFloat("micSensitivity", 0.5f))
         private set
 
+    /**
+     * Milliseconds taken off every pluck the microphone hears before it is graded: what the
+     * microphone, the screen and the player's habit add to it.
+     */
+    var micLatencyMs by mutableIntStateOf(prefs.getInt("micLatencyMs", 0))
+        private set
+
     /** The order of the song list. */
     var songSort by mutableStateOf(
         prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
@@ -73,6 +80,11 @@ class Settings(context: Context) {
     fun updateMicSensitivity(value: Float) {
         micSensitivity = value
         prefs.edit().putFloat("micSensitivity", value).apply()
+    }
+
+    fun updateMicLatency(ms: Int) {
+        micLatencyMs = ms
+        prefs.edit().putInt("micLatencyMs", ms).apply()
     }
 
     fun updateApproachGlow(on: Boolean) {
