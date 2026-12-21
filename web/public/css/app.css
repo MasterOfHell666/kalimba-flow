@@ -569,3 +569,218 @@ input {
 .tab-text .mark {
   letter-spacing: -0.4em;
 }
+
+/* --- Song screen --------------------------------------------------------------------------- */
+
+.song-header {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.song-screen-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.song-error {
+  margin: 16px;
+  color: var(--error);
+}
+
+.song-player {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wraps onto a second line on a narrow screen (a phone in portrait). */
+.song-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 0 12px;
+}
+
+.icon-button.play-button {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+
+.loop-chip {
+  gap: 8px;
+  padding: 0 16px 0 12px;
+}
+
+/* Tab or Hero: a pill as small as its two words, colored as the buttons beside it. */
+.mode-switch {
+  display: inline-flex;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--surface-container-highest);
+}
+
+.mode-switch button {
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mode-switch button.selected {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.pick-banner {
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.pick-text {
+  flex: 1;
+}
+
+.song-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Tab ----------------------------------------------------------------------------------- */
+
+.tab-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  color: var(--on-surface);
+  line-height: 1.5;
+}
+
+.tab-flow {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.measure {
+  white-space: pre;
+  position: relative;
+}
+
+.tab-view .dash {
+  color: rgb(207 196 184 / 0.6);
+}
+
+.tab-view .moved {
+  text-decoration: underline;
+}
+
+.tab-view .in-loop {
+  background: rgb(79 163 224 / 0.12);
+}
+
+.tab-view.loop-on .in-loop {
+  background: rgb(79 163 224 / 0.3);
+}
+
+.tab-view .it.picked {
+  background: rgb(255 196 107 / 0.45);
+  border-radius: 6px;
+}
+
+.tab-view .it.exact,
+.tab-view .it.played {
+  background: rgb(91 212 106 / 0.35);
+  border-radius: 6px;
+}
+
+.tab-view .it.early,
+.tab-view .it.late {
+  background: rgb(242 179 61 / 0.35);
+  border-radius: 6px;
+}
+
+.tab-view .it.missed {
+  background: rgb(229 72 77 / 0.35);
+  border-radius: 6px;
+}
+
+/* The item being heard, over the loop's band: a whole chord, brackets included. */
+.tab-view .it.current {
+  background: var(--tab-highlight);
+  border-radius: 6px;
+  box-shadow: 2px 0 0 var(--tab-highlight), -2px 0 0 var(--tab-highlight);
+}
+
+.tab-view .it.current.wrong {
+  background: var(--wrong);
+  box-shadow: 2px 0 0 var(--wrong), -2px 0 0 var(--wrong);
+}
+
+/* --- Song dialogs -------------------------------------------------------------------------- */
+
+.value-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.value-row {
+  display: flex;
+  align-items: center;
+}
+
+.value-text {
+  padding: 0 16px;
+  font-size: 28px;
+}
+
+.value-step {
+  font-size: 28px;
+  min-width: 48px;
+}
+
+.metronome-hint {
+  margin-top: 8px;
+}
+
+.tine-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tine-button {
+  padding: 0 8px;
+  min-width: 48px;
+}
+
+.dialog-body > .dialog-text + .chips,
+.dialog-body > .chips + .dialog-text {
+  margin-top: 8px;
+}
