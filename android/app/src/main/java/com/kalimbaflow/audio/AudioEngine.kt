@@ -73,6 +73,7 @@ class AudioEngine(private val bank: ToneBank) {
 
     private class Voice(val data: FloatArray, var pos: Int, val key: Int) {
         var fade = -1 // samples left of a fade-out, -1 = not fading
+        var fadeAt = 0 // the sample of [data] where the fade-out starts: where the same tine is plucked again
     }
 
     private val voices = ArrayList<Voice>()
@@ -334,8 +335,13 @@ class AudioEngine(private val bank: ToneBank) {
     }
 
     private fun startVoice(data: FloatArray, offset: Int, key: Int) {
-        // Plucking a ringing tine again restarts its vibration: the old sound stops.
-        voices.forEach { if (it.key == key && it.fade < 0) it.fade = FADE }
+        // Plucking a ringing tine again restarts its vibration: the old sound stops, from the new pluck's frame on.
+        voices.forEach {
+            if (it.key == key && it.fade < 0) {
+                it.fade = FADE
+                it.fadeAt = it.pos + offset
+            }
+        }
         if (voices.size >= MAX_VOICES) voices.removeAt(0)
         voices.add(Voice(data, -offset, key))
     }
@@ -353,7 +359,7 @@ class AudioEngine(private val bank: ToneBank) {
                     break
                 }
                 var s = v.data[p]
-                if (v.fade >= 0) {
+                if (v.fade >= 0 && p >= v.fadeAt) {
                     if (v.fade == 0) {
                         finished = true
                         break
