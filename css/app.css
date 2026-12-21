@@ -1,0 +1,873 @@
+/* Kalimba Flow: the Android app's dark Material 3 theme (ui/Theme.kt) in CSS. */
+
+:root {
+  --primary: #ffc46b;
+  --on-primary: #2b1e14;
+  --primary-container: #5a3f22;
+  --on-primary-container: #ffe2b8;
+  --secondary: #9cc8e8;
+  --secondary-container: #4a4458;
+  --on-secondary-container: #e8def8;
+  --background: #15120f;
+  --surface: #15120f;
+  --surface-variant: #2a2520;
+  --surface-container: #221e1a;
+  --surface-container-high: #2a2520;
+  --surface-container-highest: #36343b;
+  --on-surface: #f2ebe3;
+  --on-surface-variant: #cfc4b8;
+  --outline: #938f99;
+  --outline-variant: #49454f;
+  --error: #f2b8b5;
+  --inverse-surface: #e6e0e9;
+  --inverse-on-surface: #322f35;
+
+  /* Note colors by octave, from the lowest (written with a comma) up. */
+  --octave-below: #7ec8ff;
+  --octave-middle: #f2ebe3;
+  --octave-above: #ffc46b;
+  --octave-two-above: #ff8fb8;
+
+  /* The colors of a note's grade everywhere: exact green, early or late amber, missed red. */
+  --played: #5bd46a;
+  --off-time: #f2b33d;
+  --wrong: #e5484d;
+
+  --tab-highlight: #8a5a1e;
+  --loop: #4fa3e0;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  /* No zoom on a double tap, no grey flash on a tap, no text selection or callout on a long press. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* The notch and the rounded corners are kept clear at the sides; in landscape iOS gives both sides
+   the same inset, so the middle of the screen stays where the kalimba's middle is. */
+#app {
+  height: 100%;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --- Buttons ------------------------------------------------------------------------------- */
+
+.icon-button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--on-surface-variant);
+}
+
+.icon-button:active:not(:disabled) {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.icon-button.filled {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.icon-button.checked {
+  color: var(--primary);
+}
+
+/* A round toggle, filled while it changes the playback (tempo, metronome, microphone). */
+.toggle-button {
+  flex: none;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--surface-container-highest);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.toggle-button.checked {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.text-button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.text-button:active:not(:disabled) {
+  background: rgb(255 196 107 / 0.12);
+}
+
+.outlined-button,
+.filled-button {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.outlined-button {
+  border: 1px solid var(--outline);
+  color: var(--primary);
+}
+
+.filled-button {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--outline);
+  color: var(--on-surface-variant);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.chip.selected {
+  border-color: transparent;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* --- Inputs -------------------------------------------------------------------------------- */
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  border: 2px solid var(--outline);
+  background: var(--surface-container-highest);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--outline);
+  transition: all 0.15s;
+}
+
+.switch:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.switch:checked::after {
+  top: 2px;
+  left: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--on-primary);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--primary);
+  height: 32px;
+  margin: 0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+}
+
+.row-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.row-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.row-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slider-row .slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.number-field {
+  width: 96px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 4px;
+  border: 1px solid var(--outline);
+  background: transparent;
+}
+
+.number-field.error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+}
+
+.radio-row input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+/* --- Dialogs ------------------------------------------------------------------------------- */
+
+.dialog {
+  padding: 0;
+  border: none;
+  border-radius: 28px;
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  width: min(560px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+}
+
+.dialog.wide {
+  width: min(640px, calc(100vw - 48px));
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 48px);
+  padding: 24px;
+}
+
+.dialog-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.dialog-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
+}
+
+.dialog-text {
+  margin: 0;
+  white-space: pre-wrap;
+  color: var(--on-surface-variant);
+  line-height: 1.45;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.snackbar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 200%);
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+  transition: transform 0.25s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.snackbar.shown {
+  transform: translate(-50%, 0);
+}
+
+/* --- Settings ------------------------------------------------------------------------------ */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.settings-section {
+  margin: 12px 0 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.settings-value {
+  flex: none;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.settings-tab-sample {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* --- Library ------------------------------------------------------------------------------- */
+
+.screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.library {
+  padding: 8px 16px 0;
+}
+
+.library-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.library-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin: 0 16px;
+  padding: 0 4px 0 16px;
+  border: 1px solid var(--outline);
+  border-radius: 28px;
+  color: var(--on-surface-variant);
+}
+
+.search-field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--on-surface);
+}
+
+.search-field::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* A narrow screen (a phone in portrait): the search gets a row of its own. */
+@media (max-width: 599px) {
+  .library-title {
+    flex: 1;
+  }
+  .search {
+    order: 1;
+    flex-basis: 100%;
+    margin: 4px 0 0;
+  }
+}
+
+.song-list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 8px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.song-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 8px 0 8px 16px;
+  border-top: 1px solid var(--outline-variant);
+  cursor: pointer;
+}
+
+.song-row:first-child {
+  border-top: none;
+}
+
+.song-row:active:not(.broken) {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.song-row.broken {
+  cursor: default;
+}
+
+.song-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-row-text > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-artist {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+.song-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.song-info {
+  font-size: 14px;
+  color: var(--on-surface-variant);
+}
+
+.song-row.broken .song-info {
+  color: var(--error);
+}
+
+.empty {
+  margin-top: 24px;
+  line-height: 1.45;
+}
+
+/* --- Tab text ------------------------------------------------------------------------------ */
+
+.tab-text {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* In a monospace font an octave mark takes a whole cell and drifts off its note: "1 ’". Pull it in. */
+.tab-text .mark {
+  letter-spacing: -0.4em;
+}
+
+/* --- Song screen --------------------------------------------------------------------------- */
+
+.song-header {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.song-screen-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.song-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.song-error {
+  margin: 16px;
+  color: var(--error);
+}
+
+.song-player {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wraps onto a second line on a narrow screen (a phone in portrait). */
+.song-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 0 12px;
+}
+
+.icon-button.play-button {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+
+.loop-chip {
+  gap: 8px;
+  padding: 0 16px 0 12px;
+}
+
+/* Tab or Hero: a pill as small as its two words, colored as the buttons beside it. */
+.mode-switch {
+  display: inline-flex;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--surface-container-highest);
+}
+
+.mode-switch button {
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mode-switch button.selected {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.pick-banner {
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.pick-text {
+  flex: 1;
+}
+
+.song-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Tab ----------------------------------------------------------------------------------- */
+
+.tab-view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  color: var(--on-surface);
+  line-height: 1.5;
+}
+
+.tab-flow {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.measure {
+  white-space: pre;
+  position: relative;
+}
+
+.tab-view .dash {
+  color: rgb(207 196 184 / 0.6);
+}
+
+.tab-view .moved {
+  text-decoration: underline;
+}
+
+.tab-view .in-loop {
+  background: rgb(79 163 224 / 0.12);
+}
+
+.tab-view.loop-on .in-loop {
+  background: rgb(79 163 224 / 0.3);
+}
+
+.tab-view .it.picked {
+  background: rgb(255 196 107 / 0.45);
+  border-radius: 6px;
+}
+
+.tab-view .it.exact,
+.tab-view .it.played {
+  background: rgb(91 212 106 / 0.35);
+  border-radius: 6px;
+}
+
+.tab-view .it.early,
+.tab-view .it.late {
+  background: rgb(242 179 61 / 0.35);
+  border-radius: 6px;
+}
+
+.tab-view .it.missed {
+  background: rgb(229 72 77 / 0.35);
+  border-radius: 6px;
+}
+
+/* The item being heard, over the loop's band: a whole chord, brackets included. */
+.tab-view .it.current {
+  background: var(--tab-highlight);
+  border-radius: 6px;
+  box-shadow: 2px 0 0 var(--tab-highlight), -2px 0 0 var(--tab-highlight);
+}
+
+.tab-view .it.current.wrong {
+  background: var(--wrong);
+  box-shadow: 2px 0 0 var(--wrong), -2px 0 0 var(--wrong);
+}
+
+/* --- Song dialogs -------------------------------------------------------------------------- */
+
+.value-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.value-row {
+  display: flex;
+  align-items: center;
+}
+
+.value-text {
+  padding: 0 16px;
+  font-size: 28px;
+}
+
+.value-step {
+  font-size: 28px;
+  min-width: 48px;
+}
+
+.metronome-hint {
+  margin-top: 8px;
+}
+
+.tine-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.tine-button {
+  padding: 0 8px;
+  min-width: 48px;
+}
+
+.dialog-body > .dialog-text + .chips,
+.dialog-body > .chips + .dialog-text {
+  margin-top: 8px;
+}
+
+/* --- Hero ---------------------------------------------------------------------------------- */
+
+.hero {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Down to the screen's very edge: the hit line is where the tines are. */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.calibration-panel {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(720px, calc(100% - 32px));
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-container-high);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calibration-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.steppers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-text {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.calibration-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.score-button {
+  font-size: 16px;
+}
+
+.score-accuracy {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.score-count {
+  font-weight: 500;
+}
+
+.score-offset {
+  margin-top: 8px;
+}
+
+.score-offset + .outlined-button {
+  margin-top: 8px;
+}
