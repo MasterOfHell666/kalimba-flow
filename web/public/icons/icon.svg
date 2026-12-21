@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- The Android launcher icon (res/drawable/ic_launcher_foreground.xml): kalimba tines, longest in the middle. -->
+  <rect x="18" y="18" width="72" height="72" fill="#2B1E14"/>
+  <path fill="#B0B8C0" d="M33,34h4v30h-4z"/>
+  <path fill="#C8D0D8" d="M40,34h4v36h-4z"/>
+  <path fill="#D8E0E8" d="M47,34h4v42h-4z"/>
+  <path fill="#FFC46B" d="M54,34h4v46h-4z"/>
+  <path fill="#D8E0E8" d="M61,34h4v40h-4z"/>
+  <path fill="#C8D0D8" d="M68,34h4v34h-4z"/>
+  <path fill="#B0B8C0" d="M75,34h4v28h-4z"/>
+  <path fill="#8A6A4A" d="M30,30h52v6h-52z"/>
+</svg>

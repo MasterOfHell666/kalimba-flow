@@ -17,6 +17,10 @@ const LIBRARY = "#/";
 const SONG = "#/song/";
 
 async function main() {
+  // Offline as the installed Android app; a page that isn't secure (a LAN address) has no service worker.
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  // The library is the user's: storage granted persistence isn't evicted when the device runs short of space.
+  navigator.storage?.persist();
   const catalog = Catalog.parse(await (await fetch("shared/instruments.json")).text());
   const app = { catalog, songs: new SongRepository(catalog) };
   await app.songs.installExamplesOnce();

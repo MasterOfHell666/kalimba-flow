@@ -10,6 +10,7 @@ import { h, iconButton, svg } from "./dom.js";
 import { heroView } from "./hero-view.js";
 import { BackIcon, CloseIcon, EditIcon, LoopIcon, MetronomeIcon, MicIcon, PauseIcon, PlayIcon, SaveIcon, SettingsIcon, ToStartIcon, UndoIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
+import { keepScreenOn } from "./keep-awake.js";
 import { openNoteEditDialog } from "./note-edit-dialog.js";
 import { MAX_LATENCY, MIN_LATENCY, openSettings } from "./settings-dialog.js";
 import { tabView } from "./tab-view.js";
@@ -69,6 +70,8 @@ export function songScreen({ app, id, onBack }) {
     undo.disabled = save.disabled = !edited();
   }
   showEdits();
+  // The screen stays on while a song is open: the phone stands over the kalimba, untouched.
+  const letScreenSleep = keepScreenOn();
 
   app.songs.load(id).then(
     (song) => {
@@ -150,6 +153,7 @@ export function songScreen({ app, id, onBack }) {
       disposed = true;
       player?.dispose();
       engine.stop();
+      letScreenSleep();
     },
   };
 }
