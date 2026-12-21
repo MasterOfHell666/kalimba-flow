@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { paths, sharedFiles } from "../tools/sync-shared.js";
+import { examplesIndex, paths, sharedFiles } from "../tools/sync-shared.js";
 
 test("the site's copies of the shared files are up to date (npm run sync)", () => {
   for (const file of sharedFiles()) {
@@ -15,4 +15,5 @@ test("the site's copies of the shared files are up to date (npm run sync)", () =
     }
     assert.equal(copy, original, `public/shared/${file} differs from shared/${file}`);
   }
+  assert.equal(readFileSync(join(paths.target, "examples", "index.json"), "utf8"), examplesIndex());
 });
