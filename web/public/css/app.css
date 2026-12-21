@@ -784,3 +784,63 @@ input {
 .dialog-body > .chips + .dialog-text {
   margin-top: 8px;
 }
+
+/* --- Hero ---------------------------------------------------------------------------------- */
+
+.hero {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* Down to the screen's very edge: the hit line is where the tines are. */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.calibration-panel {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(720px, calc(100% - 32px));
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-container-high);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.calibration-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.steppers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper-text {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.calibration-buttons {
+  display: flex;
+  gap: 8px;
+}
