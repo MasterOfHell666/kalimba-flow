@@ -1,5 +1,6 @@
 import { endBeat } from "../core/song.js";
 import { MarkLog } from "./engine-core.js";
+import { PluckDetector } from "./pluck-detector.js";
 import { accentTone, clickTone, renderKalimba } from "./tones.js";
 
 /**
@@ -29,8 +30,15 @@ export class AudioEngine {
     /** Commands sent and not taken yet: { value, seq }. */
     this.pendingPlaying = null;
     this.pendingSeek = null;
-    /** Called with every message of the worklet, after the engine took it in. */
-    this.onMessage = null;
+    /** The microphone while it listens: its stream and the node bringing it to the worklet. */
+    this.stream = null;
+    this.source = null;
+    /** Grows with every start and stop of listening, so a start the user called off ends there. */
+    this.listening = 0;
+    /** The detector's tables by the tines' pitches: they take a moment to work out. */
+    this.tables = new Map();
+    /** Tines heard and not polled yet: [tine, frame, sure]. */
+    this.heard = [];
 
     this.ready = this.ctx.audioWorklet.addModule(new URL("./engine-worklet.js", import.meta.url)).then(() => {
       const node = new AudioWorkletNode(this.ctx, "kalimba-engine", {
@@ -54,9 +62,9 @@ export class AudioEngine {
   }
 
   receive(data) {
-    if (data.state) this.state = data.state;
-    for (const [frame, beat, rate, end] of data.marks ?? []) this.marks.add(frame, beat, rate, end);
-    this.onMessage?.(data);
+    this.state = data.state;
+    for (const [frame, beat, rate, end] of data.marks) this.marks.add(frame, beat, rate, end);
+    if (this.stream) this.heard.push(...data.heard);
   }
 
   /** Lets the sound start: call from a user's touch. */
@@ -200,6 +208,75 @@ export class AudioEngine {
     let time = stamp.contextTime ?? ctx.currentTime;
     if (ctx.state === "running" && stamp.performanceTime) time += (performance.now() - stamp.performanceTime) / 1000;
     return Math.min(time, ctx.currentTime) * this.sampleRate;
+  }
+
+  // --- The microphone and the recognition of plucked tines (REQUIREMENTS.md, section 12) ---
+
+  /**
+   * Starts listening for the instrument's tines; call from a user's touch. Rejects as getUserMedia
+   * does (NotAllowedError: the user refused), or without mediaDevices on a page that isn't secure.
+   */
+  async startListening(instrument, sensitivity) {
+    this.resume();
+    const token = ++this.listening;
+    // On iOS a page that records needs the session that records and plays.
+    setAudioSession("play-and-record");
+    let stream;
+    try {
+      // Unprocessed input: noise suppression would take ringing tines for noise.
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      });
+      await this.ready;
+    } catch (e) {
+      if (token === this.listening) setAudioSession("playback");
+      throw e;
+    }
+    if (token !== this.listening) {
+      for (const track of stream.getTracks()) track.stop();
+      return;
+    }
+    this.stream = stream;
+    this.source = this.ctx.createMediaStreamSource(stream);
+    this.source.connect(this.node);
+    const pitches = instrument.tines.map((tine) => tine.pitch);
+    const key = pitches.join(",");
+    if (!this.tables.has(key)) this.tables.set(key, PluckDetector.tables(this.sampleRate, pitches));
+    this.send({ type: "listen", pitches, tables: this.tables.get(key), sensitivity });
+  }
+
+  stopListening() {
+    this.listening++;
+    if (!this.stream) return;
+    this.send({ type: "stopListening" });
+    this.source.disconnect();
+    for (const track of this.stream.getTracks()) track.stop();
+    this.stream = null;
+    this.source = null;
+    this.heard = [];
+    setAudioSession("playback");
+  }
+
+  /** 0..1: the higher, the softer a pluck is heard. */
+  setSensitivity(value) {
+    this.send({ type: "sensitivity", value });
+  }
+
+  /**
+   * Hands over the tines heard since the last call: { tine, sure, beat, time }. [beat] is where in
+   * the song the tine was plucked: the beat the speaker was playing then, the output being heard
+   * that much after it is rendered. [time] is that moment in performance.now().
+   */
+  poll(onTine) {
+    if (this.heard.length === 0) return;
+    const behind = this.ctx.currentTime * this.sampleRate - this.heardFrame();
+    const stamp = this.ctx.getOutputTimestamp();
+    const heard = this.heard;
+    this.heard = [];
+    for (const [tine, frame, sure] of heard) {
+      const at = frame - behind;
+      onTine({ tine, sure, beat: this.beatAtFrame(at), time: stamp.performanceTime + (at / this.sampleRate - stamp.contextTime) * 1000 });
+    }
   }
 }
 

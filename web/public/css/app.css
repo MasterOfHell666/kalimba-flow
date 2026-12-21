@@ -844,3 +844,30 @@ input {
   display: flex;
   gap: 8px;
 }
+
+.score-button {
+  font-size: 16px;
+}
+
+.score-accuracy {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.score-count {
+  font-weight: 500;
+}
+
+.score-offset {
+  margin-top: 8px;
+}
+
+.score-offset + .outlined-button {
+  margin-top: 8px;
+}

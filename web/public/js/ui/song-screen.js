@@ -1,17 +1,17 @@
 import { getEngine } from "../audio/engine.js";
 import { clickGrid } from "../core/click-grid.js";
 import { PauseCut, songWithPausesCut, tabWithPausesCut } from "../core/pauses.js";
-import { Performance } from "../core/performance.js";
+import { GRADES, Performance, pluck } from "../core/performance.js";
 import { LoadedSong, SongFormatError, withNoteAdded, withNoteChanged } from "../core/song.js";
 import { buildTab, isNote, tineLabel } from "../core/tab.js";
 import { settings } from "../data/settings.js";
 import { openDialog, showSnackbar, slider, switchRow } from "./dialogs.js";
 import { h, iconButton, svg } from "./dom.js";
 import { heroView } from "./hero-view.js";
-import { BackIcon, EditIcon, LoopIcon, MetronomeIcon, PauseIcon, PlayIcon, SaveIcon, SettingsIcon, ToStartIcon, UndoIcon, CloseIcon } from "./icons.js";
+import { BackIcon, CloseIcon, EditIcon, LoopIcon, MetronomeIcon, MicIcon, PauseIcon, PlayIcon, SaveIcon, SettingsIcon, ToStartIcon, UndoIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
 import { openNoteEditDialog } from "./note-edit-dialog.js";
-import { openSettings } from "./settings-dialog.js";
+import { MAX_LATENCY, MIN_LATENCY, openSettings } from "./settings-dialog.js";
 import { tabView } from "./tab-view.js";
 
 const MIN_TEMPO = 25;
@@ -19,6 +19,9 @@ const MAX_TEMPO = 150;
 const TEMPO_STEP = 5;
 const MIN_BPM = 30;
 const MAX_BPM = 240;
+/** Notes played before how early or late they were on average is worth taking off. */
+const MIN_FOR_OFFSET = 8;
+const MIN_OFFSET_MS = 15;
 
 /** The loop is being chosen on the tab: its first note, then its last. */
 const Pick = Object.freeze({ NONE: 0, FIRST: 1, LAST: 2 });
@@ -182,6 +185,10 @@ function songPlayer({ app, engine, original, onEdit }) {
     appliedStart: 0,
     playing: false,
     seeks: engine.seekCount(),
+    /** The microphone (REQUIREMENTS.md, section 12): plucked tines are matched to the song's notes. */
+    micOn: false,
+    micStarting: false,
+    shownRevision: -1,
   };
 
   // An edit drops a loop chosen in another song: discarding the edits brings back another song.
@@ -190,6 +197,7 @@ function songPlayer({ app, engine, original, onEdit }) {
   const hero = () => settings.get("heroMode");
   const events = () => state.loaded.song.events;
   const tempoFactor = () => state.tempoPercent / 100;
+  const waitMode = () => state.micOn && settings.get("practiceWaiting");
 
   // Hero starts this many beats before the song, and pauses as long before each loop repeat, so
   // the first notes have time to fall into view.
@@ -208,8 +216,13 @@ function songPlayer({ app, engine, original, onEdit }) {
     engine.load(state.loaded);
     engine.seek(at);
     engine.setClickGrid(clickGrid(state.original.song, state.pauseCut));
-    state.performance = new Performance(state.loaded, settings.get("micLatencyMs") / 1000);
+    newPerformance();
     buildMeasures();
+  }
+
+  /** A new run: for a new song, the microphone switched on or off, a new latency. */
+  function newPerformance() {
+    state.performance = new Performance(state.loaded, settings.get("micLatencyMs") / 1000);
   }
 
   function buildMeasures() {
@@ -231,7 +244,14 @@ function songPlayer({ app, engine, original, onEdit }) {
 
   let loopKey = null;
   let startKey = null;
+  let micKey = null;
   function applyEffects() {
+    const newMicKey = [state.micOn, settings.get("micSongSound"), waitMode()];
+    if (!sameKey(newMicKey, micKey)) {
+      micKey = newMicKey;
+      engine.setSongMuted(state.micOn && !settings.get("micSongSound"));
+      engine.setWaiting(waitMode());
+    }
     const { startBeat, loopGap } = timing();
     const range = loopOn() ? loopRange() : null;
     const newLoopKey = [state.loaded, range?.join(), loopGap];
@@ -261,6 +281,8 @@ function songPlayer({ app, engine, original, onEdit }) {
   const playButton = h("button", { class: "icon-button filled play-button", onclick: () => (engine.isPlaying() ? engine.pause() : engine.play()) });
   const tempoButton = h("button", { class: "toggle-button", onclick: editTempo });
   const metronomeButton = h("button", { class: "toggle-button", "aria-label": t("metronome"), title: t("metronome"), onclick: editMetronome }, svg(MetronomeIcon));
+  const micButton = h("button", { class: "toggle-button", "aria-label": t("microphone"), title: t("microphone"), onclick: toggleMic }, svg(MicIcon));
+  const scoreButton = h("button", { class: "text-button score-button", onclick: showScore });
   const loopChip = h(
     "button",
     {
@@ -299,6 +321,8 @@ function songPlayer({ app, engine, original, onEdit }) {
     playButton,
     tempoButton,
     metronomeButton,
+    micButton,
+    scoreButton,
     loopChip,
     loopEdit,
     modeSwitch,
@@ -362,6 +386,9 @@ function songPlayer({ app, engine, original, onEdit }) {
     tempoButton.classList.toggle("checked", state.tempoPercent !== 100);
     tempoButton.setAttribute("aria-label", t("tempo", state.tempoPercent));
     metronomeButton.classList.toggle("checked", state.metronomeOn);
+    micButton.classList.toggle("checked", state.micOn);
+    scoreButton.hidden = !state.micOn;
+    showScoreButton();
     loopChip.classList.toggle("checked", loopOn());
     loopEdit.hidden = loopRange() === null;
     modeSwitch.querySelectorAll("button").forEach((b, i) => {
@@ -389,7 +416,7 @@ function songPlayer({ app, engine, original, onEdit }) {
         middleOctave,
         octaveColors: settings.get("octaveColors"),
         approachGlow: settings.get("approachGlow"),
-        performance: null,
+        performance: state.micOn ? state.performance : null,
         calibrating: state.calibrating,
       });
     } else {
@@ -405,7 +432,7 @@ function songPlayer({ app, engine, original, onEdit }) {
         middleOctave,
         octaveColors: settings.get("octaveColors"),
         fontSize: settings.get("tabFontSize"),
-        performance: null,
+        performance: state.micOn ? state.performance : null,
         autoScroll: state.pick === Pick.NONE,
       });
     }
@@ -415,6 +442,39 @@ function songPlayer({ app, engine, original, onEdit }) {
     playButton.replaceChildren(svg(state.playing ? PauseIcon : PlayIcon, 32));
     playButton.setAttribute("aria-label", t(state.playing ? "pause" : "play"));
     playButton.title = t(state.playing ? "pause" : "play");
+  }
+
+  /** The notes played out of those judged so far. */
+  function showScoreButton() {
+    const score = state.performance.score;
+    state.shownRevision = state.performance.revision;
+    scoreButton.textContent = waitMode() ? t("score_short_waiting", score.awaitedPlayed, score.wrongNotes) : t("score_short", score.played, score.judged);
+  }
+
+  function toggleMic() {
+    if (state.micStarting) return;
+    if (state.micOn) {
+      setMic(false);
+      return;
+    }
+    state.micStarting = true;
+    engine.startListening(instrument, settings.get("micSensitivity")).then(
+      () => {
+        state.micStarting = false;
+        if (!disposed) setMic(true);
+      },
+      (e) => {
+        state.micStarting = false;
+        showSnackbar(t(e?.name === "NotAllowedError" ? "mic_denied" : "mic_failed"));
+      },
+    );
+  }
+
+  function setMic(on) {
+    if (!on) engine.stopListening();
+    state.micOn = on;
+    newPerformance();
+    update();
   }
 
   function switchMode(toHero) {
@@ -547,6 +607,49 @@ function songPlayer({ app, engine, original, onEdit }) {
     showHint();
   }
 
+  /**
+   * The score of a run (REQUIREMENTS.md, section 14). How early or late the notes were on average
+   * can be taken off later plucks: the microphone's and the player's latency.
+   */
+  function showScore() {
+    const score = state.performance.score;
+    const waiting = waitMode();
+    const offsetMs = Math.round(score.meanOffset * 1000);
+    const showOffset = !waiting && score.played >= MIN_FOR_OFFSET && Math.abs(offsetMs) >= MIN_OFFSET_MS;
+    // Waiting mode grades nothing: what was played, and the wrong notes.
+    const rows = waiting ? [["score_played", score.awaitedPlayed]] : GRADES.map((g) => [`grade_${g}`, score.get(g)]);
+    rows.push(["score_wrong", score.wrongNotes]);
+    const d = openDialog({
+      title: t("score_title"),
+      body: [
+        score.judged > 0 && !waiting ? h("p", { class: "score-accuracy", text: t("score_accuracy", Math.floor((score.played * 100) / score.judged)) }) : null,
+        ...rows.map(([label, n]) => h("div", { class: "score-row" }, h("span", { text: t(label) }), h("span", { class: "score-count", text: String(n) }))),
+        showOffset ? h("p", { class: "dialog-text score-offset", text: t(offsetMs > 0 ? "score_offset_late" : "score_offset_early", Math.abs(offsetMs)) }) : null,
+        showOffset
+          ? h("button", {
+              class: "outlined-button",
+              text: t("score_apply_offset"),
+              onclick: () => {
+                settings.set("micLatencyMs", clamp(settings.get("micLatencyMs") + offsetMs, MIN_LATENCY, MAX_LATENCY));
+                d.close();
+              },
+            })
+          : null,
+      ],
+      buttons: [
+        {
+          label: t("score_reset"),
+          onClick: () => {
+            state.performance.resetScore();
+            d.close();
+          },
+        },
+        { label: t("ok"), onClick: () => d.close() },
+      ],
+      onDismiss: () => d.close(),
+    });
+  }
+
   function showSettings() {
     openSettings({
       onCalibrate: () => {
@@ -564,7 +667,9 @@ function songPlayer({ app, engine, original, onEdit }) {
     } else if (key === "labelMode") {
       buildMeasures();
     } else if (key === "micLatencyMs") {
-      state.performance = new Performance(state.loaded, settings.get("micLatencyMs") / 1000);
+      newPerformance();
+    } else if (key === "micSensitivity") {
+      engine.setSensitivity(settings.get("micSensitivity"));
     }
     update();
   });
@@ -575,28 +680,51 @@ function songPlayer({ app, engine, original, onEdit }) {
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const position = engine.position();
+    const performance = state.performance;
     // Another place (a loop's repeat, a jump): its notes are to be played again, those jumped over are not missed.
     const seeks = engine.seekCount();
     if (seeks !== state.seeks) {
-      state.performance.jumpTo(position);
+      performance.jumpTo(position);
       state.seeks = seeks;
     }
+    const wasPlaying = state.playing;
     const playing = engine.isPlaying();
-    if (playing !== state.playing) {
+    if (playing !== wasPlaying) {
       state.playing = playing;
       showPlaying();
     }
+    const waiting = waitMode();
+    engine.poll((heard) => {
+      if (!playing) return;
+      const p = pluck(heard.tine, heard.beat, heard.sure, heard.time);
+      if (waiting) {
+        const awaited = engine.awaitedEvent();
+        if (performance.hearAwaited(p, awaited, tempoFactor())) engine.release(awaited);
+      } else {
+        performance.hear(p, tempoFactor());
+      }
+    });
+    if (playing && !waiting) performance.advance(position, tempoFactor(), now);
+    // Played to the end: the notes left are missed, and the score comes up.
+    if (wasPlaying && !playing && state.micOn && engine.isAtEnd()) {
+      performance.advance(Infinity, tempoFactor(), now);
+      if (performance.score.judged > 0) showScore();
+    }
+    if (state.micOn && performance.revision !== state.shownRevision) showScoreButton();
     if (hero()) heroField.frame(position, now);
     else tab.frame(position, now);
   }
   raf = requestAnimationFrame(frame);
 
-  // The music stops when the app goes to the background.
+  // The music stops when the app goes to the background; no listening there either.
   const onVisibility = () => {
-    if (document.hidden) engine.pause();
+    if (!document.hidden) return;
+    engine.pause();
+    if (state.micOn) setMic(false);
   };
   document.addEventListener("visibilitychange", onVisibility);
 
+  let disposed = false;
   update();
 
   return {
@@ -604,7 +732,9 @@ function songPlayer({ app, engine, original, onEdit }) {
     setOriginal,
     showSettings,
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
+      engine.stopListening();
       unsubscribe();
       document.removeEventListener("visibilitychange", onVisibility);
       heroField.dispose();
