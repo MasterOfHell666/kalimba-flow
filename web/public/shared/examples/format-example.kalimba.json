@@ -1,0 +1,27 @@
+{
+  "format": "kalimba-flow-song",
+  "version": 1,
+  "title": "Format example",
+  "artist": "",
+  "instrument": "kalimba-21",
+  "tuning": "c-major",
+  "timeSignature": [4, 4],
+  "tempo": [{ "beat": 0, "bpm": 90 }],
+  "events": [
+    { "beat": 0, "duration": 1, "notes": [{ "tine": 12, "pitch": 60 }, { "tine": 13, "pitch": 64 }, { "tine": 14, "pitch": 67 }] },
+    { "beat": 1, "duration": 1, "notes": [{ "tine": 12, "pitch": 60 }] },
+    { "beat": 2, "duration": 1, "notes": [{ "tine": 14, "pitch": 67 }] },
+    { "beat": 3, "duration": 1, "notes": [{ "tine": 14, "pitch": 67 }] },
+    { "beat": 4, "duration": 1, "notes": [{ "tine": 5, "pitch": 69 }] },
+    { "beat": 5, "duration": 1, "notes": [{ "tine": 5, "pitch": 69 }] },
+    { "beat": 6, "duration": 2, "notes": [{ "tine": 14, "pitch": 67 }] },
+    { "beat": 8, "duration": 0.5, "notes": [{ "tine": 6, "pitch": 65 }] },
+    { "beat": 8.5, "duration": 0.5, "notes": [{ "tine": 6, "pitch": 65 }] },
+    { "beat": 9, "duration": 1, "notes": [{ "tine": 13, "pitch": 64 }] },
+    { "beat": 10, "duration": 0.25, "notes": [{ "tine": 7, "pitch": 62 }] },
+    { "beat": 10.25, "duration": 0.75, "notes": [{ "tine": 12, "pitch": 60 }] },
+    { "beat": 11, "duration": 1, "notes": [{ "tine": 11, "pitch": 57 }] },
+    { "beat": 12, "duration": 4, "notes": [{ "tine": 16, "pitch": 74 }] }
+  ],
+  "source": { "type": "manual", "notes": "Format example for SONG_FORMAT.md" }
+}

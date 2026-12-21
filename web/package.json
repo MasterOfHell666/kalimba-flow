@@ -1,0 +1,11 @@
+{
+  "name": "kalimba-flow-web",
+  "private": true,
+  "description": "Kalimba Flow for the browser: a static site in public/, no build step and no dependencies",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "sync": "node tools/sync-shared.js",
+    "serve": "node tools/serve.js"
+  }
+}

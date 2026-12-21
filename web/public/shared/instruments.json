@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "defaultInstrument": "kalimba-21",
+  "defaultTuning": "c-major",
+  "labelMiddleOctave": 4,
+  "instruments": [
+    {
+      "id": "kalimba-17",
+      "name": { "ru": "Калимба 17 нот", "en": "Kalimba, 17 keys" },
+      "tines": ["D6", "B5", "G5", "E5", "C5", "A4", "F4", "D4", "C4", "E4", "G4", "B4", "D5", "F5", "A5", "C6", "E6"]
+    },
+    {
+      "id": "kalimba-21",
+      "name": { "ru": "Калимба 21 нота", "en": "Kalimba, 21 keys" },
+      "tines": ["D6", "B5", "G5", "E5", "C5", "A4", "F4", "D4", "B3", "G3", "F3", "A3", "C4", "E4", "G4", "B4", "D5", "F5", "A5", "C6", "E6"]
+    }
+  ],
+  "tunings": [
+    { "id": "c-major", "name": { "ru": "До мажор", "en": "C major" }, "shifts": {} },
+    { "id": "g-major", "name": { "ru": "Соль мажор", "en": "G major" }, "shifts": { "F": 1 } },
+    { "id": "d-major", "name": { "ru": "Ре мажор", "en": "D major" }, "shifts": { "F": 1, "C": 1 } },
+    { "id": "a-major", "name": { "ru": "Ля мажор", "en": "A major" }, "shifts": { "F": 1, "C": 1, "G": 1 } },
+    { "id": "f-major", "name": { "ru": "Фа мажор", "en": "F major" }, "shifts": { "B": -1 } },
+    { "id": "bb-major", "name": { "ru": "Си-бемоль мажор", "en": "B♭ major" }, "shifts": { "B": -1, "E": -1 } },
+    { "id": "a-harmonic-minor", "name": { "ru": "Ля минор гармонический", "en": "A harmonic minor" }, "shifts": { "G": 1 } },
+    { "id": "e-harmonic-minor", "name": { "ru": "Ми минор гармонический", "en": "E harmonic minor" }, "shifts": { "F": 1, "D": 1 } },
+    { "id": "d-harmonic-minor", "name": { "ru": "Ре минор гармонический", "en": "D harmonic minor" }, "shifts": { "B": -1, "C": 1 } }
+  ]
+}
