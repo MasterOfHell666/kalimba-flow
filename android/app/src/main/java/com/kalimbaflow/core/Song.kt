@@ -55,6 +55,23 @@ class LoadedSong(val song: Song, val instrument: Instrument) {
     val tempoMap = TempoMap(song.tempo)
 }
 
+/** A song on some kalimba, and how many of its notes that kalimba has no tine for. */
+class FittedSong(val loaded: LoadedSong, val missing: Int)
+
+/**
+ * The song on another kalimba, in the same tuning. With any notes missing there the song stays on
+ * its own kalimba, whole.
+ */
+fun LoadedSong.onInstrument(instrumentId: String, catalog: Catalog): FittedSong {
+    if (song.instrument == instrumentId) return FittedSong(this, 0)
+    val target = requireNotNull(catalog.build(instrumentId, song.tuning)) { "unknown instrument: $instrumentId" }
+    val tineByPitch = target.tines.associate { it.pitch to it.index }
+    val missing = song.events.sumOf { e -> e.notes.count { it.pitch !in tineByPitch } }
+    if (missing > 0) return FittedSong(this, missing)
+    val events = song.events.map { e -> e.copy(notes = e.notes.map { it.copy(tine = tineByPitch.getValue(it.pitch)) }) }
+    return FittedSong(LoadedSong(song.copy(instrument = instrumentId, events = events), target), 0)
+}
+
 class SongFormatException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
 private val NOTE_STATUSES = setOf("exact", "octave", "replaced")

@@ -25,6 +25,9 @@
     <string name="import_some_failed">Not all files were imported</string>
     <string name="import_some_failed_message">Added: %1$d, updated: %2$d.\n\nNot imported:\n\n%3$s</string>
     <string name="song_broken">The file is damaged: %1$s</string>
+    <string name="kalimba_mismatch_title">The song doesn\'t fit your kalimba</string>
+    <string name="kalimba_mismatch_message">Your kalimba has %1$d tines, the song is written for %2$d.\n\nNotes your kalimba doesn\'t have: %3$d of %4$d. The song will open as it is, with all of its notes and lanes.</string>
+    <string name="open_anyway">Open anyway</string>
 
     <string name="play">Play</string>
     <string name="pause">Pause</string>
@@ -39,6 +42,7 @@
     <string name="metronome_on">Turn on</string>
     <string name="tempo_title">Playback tempo</string>
 
+    <string name="my_kalimba">My kalimba</string>
     <string name="note_labels">Note labels</string>
     <string name="labels_digits">Numbers 1 2 3</string>
     <string name="labels_letters">Letters C D E</string>

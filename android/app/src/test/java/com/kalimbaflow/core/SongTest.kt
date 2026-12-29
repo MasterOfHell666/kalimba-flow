@@ -37,6 +37,37 @@ class SongTest {
         assertEquals("Ре’’", tineLabel(c.tines[0], LabelMode.SOLFEGE, "ru", catalog.labelMiddleOctave))
     }
 
+    private fun songOf(instrument: String, tuning: String, notes: List<Pair<Int, Int>>): LoadedSong {
+        val song = Song(
+            format = SONG_FORMAT, version = SONG_VERSION, title = "t", instrument = instrument, tuning = tuning,
+            timeSignature = listOf(4, 4), tempo = listOf(TempoChange(0.0, 100.0)),
+            events = notes.mapIndexed { beat, (tine, pitch) -> SongEvent(beat.toDouble(), 1.0, listOf(SongNote(tine, pitch, "exact"))) },
+        )
+        return parseSong(song.toJson(), catalog)
+    }
+
+    @Test
+    fun songMovesToKalimbaThatHasItsNotesAndBackUnchanged() {
+        for (tuning in catalog.tunings) {
+            val tines = catalog.build("kalimba-17", tuning.id)!!.tines
+            val song = songOf("kalimba-17", tuning.id, tines.map { it.index to it.pitch })
+            val fitted = song.onInstrument("kalimba-21", catalog)
+            assertEquals(0, fitted.missing)
+            assertEquals(21, fitted.loaded.instrument.tines.size)
+            assertEquals(fitted.loaded.song, parseSong(fitted.loaded.song.toJson(), catalog).song)
+            assertEquals(tabText(digits(song)), tabText(digits(fitted.loaded)))
+            assertEquals(song.song, fitted.loaded.onInstrument("kalimba-17", catalog).loaded.song)
+        }
+    }
+
+    @Test
+    fun songWithNotesTheKalimbaLacksStaysAsItIs() {
+        val song = songOf("kalimba-21", "c-major", listOf(10 to 53, 12 to 60, 8 to 59))
+        val fitted = song.onInstrument("kalimba-17", catalog)
+        assertEquals(2, fitted.missing)
+        assertTrue(fitted.loaded === song)
+    }
+
     @Test
     fun anacrusisStartsWithDashes() {
         val song = """{"format":"kalimba-flow-song","version":1,"title":"t","instrument":"kalimba-21",

@@ -89,6 +89,7 @@ import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.core.LoadedSong
 import com.kalimbaflow.core.Song
 import com.kalimbaflow.core.ClickGrid
+import com.kalimbaflow.core.FittedSong
 import com.kalimbaflow.core.Grade
 import com.kalimbaflow.core.PauseCut
 import com.kalimbaflow.core.Performance
@@ -97,6 +98,7 @@ import com.kalimbaflow.core.Score
 import com.kalimbaflow.core.SongFormatException
 import com.kalimbaflow.core.SongNote
 import com.kalimbaflow.core.buildTab
+import com.kalimbaflow.core.onInstrument
 import com.kalimbaflow.core.tineLabel
 import com.kalimbaflow.core.withNoteAdded
 import com.kalimbaflow.core.withNoteChanged
@@ -121,12 +123,20 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit) {
     var confirmLeave by remember { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    // The song has notes the user's kalimba doesn't: it opens on its own kalimba, if at all.
+    var mismatch by remember { mutableStateOf<FittedSong?>(null) }
     LaunchedEffect(songId) {
         try {
-            loaded = withContext(Dispatchers.Default) {
-                app.songs.load(songId).also { song -> app.tones.prepare(song.instrument.tines.map { it.pitch }) }
+            val fitted = withContext(Dispatchers.Default) {
+                app.songs.load(songId).onInstrument(app.settings.instrument, app.catalog)
+                    .also { song -> app.tones.prepare(song.loaded.instrument.tines.map { it.pitch }) }
             }
-            saved = loaded
+            if (fitted.missing > 0) {
+                mismatch = fitted
+            } else {
+                loaded = fitted.loaded
+                saved = loaded
+            }
         } catch (e: IOException) {
             error = e.message
         } catch (e: SongFormatException) {
@@ -205,6 +215,7 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit) {
                     color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.padding(16.dp),
                 )
+                mismatch != null -> {} // the question is on the screen
                 else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             }
         }
@@ -213,6 +224,33 @@ fun SongScreen(app: KalimbaApp, songId: String, onBack: () -> Unit) {
 
     // With the song loaded, its player shows the settings: they can calibrate its lanes.
     if (showSettings && loaded == null) SettingsDialog(app.settings, onDismiss = { showSettings = false })
+
+    mismatch?.let { fitted ->
+        val song = fitted.loaded
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text(stringResource(R.string.kalimba_mismatch_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.kalimba_mismatch_message,
+                        app.catalog.instrumentDef(app.settings.instrument)!!.tines.size,
+                        song.instrument.tines.size,
+                        fitted.missing,
+                        song.song.events.sumOf { it.notes.size },
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    loaded = song
+                    saved = song
+                    mismatch = null
+                }) { Text(stringResource(R.string.open_anyway)) }
+            },
+            dismissButton = { TextButton(onClick = onBack) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
 
     if (confirmLeave) {
         AlertDialog(

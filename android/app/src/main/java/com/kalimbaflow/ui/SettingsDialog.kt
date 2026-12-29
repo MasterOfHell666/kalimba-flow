@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.kalimbaflow.R
+import com.kalimbaflow.core.InstrumentDef
 import com.kalimbaflow.core.LabelMode
 import com.kalimbaflow.data.Settings
 import kotlin.math.roundToInt
@@ -53,10 +54,17 @@ import kotlin.math.roundToInt
 /**
  * Settings as a dialog, so they can be changed over a playing song without leaving it.
  * [onCalibrate] fits the Hero lanes to the open song's kalimba; without a song there is none.
+ * [instruments] are the kalimbas to choose from; none over an open song, which is already laid out
+ * on one of them.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsDialog(settings: Settings, onDismiss: () -> Unit, onCalibrate: (() -> Unit)? = null) {
+fun SettingsDialog(
+    settings: Settings,
+    onDismiss: () -> Unit,
+    instruments: List<InstrumentDef> = emptyList(),
+    onCalibrate: (() -> Unit)? = null,
+) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             shape = MaterialTheme.shapes.large,
@@ -68,6 +76,20 @@ fun SettingsDialog(settings: Settings, onDismiss: () -> Unit, onCalibrate: (() -
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
+
+                if (instruments.isNotEmpty()) {
+                    val lang = currentLang()
+                    Text(stringResource(R.string.my_kalimba), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        instruments.forEach { instrument ->
+                            FilterChip(
+                                selected = settings.instrument == instrument.id,
+                                onClick = { settings.updateInstrument(instrument.id) },
+                                label = { Text(instrument.name.get(lang)) },
+                            )
+                        }
+                    }
+                }
 
                 Text(stringResource(R.string.note_labels), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

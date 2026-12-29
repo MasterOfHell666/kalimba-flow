@@ -23,6 +23,9 @@
     <string name="import_some_failed">Загружены не все файлы</string>
     <string name="import_some_failed_message">Добавлено: %1$d, обновлено: %2$d.\n\nНе загружены:\n\n%3$s</string>
     <string name="song_broken">Файл повреждён: %1$s</string>
+    <string name="kalimba_mismatch_title">Песня не для вашей калимбы</string>
+    <string name="kalimba_mismatch_message">На вашей калимбе язычков: %1$d, а песня написана для %2$d.\n\nНот, которых нет на вашей калимбе: %3$d из %4$d. Песня откроется как есть, со всеми нотами и дорожками.</string>
+    <string name="open_anyway">Всё равно открыть</string>
 
     <string name="play">Играть</string>
     <string name="pause">Пауза</string>
@@ -37,6 +40,7 @@
     <string name="metronome_on">Включить</string>
     <string name="tempo_title">Темп воспроизведения</string>
 
+    <string name="my_kalimba">Моя калимба</string>
     <string name="note_labels">Подписи нот</string>
     <string name="labels_digits">Цифры 1 2 3</string>
     <string name="labels_letters">Буквы C D E</string>

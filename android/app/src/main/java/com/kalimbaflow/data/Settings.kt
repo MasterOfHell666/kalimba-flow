@@ -12,6 +12,10 @@ import com.kalimbaflow.core.LabelMode
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
+    /** The user's kalimba, an instrument id of instruments.json: songs open on it when it has their notes. */
+    var instrument by mutableStateOf(prefs.getString("instrument", null) ?: "kalimba-21")
+        private set
+
     var labelMode by mutableStateOf(
         prefs.getString("labelMode", null)?.let { name -> LabelMode.entries.find { it.name == name } } ?: LabelMode.DIGITS,
     )
@@ -79,6 +83,11 @@ class Settings(context: Context) {
         prefs.getString("songSort", null)?.let { name -> SongSort.entries.find { it.name == name } } ?: SongSort.TITLE,
     )
         private set
+
+    fun updateInstrument(id: String) {
+        instrument = id
+        prefs.edit().putString("instrument", id).apply()
+    }
 
     fun updateMicSongSound(on: Boolean) {
         micSongSound = on

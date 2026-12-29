@@ -148,7 +148,9 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
         }
     }
 
-    if (showSettings) SettingsDialog(app.settings, onDismiss = { showSettings = false })
+    if (showSettings) {
+        SettingsDialog(app.settings, onDismiss = { showSettings = false }, instruments = app.catalog.instruments)
+    }
 
     importError?.let { (title, text) ->
         AlertDialog(
