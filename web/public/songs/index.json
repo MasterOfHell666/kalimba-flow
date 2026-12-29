@@ -15,6 +15,26 @@
     "hash": "5111b7377fee"
   },
   {
+    "file": "Cantina Band - партия 1, мелодия, упрощённая.kalimba.json",
+    "id": "Cantina Band (партия 1, мелодия, упрощённая).kalimba.json",
+    "hash": "c57fbb11879e"
+  },
+  {
+    "file": "Cantina Band - партия 1, мелодия.kalimba.json",
+    "id": "Cantina Band (партия 1, мелодия).kalimba.json",
+    "hash": "4076e22e750c"
+  },
+  {
+    "file": "Cantina Band - партия 2, аккомпанемент, упрощённая.kalimba.json",
+    "id": "Cantina Band (партия 2, аккомпанемент, упрощённая).kalimba.json",
+    "hash": "1eefb01c83c7"
+  },
+  {
+    "file": "Cantina Band - партия 2, аккомпанемент.kalimba.json",
+    "id": "Cantina Band (партия 2, аккомпанемент).kalimba.json",
+    "hash": "d32ae0032945"
+  },
+  {
     "file": "Death Note - L's Theme.kalimba.json",
     "id": "Death Note - L's Theme.kalimba.json",
     "hash": "6360e375d495"
@@ -110,6 +130,26 @@
     "hash": "f3c2759d80b9"
   },
   {
+    "file": "Lonely Day - партия 1 (мелодия) - упрощённая.kalimba.json",
+    "id": "Lonely Day (партия 1, мелодия, упрощённая).kalimba.json",
+    "hash": "41b412243df3"
+  },
+  {
+    "file": "Lonely Day - партия 1 (мелодия).kalimba.json",
+    "id": "Lonely Day (партия 1, мелодия).kalimba.json",
+    "hash": "0b00847471a5"
+  },
+  {
+    "file": "Lonely Day - партия 2 (сопровождение) - упрощённая.kalimba.json",
+    "id": "Lonely Day (партия 2, сопровождение, упрощённая).kalimba.json",
+    "hash": "830d158f00fc"
+  },
+  {
+    "file": "Lonely Day - партия 2 (сопровождение).kalimba.json",
+    "id": "Lonely Day (партия 2, сопровождение).kalimba.json",
+    "hash": "11647669e2ab"
+  },
+  {
     "file": "mironovostrov.kalimba.json",
     "id": "mironovostrov.kalimba.json",
     "hash": "66e835392718"
@@ -143,6 +183,11 @@
     "file": "StarWars.kalimba.json",
     "id": "StarWars.kalimba.json",
     "hash": "b07bb5d46677"
+  },
+  {
+    "file": "Sweet Dreams - мелодия.kalimba.json",
+    "id": "Sweet Dreams (мелодия).kalimba.json",
+    "hash": "a6b1de84be98"
   },
   {
     "file": "Vivaldi - Весна.kalimba.json",
