@@ -147,6 +147,13 @@ async function main() {
 
   if (!location.hash.startsWith(SONG)) history.replaceState(null, "", LIBRARY);
   render();
+
+  // After the first screen, which must not wait for the network; offline, the next start tries again.
+  try {
+    if (await app.songs.installPublished()) screen.refresh?.();
+  } catch (e) {
+    console.warn("published songs:", e);
+  }
 }
 
 main();
