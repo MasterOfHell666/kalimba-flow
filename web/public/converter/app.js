@@ -823,6 +823,12 @@ function bindUi() {
   $("add-to-library").addEventListener("click", addToLibrary);
   // The Android app's window has no downloads.
   $("save-song").hidden = $("save-tab").hidden = Boolean(androidApp);
+  // The app's music stops when it goes to the background; the page's own would play on.
+  if (androidApp) {
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && player.playing) player.pause();
+    });
+  }
   $("save-song").addEventListener("click", () => saveFile(`${baseName()}.kalimba.json`, songToJson(namedSong())));
   $("save-tab").addEventListener("click", () => saveFile(`${baseName()}.txt`, state.result.text));
 
