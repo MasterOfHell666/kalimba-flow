@@ -1,7 +1,9 @@
 import { Catalog } from "./core/catalog.js";
 import { SongFormatError } from "./core/song.js";
+import { songFromAnswer } from "./core/song-search.js";
 import { settings } from "./data/settings.js";
 import { FileTooLargeError, MAX_MB, SongRepository } from "./data/songs.js";
+import { openAddSongDialog } from "./ui/add-song-dialog.js";
 import { alertDialog, showSnackbar } from "./ui/dialogs.js";
 import { h } from "./ui/dom.js";
 import { currentLang, t } from "./ui/i18n.js";
@@ -73,7 +75,7 @@ async function main() {
         app,
         state: libraryState,
         onOpen: openSong,
-        onImport: () => fileInput.click(),
+        onAdd: () => openAddSongDialog({ catalog, onFile: () => fileInput.click(), onPaste: pasteSong }),
         onSettings: () => openSettings({ instruments: catalog.instruments }),
       });
     }
@@ -109,6 +111,24 @@ async function main() {
     return null;
   }
 
+  function openAdded({ id, title, replaced }) {
+    openSong(id);
+    showSnackbar(t(replaced ? "song_updated" : "song_added", title));
+  }
+
+  /** Adds the song copied from the AI's answer and opens it; returns whether there was one. */
+  async function pasteSong() {
+    try {
+      openAdded(await app.songs.importText(songFromAnswer(await navigator.clipboard.readText())));
+      return true;
+    } catch (e) {
+      const message = e instanceof SongFormatError ? "paste_failed_message" : e instanceof DOMException ? "paste_read_failed" : null;
+      if (!message) throw e;
+      alertDialog(t("paste_failed"), t(message, e.message));
+      return false;
+    }
+  }
+
   /** One file opens right away; several stay in the library with a summary. */
   async function importFiles(files) {
     let added = 0;
@@ -133,8 +153,7 @@ async function main() {
       }
     }
     if (files.length === 1 && last) {
-      openSong(last.id);
-      showSnackbar(t(last.replaced ? "song_updated" : "song_added", last.title));
+      openAdded(last);
       return;
     }
     screen?.refresh?.();

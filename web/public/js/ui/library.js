@@ -11,7 +11,7 @@ import { currentLang, t } from "./i18n.js";
  * [state] keeps the search and the favorites filter while a song is open: { query, favoritesOnly }.
  * Returns { element, refresh }: refresh reads the library again.
  */
-export function libraryScreen({ app, state, onOpen, onImport, onSettings }) {
+export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
   const lang = currentLang();
   let entries = null;
 
@@ -56,7 +56,7 @@ export function libraryScreen({ app, state, onOpen, onImport, onSettings }) {
       iconButton(SortIcon, t("sort"), chooseSort),
       favoritesButton,
       iconButton(ConverterIcon, t("converter"), () => (location.href = "converter/")),
-      iconButton(AddIcon, t("import_song"), onImport, { filled: true }),
+      iconButton(AddIcon, t("add_song"), onAdd, { filled: true }),
       iconButton(SettingsIcon, t("settings"), onSettings),
     ),
     list,
