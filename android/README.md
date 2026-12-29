@@ -24,7 +24,7 @@ C:\Users\Photomechanics\Android\sdk\platform-tools\adb install -r app\build\outp
 
 | Package | Contents |
 |---|---|
-| `core` | instruments.json, song parsing and validation, tempo map, tab text (port of the converter's `core/tab.py`); unit-tested |
+| `core` | instruments.json, song parsing and validation, tempo map, tab text (the same as the web version's `core/tab.js`); unit-tested |
 | `audio` | synthesised kalimba tones (`ToneBank`, to be replaced by tine samples) and the `AudioEngine` playing a song |
 | `data` | imported songs in app storage, display settings |
 | `ui` | Compose screens: song list, song (tab mode), settings |

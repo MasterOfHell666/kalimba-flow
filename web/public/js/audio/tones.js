@@ -5,7 +5,7 @@ const ACCENT_HZ = 3600;
 const CLICK_ATTACK = 0.003;
 
 // The kalimba is synthesised until real tine samples are recorded (REQUIREMENTS.md, section 11);
-// the recipe is the converter's web/audio.js and the Android app's SynthToneBank, so all sound
+// the recipe is the converter's audio.js and the Android app's SynthToneBank, so all sound
 // alike. Sample-based tones will replace these functions without changes to the engine.
 
 export function clickTone(sampleRate) {

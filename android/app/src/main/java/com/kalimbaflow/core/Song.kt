@@ -61,7 +61,7 @@ private val NOTE_STATUSES = setOf("exact", "octave", "replaced")
 private val SOURCE_TYPES = setOf("midi", "manual")
 private val DENOMINATORS = setOf(1, 2, 4, 8, 16, 32)
 
-/** Parses a song file and checks the rules of SONG_FORMAT.md, as the converter's validator does. */
+/** Parses a song file and checks the rules of SONG_FORMAT.md. */
 fun parseSong(text: String, catalog: Catalog): LoadedSong {
     val root = try {
         Json.parseToJsonElement(text) as? JsonObject

@@ -3,7 +3,7 @@ import { endBeat } from "../core/song.js";
 import { settings } from "../data/settings.js";
 import { openDialog } from "./dialogs.js";
 import { h, iconButton, svg } from "./dom.js";
-import { AddIcon, CloseIcon, DeleteIcon, SearchIcon, SettingsIcon, SortIcon, StarIcon, StarOutlineIcon } from "./icons.js";
+import { AddIcon, CloseIcon, ConverterIcon, DeleteIcon, SearchIcon, SettingsIcon, SortIcon, StarIcon, StarOutlineIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
 
 /**
@@ -55,6 +55,7 @@ export function libraryScreen({ app, state, onOpen, onImport, onSettings }) {
       searchBox,
       iconButton(SortIcon, t("sort"), chooseSort),
       favoritesButton,
+      iconButton(ConverterIcon, t("converter"), () => (location.href = "converter/")),
       iconButton(AddIcon, t("import_song"), onImport, { filled: true }),
       iconButton(SettingsIcon, t("settings"), onSettings),
     ),

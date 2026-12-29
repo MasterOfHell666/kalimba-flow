@@ -2,6 +2,8 @@
 // The kalimba is synthesised until real tine samples are recorded; the original MIDI uses
 // simple per-family synth voices, enough to recognise the parts by ear.
 
+import { setAudioSession } from "../js/audio/engine.js";
+
 const mtof = (pitch) => 440 * 2 ** ((pitch - 69) / 12);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
@@ -14,6 +16,8 @@ export class AudioEngine {
   // Browsers only allow audio after a user gesture, so the context is created lazily.
   ensure() {
     if (!this.ctx) {
+      // iOS treats Web Audio as ambient sound by default, which the ring/silent switch mutes.
+      setAudioSession("playback");
       this.ctx = new AudioContext();
       this.compressor = this.ctx.createDynamicsCompressor();
       this.compressor.connect(this.ctx.destination);

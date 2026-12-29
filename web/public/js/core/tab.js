@@ -1,7 +1,6 @@
 import { eventEnd, measureBeats } from "./song.js";
 
-// The tab notation of SONG_FORMAT.md, section 7; a port of the converter's core/tab.py,
-// so the app and the converter's .txt show the same text.
+// The tab notation of SONG_FORMAT.md, section 7: the app, the converter and its .txt show the same text.
 
 /** [NONE] hides labels on falling notes; a tab can't do without them and shows digits. */
 export const LabelMode = Object.freeze({ DIGITS: "digits", LETTERS: "letters", SOLFEGE: "solfege", NONE: "none" });

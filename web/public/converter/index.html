@@ -2,12 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- viewport-fit=cover: on the Home Screen the page runs under a see-through status bar; the edges are padded in style.css. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
   <title>Kalimba Flow</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
+    <a class="button" href="../" data-i18n="backToSongs"></a>
     <h1 data-i18n="appTitle"></h1>
     <span id="file-name" class="file-name"></span>
     <div class="spacer"></div>
@@ -100,10 +103,12 @@
       <section id="export-section" hidden>
         <h2 data-i18n="export"></h2>
         <label class="field"><span data-i18n="songTitle"></span><input id="song-title" type="text"></label>
-        <div class="row">
+        <div class="row export-buttons">
+          <button id="add-to-library" class="button primary" data-i18n="addToLibrary"></button>
           <button id="save-song" class="button" data-i18n="saveSong"></button>
           <button id="save-tab" class="button" data-i18n="saveTab"></button>
         </div>
+        <p id="library-note" class="hint" hidden></p>
       </section>
     </aside>
 

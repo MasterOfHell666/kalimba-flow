@@ -1,3 +1,6 @@
+import { currentLang } from "../js/ui/i18n.js";
+import { settings } from "../js/data/settings.js";
+
 const STRINGS = {
   ru: {
     appTitle: "Kalimba Flow — конвертер",
@@ -64,7 +67,13 @@ const STRINGS = {
     restNote: "Убрать (пауза)",
     clearRange: "Очистить (оставить паузу)",
     deleteRange: "Удалить (сдвинуть остальное)",
-    saved: "Сохранено: {name}",
+    backToSongs: "← Песни",
+    addToLibrary: "В библиотеку",
+    songAdded: "Добавлена: {title}.",
+    songUpdated: "Обновлена: {title}.",
+    openInApp: "Открыть",
+    libraryError: "Не удалось добавить песню в библиотеку",
+    fileTooLarge: "Файл больше {mb} МБ.",
     soundfont: "Реалистичные инструменты",
     soundfontHint: "Играть оригинал через SoundFont GeneralUser GS. При первом включении загружается файл 32 МБ.",
     loadingSoundfont: "Загрузка звуков инструментов (SoundFont)…",
@@ -138,7 +147,13 @@ const STRINGS = {
     restNote: "Remove (rest)",
     clearRange: "Clear (leave a rest)",
     deleteRange: "Delete (move the rest back)",
-    saved: "Saved: {name}",
+    backToSongs: "← Songs",
+    addToLibrary: "Add to library",
+    songAdded: "Added: {title}.",
+    songUpdated: "Updated: {title}.",
+    openInApp: "Open",
+    libraryError: "Could not add the song to the library",
+    fileTooLarge: "The file is larger than {mb} MB.",
     soundfont: "Realistic instruments",
     soundfontHint: "Play the original through the GeneralUser GS SoundFont. The first time, a 32 MB file is loaded.",
     loadingSoundfont: "Loading instrument sounds (SoundFont)…",
@@ -162,24 +177,22 @@ const NOTE_NAMES = {
   en: { C: "C", D: "D", E: "E", F: "F", G: "G", A: "A", B: "B" },
 };
 
-let lang = localStorage.getItem("lang") === "en" ? "en" : "ru";
-
-export const getLang = () => lang;
+// The language is the app's: chosen here or in its settings, it changes in both.
+export const getLang = currentLang;
 
 export function setLang(value) {
-  lang = value;
-  localStorage.setItem("lang", value);
+  settings.set("language", value);
   document.documentElement.lang = value;
   applyI18n();
 }
 
 export function t(key, vars = {}) {
-  const template = STRINGS[lang][key] ?? key;
+  const template = STRINGS[getLang()][key] ?? key;
   return template.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
 }
 
-export const gmFamily = (program) => GM_FAMILIES[lang][program >> 3];
-export const noteName = (letter) => NOTE_NAMES[lang][letter];
+export const gmFamily = (program) => GM_FAMILIES[getLang()][program >> 3];
+export const noteName = (letter) => NOTE_NAMES[getLang()][letter];
 
 export function applyI18n(root = document) {
   document.title = t("appTitle");

@@ -3,6 +3,8 @@
 // The synth (0.5 MB of code) and the 32 MB SoundFont load when first needed (preload or play), not with the page.
 
 const VENDOR = new URL("./vendor/", import.meta.url);
+// The SoundFont is stored in two parts: GitHub's upload page refuses files over 25 MB.
+const SOUNDFONT_PARTS = ["soundfont/GeneralUser-GS.sf2.part1", "soundfont/GeneralUser-GS.sf2.part2"];
 const CHANNELS = 16;
 
 export class OriginalPlayer {
@@ -105,9 +107,14 @@ export class OriginalPlayer {
         await ctx.audioWorklet.addModule(new URL("spessasynth/spessasynth_processor.min.js", VENDOR));
         const synth = new WorkletSynthesizer(ctx);
         synth.connect(ctx.destination);
-        const response = await fetch(new URL("soundfont/GeneralUser-GS.sf2", VENDOR));
-        if (!response.ok) throw new Error(`SoundFont: HTTP ${response.status}`);
-        await synth.soundBankManager.addSoundBank(await response.arrayBuffer(), "main");
+        const parts = await Promise.all(
+          SOUNDFONT_PARTS.map(async (path) => {
+            const response = await fetch(new URL(path, VENDOR));
+            if (!response.ok) throw new Error(`SoundFont: HTTP ${response.status}`);
+            return response.blob();
+          }),
+        );
+        await synth.soundBankManager.addSoundBank(await new Blob(parts).arrayBuffer(), "main");
         await synth.isReady;
         this.synth = synth;
         this.seq = new Sequencer(synth);

@@ -21,7 +21,7 @@ interface ToneBank {
 
 /**
  * The kalimba is synthesised until real tine samples are recorded (REQUIREMENTS.md, section 11);
- * the recipe is the converter's web/audio.js, so both sound alike. A sample-based bank will replace
+ * the recipe is the converter's audio.js, so both sound alike. A sample-based bank will replace
  * this class without changes to the engine.
  */
 class SynthToneBank(override val sampleRate: Int) : ToneBank {

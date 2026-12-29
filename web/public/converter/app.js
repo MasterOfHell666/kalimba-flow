@@ -2,33 +2,45 @@ import { AudioEngine, Player } from "./audio.js";
 import { applyI18n, getLang, gmFamily, noteName, setLang, t } from "./i18n.js";
 import { OriginalPlayer } from "./soundfont.js";
 import { deleteRange, insertEvent, removeEvents, setNotes } from "./edit.js";
-import { beatClock, timedEvents } from "./timeline.js";
+import { Catalog } from "../js/core/catalog.js";
+import { convert, songReport } from "../js/core/convert.js";
+import { readMidi } from "../js/core/midi-reader.js";
+import { eventEnd, parseSong, songToJson } from "../js/core/song.js";
+import { buildTab, isNote, tabText, tineLabel } from "../js/core/tab.js";
+import { TempoMap } from "../js/core/tempo-map.js";
+import { SongRepository } from "../js/data/songs.js";
+
+const MAX_MB = 2;
+// The page shares its address, and so the storage, with the app.
+const OPTIONS_KEY = "kalimba-flow.converter.options";
+const SOUNDFONT_KEY = "kalimba-flow.converter.soundfont";
 
 const $ = (id) => document.getElementById(id);
 const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 const pitchName = (p) => NOTE_NAMES[p % 12] + (Math.floor(p / 12) - 1);
 const formatTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-const saved = JSON.parse(localStorage.getItem("options") || "{}");
+const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY) || "{}");
 const state = {
   catalog: null,
+  songs: null, // the app's library
   file: null,
-  analysis: null,
-  result: null,
+  midi: null, // what the MIDI file holds
+  result: null, // the tab shown: { song, instrument, report, tab, text }
   selectedParts: new Set(), // go into the tab and sound when the original plays
   kind: null, // "midi" or "song" (a ready .kalimba.json tab)
   song: null, // the opened song file
   editedSong: null, // the tab after manual edits; null = as converted or as in the file
   droppedByConversion: 0, // a song file does not keep dropped notes, so the report takes them from here
   source: "tab",
-  soundfont: localStorage.getItem("soundfont") === "1", // play the original through the SoundFont
+  soundfont: localStorage.getItem(SOUNDFONT_KEY) === "1", // play the original through the SoundFont
   options: {
     instrument: saved.instrument,
     tuning: saved.tuning,
     chords: saved.chords ?? false,
-    max_chord: saved.max_chord ?? 3,
+    maxChord: saved.maxChord ?? 3,
     transpose: null,
-    out_of_scale: saved.out_of_scale ?? "nearest",
+    outOfScale: saved.outOfScale ?? "nearest",
     quantize: saved.quantize ?? "1/16",
     labels: saved.labels ?? "digits",
   },
@@ -44,18 +56,6 @@ let tabItems = []; // every note and dash of the tab in time order: { time, beat
 let playingIndex = -1; // into tabItems
 // Songs before (undo) and after (redo) the current one; null stands for the tab without edits.
 const history = { undo: [], redo: [] };
-
-// --- API -----------------------------------------------------------------------
-
-async function api(path, body) {
-  const response = await fetch(path, body ? { method: "POST", body } : undefined);
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail ?? response.status);
-    throw new Error(detail);
-  }
-  return data;
-}
 
 function setStatus(text) {
   $("status").textContent = text;
@@ -73,6 +73,7 @@ function showError(message, title = t("error")) {
 async function openFile(file) {
   if (!file) return;
   try {
+    if (file.size > MAX_MB * 1024 * 1024) throw new Error(t("fileTooLarge", { mb: MAX_MB }));
     if (/\.json$/i.test(file.name)) await openSong(file);
     else await openMidi(file);
     setStatus("");
@@ -82,40 +83,38 @@ async function openFile(file) {
 }
 
 async function openMidi(file) {
-  const form = new FormData();
-  form.append("file", file);
-  const analysis = await api("/api/analyze", form);
+  const midi = readMidi(new Uint8Array(await file.arrayBuffer())); // an invalid file leaves the current one open
   player.stop();
   state.kind = "midi";
   state.song = null;
   forgetEdits();
   state.file = file;
-  state.analysis = analysis;
-  state.selectedParts = new Set(analysis.parts.filter((p) => !p.is_drum).map((p) => p.id));
+  state.midi = midi;
+  state.selectedParts = new Set(midi.parts.filter((p) => !p.isDrum).map((p) => p.id));
   state.options.transpose = null;
   $("opt-transpose-auto").checked = true;
   $("file-name").textContent = file.name;
   $("song-title").value = file.name.replace(/\.midi?$/i, "");
   renderMode();
-  renderFacts(analysis.bpm, analysis.timeSignature, analysis.duration);
+  renderFacts(midi.tempo[0].bpm, midi.timeSignature, midi.seconds(midi.endTick));
   renderParts();
-  await runConvert();
+  runConvert();
 }
 
 async function openSong(file) {
-  const result = await requestSong(file); // an invalid file leaves the current one open
+  const { song } = parseSong(await file.text(), state.catalog); // an invalid file leaves the current one open
   player.stop();
   state.kind = "song";
-  state.song = result.song;
+  state.song = song;
   forgetEdits();
   state.file = file;
-  state.analysis = null;
+  state.midi = null;
   $("file-name").textContent = file.name;
-  $("song-title").value = result.song.title;
+  $("song-title").value = song.title;
   renderMode();
-  applyResult(result);
+  runConvert();
   const last = events.at(-1);
-  renderFacts(result.song.tempo[0].bpm, result.song.timeSignature, last ? last.time + last.duration : 0);
+  renderFacts(song.tempo[0].bpm, song.timeSignature, last ? last.time + last.duration : 0);
 }
 
 function renderFacts(bpm, timeSignature, duration) {
@@ -141,9 +140,9 @@ function renderMode() {
 function renderParts() {
   const list = $("parts");
   list.replaceChildren();
-  for (const part of state.analysis.parts) {
+  for (const part of state.midi.parts) {
     const li = document.createElement("li");
-    li.classList.toggle("drum", part.is_drum);
+    li.classList.toggle("drum", part.isDrum);
 
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -160,8 +159,8 @@ function renderParts() {
     name.textContent = part.name || t("noName");
     const meta = document.createElement("div");
     meta.className = "meta";
-    const kind = part.is_drum ? t("drums") : gmFamily(part.program);
-    meta.textContent = `${kind} · ${part.note_count} ${t("notes")} · ${pitchName(part.min_pitch)}–${pitchName(part.max_pitch)}`;
+    const kind = part.isDrum ? t("drums") : gmFamily(part.program);
+    meta.textContent = `${kind} · ${part.noteCount} ${t("notes")} · ${pitchName(part.minPitch)}–${pitchName(part.maxPitch)}`;
     info.append(name, meta);
 
     li.append(box, info);
@@ -171,49 +170,30 @@ function renderParts() {
 
 // --- conversion ----------------------------------------------------------------
 
-let convertSeq = 0;
-let convertTimer;
-
-function reconvert() {
-  clearTimeout(convertTimer);
-  return new Promise((resolve) => {
-    convertTimer = setTimeout(async () => {
-      await runConvert();
-      resolve();
-    }, 120);
-  });
-}
-
-async function runConvert() {
+function runConvert() {
   if (!state.file) return;
-  const seq = ++convertSeq;
-  try {
-    const result = await requestCurrent();
-    if (seq !== convertSeq) return; // a newer request is on its way
-    applyResult(result);
-  } catch (e) {
-    showError(e.message);
-  }
-}
-
-function requestCurrent() {
   // An opened song file is kept parsed, so it is shown the same way as an edited tab.
-  const song = state.editedSong ?? (state.kind === "song" ? state.song : null);
-  return song ? requestSong(new Blob([JSON.stringify(song)], { type: "application/json" })) : requestConversion();
+  const ready = state.editedSong ?? (state.kind === "song" ? state.song : null);
+  const { instrument: instrumentId, tuning } = ready ?? state.options;
+  const instrument = state.catalog.build(instrumentId, tuning);
+  const { song, report } = ready
+    ? { song: ready, report: songReport(ready) }
+    : convert(state.midi, instrument, { ...state.options, parts: [...state.selectedParts] }, { file: state.file.name });
+  const tab = buildTab(song, instrument, label);
+  applyResult({ song, instrument, report, tab, text: tabText(tab) });
 }
 
-function requestConversion() {
-  const form = new FormData();
-  form.append("file", state.file);
-  form.append("options", JSON.stringify({ ...state.options, parts: [...state.selectedParts], lang: getLang() }));
-  return api("/api/convert", form);
+function label(tine) {
+  return tineLabel(tine, state.options.labels, getLang(), state.catalog.labelMiddleOctave);
 }
 
-function requestSong(file) {
-  const form = new FormData();
-  form.append("file", file);
-  form.append("options", JSON.stringify({ labels: state.options.labels, lang: getLang() }));
-  return api("/api/open-song", form);
+// The song's events with times in seconds, for playback and highlighting.
+function timedEvents(song) {
+  const tempoMap = new TempoMap(song.tempo);
+  return song.events.map((e) => {
+    const time = tempoMap.secondsAt(e.beat);
+    return { time, duration: tempoMap.secondsAt(eventEnd(e)) - time, notes: e.notes };
+  });
 }
 
 function applyResult(result) {
@@ -236,13 +216,14 @@ function applyResult(result) {
 function renderReport() {
   const r = state.result.report;
   $("report-section").hidden = false;
+  $("library-note").hidden = true; // it was about the tab before this change
   $("export-section").hidden = false;
   const rows = [
     [t("rExact"), r.exact],
     [t("rOctave"), r.octave],
     [t("rReplaced"), r.replaced],
     [t("rDropped"), r.dropped],
-    [t("rTranspose"), `${r.transpose > 0 ? "+" : ""}${r.transpose} ${r.auto_transpose ? t("rAuto") : ""}`],
+    [t("rTranspose"), `${r.transpose > 0 ? "+" : ""}${r.transpose} ${r.autoTranspose ? t("rAuto") : ""}`],
   ];
   $("report").replaceChildren(
     ...rows.flatMap(([k, v]) => {
@@ -253,7 +234,7 @@ function renderReport() {
       return [dt, dd];
     }),
   );
-  if (r.auto_transpose) $("opt-transpose").value = r.transpose;
+  if (r.autoTranspose) $("opt-transpose").value = r.transpose;
 }
 
 function renderTab() {
@@ -261,7 +242,7 @@ function renderTab() {
   tab.replaceChildren();
   tabItems = [];
   playingIndex = -1;
-  const seconds = beatClock(state.result.song.tempo);
+  const tempoMap = new TempoMap(state.result.song.tempo);
   const measures = state.result.tab;
   $("tab-empty").hidden = measures.length > 0;
   $("tab-empty").textContent = state.file ? t("noNotes") : t("dropHint");
@@ -272,7 +253,7 @@ function renderTab() {
     measure.forEach((item, i) => {
       const span = document.createElement("span");
       span.textContent = item.text;
-      if (item.kind === "note") {
+      if (isNote(item)) {
         const statuses = events[item.event].notes.map((n) => n.status);
         span.className = "note";
         if (statuses.includes("replaced")) span.classList.add("replaced");
@@ -281,9 +262,9 @@ function renderTab() {
         span.className = "dash";
       }
       span.dataset.item = tabItems.length;
-      tabItems.push({ time: seconds(item.beat), beat: item.beat, event: item.event, el: span });
+      tabItems.push({ time: tempoMap.secondsAt(item.beat), beat: item.beat, event: item.event, el: span });
       el.append(span);
-      if (!item.join_next && i < measure.length - 1) el.append(" ");
+      if (!item.joinNext && i < measure.length - 1) el.append(" ");
     });
     // The barline belongs to its measure, so a wrapped line never starts with one.
     if (m < measures.length - 1) {
@@ -315,20 +296,22 @@ function loadPlayback() {
     hasNotes = items.length > 0;
   } else if (next === soundfontPlayer) {
     // Only the selected parts sound; the SoundFont synth mutes whole MIDI channels.
-    const parts = state.analysis.parts.filter((p) => state.selectedParts.has(p.id));
+    const parts = state.midi.parts.filter((p) => state.selectedParts.has(p.id));
     soundfontPlayer.setAudibleChannels(new Set(parts.map((p) => p.channel)));
-    if (soundfontPlayer.file !== state.file) soundfontPlayer.load(state.file, state.analysis.duration);
-    hasNotes = state.analysis.notes.length > 0;
+    if (soundfontPlayer.file !== state.file) soundfontPlayer.load(state.file, state.midi.seconds(state.midi.endTick));
+    hasNotes = state.midi.notes.length > 0;
   } else {
-    const parts = state.analysis.parts;
-    const items = state.analysis.notes
+    const { midi } = state;
+    const items = midi.notes
       .filter((n) => state.selectedParts.has(n.part))
-      .map((n) => ({
-        time: n.time,
-        play: (at, rate) => engine.gm(at, n.duration / rate, n.pitch, n.velocity, parts[n.part].program, parts[n.part].is_drum),
-      }));
-    synthPlayer.load(items, state.analysis.duration);
-    hasNotes = state.analysis.notes.length > 0;
+      .map((n) => {
+        const { program, isDrum } = midi.parts[n.part];
+        const time = midi.seconds(n.start);
+        const duration = midi.seconds(n.end) - time;
+        return { time, play: (at, rate) => engine.gm(at, duration / rate, n.pitch, n.velocity, program, isDrum) };
+      });
+    synthPlayer.load(items, midi.seconds(midi.endTick));
+    hasNotes = midi.notes.length > 0;
   }
   $("play").disabled = !hasNotes;
   $("stop").disabled = !hasNotes;
@@ -381,7 +364,7 @@ soundfontPlayer.onError = (e) => {
 async function setSoundfont(on) {
   state.soundfont = on;
   $("opt-soundfont").checked = on;
-  localStorage.setItem("soundfont", on ? "1" : "0");
+  localStorage.setItem(SOUNDFONT_KEY, on ? "1" : "0");
   if (on) {
     try {
       await soundfontPlayer.preload();
@@ -415,7 +398,7 @@ function reloadPlayback() {
 
 function saveOptions() {
   const { transpose, ...rest } = state.options;
-  localStorage.setItem("options", JSON.stringify(rest));
+  localStorage.setItem(OPTIONS_KEY, JSON.stringify(rest));
 }
 
 function fillSelect(select, items, value) {
@@ -455,15 +438,15 @@ function bindOptions() {
       saveOptions();
       if (key === "tuning" || key === "instrument") renderProfiles();
       $("max-chord-field").hidden = !state.options.chords;
-      if (key === "labels") reconvert(); // keeps the edits
+      if (key === "labels") runConvert(); // keeps the edits
       else conversionChanged();
     });
   };
   bind("opt-instrument", "instrument");
   bind("opt-tuning", "tuning");
   bind("opt-chords", "chords", Boolean, "checked");
-  bind("opt-max-chord", "max_chord", Number);
-  bind("opt-out-of-scale", "out_of_scale");
+  bind("opt-max-chord", "maxChord", Number);
+  bind("opt-out-of-scale", "outOfScale");
   bind("opt-quantize", "quantize");
   bind("opt-labels", "labels");
   $("max-chord-field").hidden = !state.options.chords;
@@ -513,19 +496,19 @@ function itemAt(e) {
   return best;
 }
 
-async function edit(song) {
+function edit(song) {
   history.undo.push(state.editedSong);
   history.redo = [];
   state.editedSong = song;
-  await runConvert();
+  runConvert();
 }
 
-async function stepHistory(from, to) {
+function stepHistory(from, to) {
   if (!from.length) return;
   to.push(state.editedSong);
   state.editedSong = from.pop();
   closePopup();
-  await runConvert();
+  runConvert();
 }
 
 // Back to the tab as converted (or as in the file); undo brings the edits back.
@@ -545,7 +528,7 @@ function forgetEdits() {
 function conversionChanged() {
   forgetEdits();
   renderEditState();
-  reconvert();
+  runConvert();
 }
 
 // While the tab has edits, conversion settings are locked: converting again would wipe the edits.
@@ -571,7 +554,7 @@ function closePopup() {
 function openNotePicker(index, x, y) {
   showSelection(0, -1);
   const { event, beat } = tabItems[index];
-  if (event !== null) {
+  if (isNote(tabItems[index])) {
     popup = { kind: "note", event, slot: null, chord: state.result.song.events[event].notes.length > 1, x, y };
   } else {
     // A dash stands for an empty slot up to the next note or dash.
@@ -619,14 +602,14 @@ function notePicker(song, event) {
   title.className = "popup-title";
   title.textContent = popup.chord ? t("pickChord") : t("pickNote");
 
-  const tines = state.result.tines;
+  const tines = state.result.instrument.tines;
   const low = Math.min(...tines.map((x) => x.pitch));
   const high = Math.max(...tines.map((x) => x.pitch));
   const current = new Set(event.notes.map((n) => n.tine));
   const row = document.createElement("div");
   row.className = "tines";
   tines.forEach((tine, i) => {
-    const b = button(tine.label, () => pickTine(i), "tine");
+    const b = button(label(tine), () => pickTine(i), "tine");
     b.style.height = `${44 + ((high - tine.pitch) / Math.max(1, high - low)) * 56}px`;
     b.classList.toggle("current", current.has(i));
     row.append(b);
@@ -662,7 +645,7 @@ function notePicker(song, event) {
 
 function pickTine(i) {
   const song = state.result.song;
-  const tine = state.result.tines[i];
+  const tine = state.result.instrument.tines[i];
   const note = { tine: i, pitch: tine.pitch };
   engine.ensure();
   if (popup.event === null) {
@@ -687,7 +670,7 @@ function pickTine(i) {
 
 function rangeMenu(song) {
   const items = tabItems.slice(popup.from, popup.to + 1);
-  const indexes = items.filter((item) => item.event !== null).map((item) => item.event);
+  const indexes = items.filter(isNote).map((item) => item.event);
   // The passage runs up to the next note or dash; at the end of the tab, there is nothing to move.
   const from = items[0].beat;
   const to = tabItems[popup.to + 1]?.beat ?? Infinity;
@@ -751,13 +734,7 @@ function bindEditing() {
 
 // --- export --------------------------------------------------------------------
 
-async function saveFile(name, content) {
-  // In the desktop window pywebview offers a native save dialog; in a browser, a download.
-  if (window.pywebview?.api?.save_file) {
-    const path = await window.pywebview.api.save_file(name, content);
-    if (path) setStatus(t("saved", { name: path }));
-    return;
-  }
+function saveFile(name, content) {
   const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
@@ -768,6 +745,25 @@ async function saveFile(name, content) {
 
 function baseName() {
   return ($("song-title").value.trim() || "song").replace(/[\\/:*?"<>|]/g, "_");
+}
+
+// The song as it is saved: the tab shown, under the title typed in.
+function namedSong() {
+  return { ...state.result.song, title: $("song-title").value.trim() };
+}
+
+// Puts the song into the app's library; one with the same title is replaced, as when importing a file.
+async function addToLibrary() {
+  try {
+    const { id, title, replaced } = await state.songs.importText(songToJson(namedSong()));
+    const link = document.createElement("a");
+    link.href = `../#/song/${encodeURIComponent(id)}`;
+    link.textContent = t("openInApp");
+    $("library-note").replaceChildren(t(replaced ? "songUpdated" : "songAdded", { title }), " ", link);
+    $("library-note").hidden = false;
+  } catch (e) {
+    showError(e.message, t("libraryError"));
+  }
 }
 
 // --- wiring --------------------------------------------------------------------
@@ -807,10 +803,8 @@ function bindUi() {
   $("opt-soundfont").checked = state.soundfont;
   $("opt-soundfont").addEventListener("change", (e) => setSoundfont(e.target.checked));
 
-  $("save-song").addEventListener("click", () => {
-    const song = { ...state.result.song, title: $("song-title").value.trim() };
-    saveFile(`${baseName()}.kalimba.json`, JSON.stringify(song, null, 2));
-  });
+  $("add-to-library").addEventListener("click", addToLibrary);
+  $("save-song").addEventListener("click", () => saveFile(`${baseName()}.kalimba.json`, songToJson(namedSong())));
   $("save-tab").addEventListener("click", () => saveFile(`${baseName()}.txt`, state.result.text));
 
   document.addEventListener("keydown", (e) => {
@@ -825,7 +819,7 @@ function bindUi() {
     b.addEventListener("click", () => {
       setLang(b.dataset.lang);
       refreshLanguage();
-      reconvert(); // solfège labels depend on the language
+      runConvert(); // solfège labels depend on the language
     });
   }
 }
@@ -834,13 +828,14 @@ function refreshLanguage() {
   applyI18n();
   for (const b of document.querySelectorAll("[data-lang]")) b.classList.toggle("active", b.dataset.lang === getLang());
   renderProfiles();
-  if (state.analysis) renderParts();
+  if (state.midi) renderParts();
   if (state.result) renderReport();
   player.onStateChange(player.playing);
 }
 
 async function init() {
-  state.catalog = await api("/api/instruments");
+  state.catalog = Catalog.parse(await (await fetch("../shared/instruments.json")).text());
+  state.songs = new SongRepository(state.catalog);
   const ids = (list) => list.map((x) => x.id);
   if (!ids(state.catalog.instruments).includes(state.options.instrument)) state.options.instrument = state.catalog.defaultInstrument;
   if (!ids(state.catalog.tunings).includes(state.options.tuning)) state.options.tuning = state.catalog.defaultTuning;

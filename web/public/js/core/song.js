@@ -42,7 +42,7 @@ const fail = (message) => {
   throw new SongFormatError(message);
 };
 
-/** Parses a song file and checks the rules of SONG_FORMAT.md, as the converter's validator does. */
+/** Parses a song file and checks the rules of SONG_FORMAT.md. */
 export function parseSong(text, catalog) {
   let root;
   try {

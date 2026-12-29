@@ -1,9 +1,9 @@
 // Manual edits of a song file (shared/SONG_FORMAT.md, CONVERTER.md section 6.1).
 // Each edit returns a new song and leaves the given one as it was: the old one is kept for undo.
-// tests/test_edit.py runs these functions and checks the results with the Python validator.
+// tests/edit.test.js runs these functions and checks that the results are valid song files.
 
 const EPS = 1e-6;
-const round = (beats) => Math.round(beats * 1e4) / 1e4; // as song.py writes beats
+const round = (beats) => Math.round(beats * 1e4) / 1e4; // as core/convert.js writes beats
 
 // Gives the event new notes ({ tine, pitch }, any order). No notes removes the event and leaves a rest.
 export function setNotes(song, index, notes) {

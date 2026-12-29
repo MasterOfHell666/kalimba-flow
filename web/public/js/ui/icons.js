@@ -45,6 +45,9 @@ export const CalibrationIcon = path(
     "M2 19.5L6 16.5V18.75H18V16.5L22 19.5L18 22.5V20.25H6V22.5Z",
 );
 
+/** A music note: the MIDI converter. */
+export const ConverterIcon = path("M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z");
+
 /** Bars from long to short: the order of a list. */
 export const SortIcon = path("M3 6H21V8H3Z M3 11H15V13H3Z M3 16H9V18H3Z");
 

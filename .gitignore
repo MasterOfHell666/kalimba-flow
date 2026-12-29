@@ -1,11 +1,5 @@
 # Android build output and machine-specific paths: see android/.gitignore
 
-# Python
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-
 # Kotlin compiler caches
 .kotlin/
 

@@ -11,8 +11,8 @@
 Проверка файла (структура и все правила ниже):
 
 ```powershell
-cd C:\Users\Photomechanics\Desktop\Kalimba\src\converter
-.venv\Scripts\python -m kalimba_flow.validate путь\к\песне.kalimba.json
+cd C:\Users\Photomechanics\Desktop\Kalimba\src\web
+node tools\validate.js путь\к\песне.kalimba.json
 ```
 
 ## 1. Файл
@@ -207,7 +207,7 @@ cd C:\Users\Photomechanics\Desktop\Kalimba\src\converter
 
 Здесь `(1 3 5)` — аккорд на четверть, `5 - - -` — половинная, `4 4` — две восьмые,
 `21` — две шестнадцатые, `6,` — ля малой октавы, `2’ - - - - - - -` — целая на октаву выше.
-Соответствие текста и файла проверяется тестом конвертера `test_format_example`.
+Соответствие текста и файла проверяется тестами веб-версии (`web/tests/convert.test.js`, `song.test.js`).
 
 ## 9. Версии формата
 
