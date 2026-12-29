@@ -12,13 +12,21 @@ import com.kalimbaflow.core.Song
 import com.kalimbaflow.core.SongFormatException
 import com.kalimbaflow.core.parseSong
 import com.kalimbaflow.core.toJson
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 
 /** Songs imported into the app: one validated .kalimba.json file each, in the app's private storage. */
 class SongRepository(private val context: Context, private val catalog: Catalog) {
     private val dir = File(context.filesDir, "songs").apply { mkdirs() }
 
-    /** What the library knows of a song besides its file: when it was added, whether it is a favorite. */
+    /**
+     * What the library knows of a song besides its file: when it was added, whether it is a favorite,
+     * and, while the user hasn't changed a song published with the site, the hash of that song.
+     */
     private val meta = context.getSharedPreferences("library", Context.MODE_PRIVATE)
 
     /** Ids of the favorite songs, observable by Compose. */
@@ -28,8 +36,9 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
     /**
      * [song] is null when the stored file no longer parses (e.g. after a catalog change); [error] says why.
      * [added] is when the song was first imported, in epoch milliseconds: an updated song keeps its date.
+     * [own] is false for the site's songs the user hasn't changed.
      */
-    class Entry(val id: String, val song: LoadedSong?, val error: String?, val added: Long)
+    class Entry(val id: String, val song: LoadedSong?, val error: String?, val added: Long, val own: Boolean)
 
     class ImportResult(val id: String, val title: String, val replaced: Boolean)
 
@@ -38,10 +47,11 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
     fun list(): List<Entry> = dir.listFiles { f -> f.name.endsWith(EXTENSION) }.orEmpty()
         .map { file ->
             val added = addedAt(file)
+            val own = !meta.contains(PUBLISHED + file.name)
             try {
-                Entry(file.name, parseSong(file.readText(), catalog), null, added)
+                Entry(file.name, parseSong(file.readText(), catalog), null, added, own)
             } catch (e: SongFormatException) {
-                Entry(file.name, null, e.message, added)
+                Entry(file.name, null, e.message, added, own)
             }
         }
 
@@ -86,18 +96,22 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
         val file = File(dir, fileName(song.title))
         val replaced = file.exists()
         file.writeText(text)
-        if (!replaced) meta.edit().putLong(ADDED + file.name, System.currentTimeMillis()).apply()
+        meta.edit().apply {
+            if (!replaced) putLong(ADDED + file.name, System.currentTimeMillis())
+            remove(PUBLISHED + file.name)
+        }.apply()
         return ImportResult(file.name, song.title, replaced)
     }
 
-    /** Stores a song edited in the app over its file. */
+    /** Stores a song edited in the app over its file; from now on it is the user's, not the published one. */
     fun save(id: String, song: Song) {
         File(dir, id).writeText(song.toJson())
+        meta.edit().remove(PUBLISHED + id).apply()
     }
 
     fun delete(id: String) {
         File(dir, id).delete()
-        meta.edit().remove(ADDED + id).apply()
+        meta.edit().remove(ADDED + id).remove(PUBLISHED + id).apply()
         setFavorite(id, false)
     }
 
@@ -116,15 +130,70 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
         prefs.edit().putBoolean("examples_installed", true).apply()
     }
 
+    /** A song of the site's songs/index.json: its file there, its id in the library, the hash of its text. */
+    @Serializable
+    private class PublishedSong(val file: String, val id: String, val hash: String)
+
+    /**
+     * Brings the songs published with the site into the library: the new ones, and new versions of
+     * those the user hasn't changed. The user's own song with the same title stays, a deleted one
+     * doesn't come back. Returns whether anything was stored.
+     */
+    @Synchronized
+    fun installPublished(): Boolean {
+        val had = meta.getStringSet(HAD_PUBLISHED, null).orEmpty().toMutableSet()
+        var stored = false
+        for (song in Json.decodeFromString<List<PublishedSong>>(fetchText("songs/index.json"))) {
+            val file = File(dir, song.id)
+            val isNew = !file.exists()
+            val published = meta.getString(PUBLISHED + song.id, null)
+            if (if (isNew) song.id !in had else published != null && published != song.hash) {
+                // The hash in the address: a copy cached on the way would be stored as the new version.
+                val text = fetchText("songs/${Uri.encode(song.file)}?v=${song.hash}")
+                // Renamed when whole: a song cut short by the app's end would stay damaged, taken for the user's.
+                val temporary = File(dir, song.id + ".tmp")
+                temporary.writeText(text)
+                if (!temporary.renameTo(file)) throw IOException("can't write ${file.name}")
+                meta.edit().apply {
+                    if (isNew) putLong(ADDED + song.id, System.currentTimeMillis())
+                    putString(PUBLISHED + song.id, song.hash)
+                }.apply()
+                stored = true
+            }
+            // A new set each time: the preferences keep the one they are given.
+            if (had.add(song.id)) meta.edit().putStringSet(HAD_PUBLISHED, had.toSet()).apply()
+        }
+        return stored
+    }
+
+    private fun fetchText(path: String): String {
+        val connection = URL(SITE + path).openConnection() as HttpURLConnection
+        connection.connectTimeout = TIMEOUT_MS
+        connection.readTimeout = TIMEOUT_MS
+        try {
+            if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("$path: HTTP ${connection.responseCode}")
+            return connection.inputStream.bufferedReader().use { it.readText() }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     private fun fileName(title: String): String {
         val safe = title.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim().take(80).ifEmpty { "song" }
         return safe + EXTENSION
     }
 
     companion object {
+        /** The web version: its published songs and its MIDI converter. */
+        const val SITE = "https://kalimba-flow.ru/"
+        private const val TIMEOUT_MS = 15_000
         const val EXTENSION = ".kalimba.json"
         private const val ADDED = "added."
         private const val FAVORITES = "favorites"
+        private const val PUBLISHED = "published."
+
+        /** Ids of the published songs this library has had: one the user deleted doesn't come back. */
+        private const val HAD_PUBLISHED = "hadPublished"
         const val MAX_MB = 5
         private const val MAX_BYTES = MAX_MB * 1024 * 1024
     }

@@ -1,6 +1,7 @@
 package com.kalimbaflow.ui
 
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,6 +41,7 @@ import com.kalimbaflow.data.SongRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
 import java.io.IOException
 
 private const val LIBRARY = "library"
@@ -56,6 +58,7 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
     // Kept here rather than in the library screen, so it survives opening a song and coming back.
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var favoritesOnly by rememberSaveable { mutableStateOf(false) }
+    var ownOnly by rememberSaveable { mutableStateOf(false) }
     var libraryVersion by remember { mutableIntStateOf(0) }
     // The dialog: its title and text.
     var importError by remember { mutableStateOf<Pair<String, String>?>(null) }
@@ -112,6 +115,16 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
             onIncomingHandled()
         }
     }
+    // Without a connection, the next start tries again.
+    LaunchedEffect(Unit) {
+        try {
+            if (withContext(Dispatchers.IO) { app.songs.installPublished() }) libraryVersion++
+        } catch (e: IOException) {
+            Log.w("KalimbaFlow", "published songs", e)
+        } catch (e: SerializationException) { // a mistake in the site's list must not stop the app
+            Log.w("KalimbaFlow", "published songs", e)
+        }
+    }
     // Any type: messengers and file managers label .json files differently; the content is validated anyway.
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
         if (uris.isNotEmpty()) scope.launch { import(uris) }
@@ -138,6 +151,8 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
                     onQueryChange = { searchQuery = it },
                     favoritesOnly = favoritesOnly,
                     onFavoritesOnlyChange = { favoritesOnly = it },
+                    ownOnly = ownOnly,
+                    onOwnOnlyChange = { ownOnly = it },
                     onOpen = { route = SONG + it },
                     onImport = { picker.launch(arrayOf("*/*")) },
                     onSettings = { showSettings = true },

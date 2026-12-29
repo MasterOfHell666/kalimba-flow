@@ -70,6 +70,8 @@
     <string name="sort_added">По дате добавления, сначала новые</string>
     <string name="sort_duration">По длительности, сначала короткие</string>
     <string name="sort_artist">По исполнителю</string>
+    <string name="own_only">Только мои песни</string>
+    <string name="own_empty">Своих песен пока нет. Добавьте песню кнопкой «+» или измените песню с сайта, и она появится здесь.</string>
     <string name="favorites_only">Только избранное</string>
     <string name="favorites_empty">В избранном пока пусто. Отметьте песню звёздочкой, и она появится здесь.</string>
     <string name="favorite_add">Добавить в избранное</string>

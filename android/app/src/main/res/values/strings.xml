@@ -72,6 +72,8 @@
     <string name="sort_added">By date added, newest first</string>
     <string name="sort_duration">By length, shortest first</string>
     <string name="sort_artist">By artist</string>
+    <string name="own_only">Only my songs</string>
+    <string name="own_empty">No songs of your own yet. Add one with +, or change a song from the site, and it will appear here.</string>
     <string name="favorites_only">Favorites only</string>
     <string name="favorites_empty">No favorites yet. Mark a song with the star to see it here.</string>
     <string name="favorite_add">Add to favorites</string>

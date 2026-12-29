@@ -4,6 +4,9 @@
     <!-- Hearing the kalimba: which tines are plucked, and when. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- The songs published with the web version, and its MIDI converter. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".KalimbaApp"
         android:allowBackup="true"

@@ -60,6 +60,8 @@ fun LibraryScreen(
     onQueryChange: (String) -> Unit,
     favoritesOnly: Boolean,
     onFavoritesOnlyChange: (Boolean) -> Unit,
+    ownOnly: Boolean,
+    onOwnOnlyChange: (Boolean) -> Unit,
     onOpen: (String) -> Unit,
     onImport: () -> Unit,
     onSettings: () -> Unit,
@@ -103,14 +105,18 @@ fun LibraryScreen(
                 IconToggleButton(checked = favoritesOnly, onCheckedChange = onFavoritesOnlyChange) {
                     Icon(if (favoritesOnly) StarIcon else StarOutlineIcon, stringResource(R.string.favorites_only))
                 }
+                IconToggleButton(checked = ownOnly, onCheckedChange = onOwnOnlyChange) {
+                    Icon(if (ownOnly) PersonIcon else PersonOutlineIcon, stringResource(R.string.own_only))
+                }
                 FilledIconButton(onClick = onImport) { Icon(Icons.Filled.Add, stringResource(R.string.import_song)) }
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
             }
             if (narrow) search(Modifier.fillMaxWidth().padding(top = 4.dp))
 
             val all = entries ?: return@Column
-            val list = remember(all, query, favoritesOnly, favorites, sort) {
-                all.filter { it.matches(query) && (!favoritesOnly || it.id in favorites) }.sortedWith(sort.comparator())
+            val list = remember(all, query, favoritesOnly, favorites, ownOnly, sort) {
+                all.filter { it.matches(query) && (!favoritesOnly || it.id in favorites) && (!ownOnly || it.own) }
+                    .sortedWith(sort.comparator())
             }
             if (list.isEmpty()) {
                 Text(
@@ -118,6 +124,7 @@ fun LibraryScreen(
                         when {
                             all.isEmpty() -> R.string.library_empty
                             favoritesOnly && all.none { it.id in favorites } -> R.string.favorites_empty
+                            ownOnly && all.none { it.own } -> R.string.own_empty
                             else -> R.string.search_nothing
                         },
                     ),
