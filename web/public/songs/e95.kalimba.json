@@ -1,0 +1,5642 @@
+{
+  "format": "kalimba-flow-song",
+  "version": 1,
+  "title": "e95",
+  "artist": "",
+  "instrument": "kalimba-21",
+  "tuning": "c-major",
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 121
+    },
+    {
+      "beat": 404.05,
+      "bpm": 108
+    },
+    {
+      "beat": 404.1583,
+      "bpm": 107
+    },
+    {
+      "beat": 404.2667,
+      "bpm": 106
+    },
+    {
+      "beat": 404.3417,
+      "bpm": 105
+    },
+    {
+      "beat": 404.45,
+      "bpm": 104
+    },
+    {
+      "beat": 404.55,
+      "bpm": 103
+    },
+    {
+      "beat": 404.6333,
+      "bpm": 102
+    },
+    {
+      "beat": 404.7417,
+      "bpm": 101
+    },
+    {
+      "beat": 404.8417,
+      "bpm": 100
+    },
+    {
+      "beat": 404.925,
+      "bpm": 99
+    },
+    {
+      "beat": 405.025,
+      "bpm": 98
+    },
+    {
+      "beat": 405.1333,
+      "bpm": 97
+    },
+    {
+      "beat": 405.2083,
+      "bpm": 96
+    },
+    {
+      "beat": 405.3167,
+      "bpm": 95
+    },
+    {
+      "beat": 405.425,
+      "bpm": 94
+    },
+    {
+      "beat": 405.525,
+      "bpm": 93
+    },
+    {
+      "beat": 405.6083,
+      "bpm": 92
+    },
+    {
+      "beat": 405.7083,
+      "bpm": 91
+    },
+    {
+      "beat": 405.8167,
+      "bpm": 90
+    },
+    {
+      "beat": 405.9,
+      "bpm": 89
+    },
+    {
+      "beat": 406,
+      "bpm": 88
+    },
+    {
+      "beat": 406.1083,
+      "bpm": 87
+    },
+    {
+      "beat": 406.1833,
+      "bpm": 86
+    },
+    {
+      "beat": 406.2917,
+      "bpm": 85
+    },
+    {
+      "beat": 406.4,
+      "bpm": 84
+    },
+    {
+      "beat": 406.475,
+      "bpm": 83
+    },
+    {
+      "beat": 406.5833,
+      "bpm": 82
+    },
+    {
+      "beat": 406.6833,
+      "bpm": 81
+    },
+    {
+      "beat": 406.7917,
+      "bpm": 80
+    },
+    {
+      "beat": 406.8667,
+      "bpm": 79
+    },
+    {
+      "beat": 406.975,
+      "bpm": 78
+    },
+    {
+      "beat": 407.0833,
+      "bpm": 77
+    },
+    {
+      "beat": 407.1583,
+      "bpm": 76
+    },
+    {
+      "beat": 407.2667,
+      "bpm": 75
+    },
+    {
+      "beat": 407.3667,
+      "bpm": 74
+    },
+    {
+      "beat": 407.45,
+      "bpm": 73
+    },
+    {
+      "beat": 407.55,
+      "bpm": 72
+    },
+    {
+      "beat": 407.6583,
+      "bpm": 71
+    },
+    {
+      "beat": 407.7417,
+      "bpm": 70
+    },
+    {
+      "beat": 407.7667,
+      "bpm": 68
+    },
+    {
+      "beat": 407.85,
+      "bpm": 67
+    },
+    {
+      "beat": 407.9167,
+      "bpm": 66
+    },
+    {
+      "beat": 407.9833,
+      "bpm": 65
+    }
+  ],
+  "events": [
+    {
+      "beat": 4,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 5,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 5.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 6,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 6.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 7,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 8,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 8.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 9,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 9.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 10,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 10.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 11,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 11.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 11.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 11.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 12,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 13,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 13.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 14,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 14.25,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 14.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 15,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 16,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 16.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 17,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 17.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 18,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 19,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 19.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 19.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 19.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 20,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 21,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 21.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 22,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 22.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 23,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 24,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 24.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 25,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 25.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 26,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 26.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 27,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 27.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 27.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 27.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 28,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 29,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 29.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 30,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 30.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 31,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 32,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 32.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 33,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 33.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 34,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 35,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 35.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 35.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 35.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 36,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 96,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 97,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 97.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 98,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 98.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 99,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 100,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 100.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 101,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 101.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 102,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 102.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 103,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 103.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 103.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 103.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 104,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 105,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 105.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 106,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 106.25,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 106.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 107,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 108,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 108.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 109,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 109.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 110,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 110.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 111,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 111.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 111.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 111.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 112,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 113,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 113.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 114,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 114.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 115,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 116,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 116.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 117,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 117.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 118,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 118.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 119,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 119.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 119.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 119.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 120,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 121,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 121.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 122,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 122.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 123,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 124,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 124.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 125,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 125.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 126,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 127,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 127.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 127.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 127.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 128,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 132,
+      "duration": 3.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 134,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 136,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 138,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 140,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 144,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 146,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 148,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 149,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 150,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 152,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 156,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 160,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 161,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 165,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 169,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 172,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 172.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 173,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 173.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 174,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 175,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 175.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 176,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 177,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 180,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 181,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 184,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 185,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 187.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 187.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 188,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 189,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 189.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 190,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 190.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 191,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 192,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 192.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 193,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 193.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 194,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 194.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 195,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 195.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 195.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 195.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 196,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 197,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 197.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 198,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 198.25,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 198.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 199,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 200,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 200.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 201,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 201.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 202,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 202.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 203,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 203.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 203.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 203.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 204,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 205,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 205.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 206,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 206.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 207,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 208,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 208.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 209,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 209.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 210,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 210.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 211,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 211.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 211.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 211.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 212,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 213,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 213.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 214,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 214.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 215,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 216,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 216.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 217,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 217.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 218,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 219,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 219.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 219.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 219.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 220,
+      "duration": 3,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 227,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 227.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 227.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 227.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 228,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 230,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 231.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 232,
+      "duration": 5.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 237.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 238,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 240,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 244,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 246,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 248,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 252,
+      "duration": 3,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 258,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 258.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 259,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 259.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 260,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 265,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 11,
+          "pitch": 57,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 265.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 265.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 265.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 266,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 267,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 267.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 268,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 270,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 272,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 274,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 276,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 277,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 280,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 281,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 281.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 282,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 282.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 283,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 284,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 284.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 285,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 285.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 286,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 286.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 287,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 287.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 287.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 287.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 288,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 289,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 289.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 290,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 290.25,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 290.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 291,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 292,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 292.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 293,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 293.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 294,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 295,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 295.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 295.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 295.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 296,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 297,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 297.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 298,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 298.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 299,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 300,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 300.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 301,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 301.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 302,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 302.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 303,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 303.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 303.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 303.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 304,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 305,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 305.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 306,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 306.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 307,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 308,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 308.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 309,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 309.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 310,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 311,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 311.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 311.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 311.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 312,
+      "duration": 3,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 315,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 315.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 316,
+      "duration": 3.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 319.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 320,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 321.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 322,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 323,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 323.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 323.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 323.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 324,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 324.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 325,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 325.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 326,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 11,
+          "pitch": 57,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 326.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 327,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 327.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 327.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 327.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 328,
+      "duration": 3,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 331,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 331.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 332,
+      "duration": 3.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 335.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 336,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 337,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 338,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 338.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 338.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 339,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 339.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 340,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 340.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 341,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 341.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 341.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 341.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 342,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 11,
+          "pitch": 57,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 342.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 342.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 342.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 343,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 343.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 343.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 343.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "replaced"
+        }
+      ]
+    },
+    {
+      "beat": 344,
+      "duration": 3,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 347,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 347.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 348,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 349.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 350,
+      "duration": 2,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 352,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 353.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 354,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 354.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 355,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 355.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 355.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 355.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 356,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 356.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 356.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 356.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 357,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 11,
+          "pitch": 57,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 357.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 8,
+          "pitch": 59,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 357.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 12,
+          "pitch": 60,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 357.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 358,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 7,
+          "pitch": 62,
+          "status": "replaced"
+        }
+      ]
+    },
+    {
+      "beat": 358.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 359,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 359.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 359.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 359.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 360,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 360.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 360.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 361,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 361.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 361.5,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 362,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 363,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 363.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 364,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 365.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 366,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 367,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 367.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 367.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 368,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 369.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 370,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 370.25,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 371,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 371.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 371.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 371.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 372,
+      "duration": 4,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 376,
+      "duration": 3.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 379.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 380,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 380.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 381.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "octave"
+        }
+      ]
+    },
+    {
+      "beat": 381.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 382,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 382.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 383.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "octave"
+        }
+      ]
+    },
+    {
+      "beat": 383.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 384,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 385,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 386,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 387,
+      "duration": 0.75,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 388,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 389,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 389.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 389.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 389.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 390,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 390.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 390.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 390.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 391,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 391.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 391.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 391.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 392,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 393,
+      "duration": 1.75,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 394.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 395,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 395.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 395.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 395.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 396,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 397.5,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 398.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 398.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 399,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 399.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 399.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 400,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 400.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 400.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 400.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 401,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 6,
+          "pitch": 65,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 401.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 401.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 401.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 402,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 402.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 402.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 402.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 403,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 403.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 404,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 404.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 404.5,
+      "duration": 1,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 405.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 406,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 406.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 406.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 406.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 407,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74,
+          "status": "replaced"
+        }
+      ]
+    },
+    {
+      "beat": 407.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 407.5,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 18,
+          "pitch": 81,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 407.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 1,
+          "pitch": 83,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 408,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 18,
+          "pitch": 81,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 408.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 18,
+          "pitch": 81,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 408.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 409,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 409.25,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 409.75,
+      "duration": 0.25,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69,
+          "status": "exact"
+        }
+      ]
+    },
+    {
+      "beat": 410,
+      "duration": 8,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76,
+          "status": "exact"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "type": "midi",
+    "file": "e95.mid",
+    "transpose": -2
+  }
+}

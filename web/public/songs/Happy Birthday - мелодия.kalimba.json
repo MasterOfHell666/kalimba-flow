@@ -1,0 +1,275 @@
+{
+ "format": "kalimba-flow-song",
+ "version": 1,
+ "title": "Happy Birthday to You (мелодия)",
+ "artist": "Patty Hill, Mildred J. Hill",
+ "instrument": "kalimba-21",
+ "tuning": "c-major",
+ "timeSignature": [
+  3,
+  4
+ ],
+ "tempo": [
+  {
+   "beat": 0,
+   "bpm": 100
+  }
+ ],
+ "events": [
+  {
+   "beat": 2.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 2.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 3.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 5,
+     "pitch": 69
+    }
+   ]
+  },
+  {
+   "beat": 4.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 5.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 4,
+     "pitch": 72
+    }
+   ]
+  },
+  {
+   "beat": 6.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 15,
+     "pitch": 71
+    }
+   ]
+  },
+  {
+   "beat": 8.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 8.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 9.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 5,
+     "pitch": 69
+    }
+   ]
+  },
+  {
+   "beat": 10.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 11.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 16,
+     "pitch": 74
+    }
+   ]
+  },
+  {
+   "beat": 12.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 4,
+     "pitch": 72
+    }
+   ]
+  },
+  {
+   "beat": 14.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 14.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 15.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 2,
+     "pitch": 79
+    }
+   ]
+  },
+  {
+   "beat": 16.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 3,
+     "pitch": 76
+    }
+   ]
+  },
+  {
+   "beat": 17.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 4,
+     "pitch": 72
+    }
+   ]
+  },
+  {
+   "beat": 18.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 15,
+     "pitch": 71
+    }
+   ]
+  },
+  {
+   "beat": 19.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 5,
+     "pitch": 69
+    }
+   ]
+  },
+  {
+   "beat": 20.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 17,
+     "pitch": 77
+    }
+   ]
+  },
+  {
+   "beat": 20.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 17,
+     "pitch": 77
+    }
+   ]
+  },
+  {
+   "beat": 21.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 3,
+     "pitch": 76
+    }
+   ]
+  },
+  {
+   "beat": 22.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 4,
+     "pitch": 72
+    }
+   ]
+  },
+  {
+   "beat": 23.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 16,
+     "pitch": 74
+    }
+   ]
+  },
+  {
+   "beat": 24.0,
+   "duration": 3.0,
+   "notes": [
+    {
+     "tine": 4,
+     "pitch": 72
+    }
+   ]
+  }
+ ],
+ "source": {
+  "type": "manual",
+  "url": "https://kalimba-tabs.ru/tabs/happy-birthday",
+  "notes": "До мажор, размер 3/4, затакт. Только мелодия; начальные две ноты фраз — ровные восьмые."
+ }
+}

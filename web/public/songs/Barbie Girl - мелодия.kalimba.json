@@ -1,0 +1,666 @@
+{
+  "format": "kalimba-flow-song",
+  "version": 1,
+  "title": "Barbie Girl (мелодия)",
+  "artist": "Aqua",
+  "instrument": "kalimba-21",
+  "tuning": "c-major",
+  "timeSignature": [
+    4,
+    4
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 120
+    }
+  ],
+  "events": [
+    {
+      "beat": 0.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 2.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 17,
+          "pitch": 77
+        }
+      ]
+    },
+    {
+      "beat": 4.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 6.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 8.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 10.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 17,
+          "pitch": 77
+        }
+      ]
+    },
+    {
+      "beat": 12.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 2,
+          "pitch": 79
+        }
+      ]
+    },
+    {
+      "beat": 14.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71
+        }
+      ]
+    },
+    {
+      "beat": 16.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 16.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 17.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 17.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 18,
+          "pitch": 81
+        }
+      ]
+    },
+    {
+      "beat": 18.0,
+      "duration": 2.0,
+      "notes": [
+        {
+          "tine": 17,
+          "pitch": 77
+        }
+      ]
+    },
+    {
+      "beat": 20.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 20.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71
+        }
+      ]
+    },
+    {
+      "beat": 21.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 21.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 2,
+          "pitch": 79
+        }
+      ]
+    },
+    {
+      "beat": 22.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 23.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 23.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 24.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 25.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 25.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 26.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 27.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 28.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 29.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 29.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 30.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 31.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 32.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 32.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 33.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 33.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 18,
+          "pitch": 81
+        }
+      ]
+    },
+    {
+      "beat": 34.0,
+      "duration": 1.5,
+      "notes": [
+        {
+          "tine": 17,
+          "pitch": 77
+        }
+      ]
+    },
+    {
+      "beat": 35.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 17,
+          "pitch": 77
+        }
+      ]
+    },
+    {
+      "beat": 36.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 36.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 15,
+          "pitch": 71
+        }
+      ]
+    },
+    {
+      "beat": 37.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 37.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 2,
+          "pitch": 79
+        }
+      ]
+    },
+    {
+      "beat": 38.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 39.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 39.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 40.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 13,
+          "pitch": 64
+        }
+      ]
+    },
+    {
+      "beat": 40.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 41.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 41.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 42.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 43.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 44.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 44.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 45.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 45.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 46.0,
+      "duration": 1.0,
+      "notes": [
+        {
+          "tine": 3,
+          "pitch": 76
+        }
+      ]
+    },
+    {
+      "beat": 47.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 16,
+          "pitch": 74
+        }
+      ]
+    },
+    {
+      "beat": 47.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 48.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 48.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 49.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 5,
+          "pitch": 69
+        }
+      ]
+    },
+    {
+      "beat": 49.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67
+        }
+      ]
+    },
+    {
+      "beat": 50.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 50.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 4,
+          "pitch": 72
+        }
+      ]
+    },
+    {
+      "beat": 51.0,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67
+        }
+      ]
+    },
+    {
+      "beat": 51.5,
+      "duration": 0.5,
+      "notes": [
+        {
+          "tine": 14,
+          "pitch": 67
+        }
+      ]
+    }
+  ],
+  "source": {
+    "type": "manual",
+    "url": "https://kalimbaplay.ru/tabulaturi/barbie-girl",
+    "notes": "Ноты и аккорды — по табу kalimbaplay.ru, сверены с примером исполнения с той же страницы, ритм снят по нему. Ля минор, как на сайте (оригинал — до-диез минор). Части: вступление — такты 1–4, припев — 5–12, концовка — 13.",
+    "transpose": -4
+  }
+}

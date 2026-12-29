@@ -1,0 +1,1005 @@
+{
+ "format": "kalimba-flow-song",
+ "version": 1,
+ "title": "Jingle Bells (мелодия)",
+ "artist": "James Lord Pierpont",
+ "instrument": "kalimba-21",
+ "tuning": "c-major",
+ "timeSignature": [
+  4,
+  4
+ ],
+ "tempo": [
+  {
+   "beat": 0,
+   "bpm": 120
+  }
+ ],
+ "events": [
+  {
+   "beat": 0.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 1.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 2.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 3.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 4.0,
+   "duration": 3.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 7.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 7.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 8.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 9.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 10.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 11.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 12.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 11,
+     "pitch": 57
+    }
+   ]
+  },
+  {
+   "beat": 16.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 11,
+     "pitch": 57
+    }
+   ]
+  },
+  {
+   "beat": 17.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 18.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 19.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 20.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 8,
+     "pitch": 59
+    }
+   ]
+  },
+  {
+   "beat": 24.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 25.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 26.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 27.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 28.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 32.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 33.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 34.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 35.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 36.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 40.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 9,
+     "pitch": 55
+    }
+   ]
+  },
+  {
+   "beat": 41.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 42.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 43.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 44.0,
+   "duration": 3.0,
+   "notes": [
+    {
+     "tine": 11,
+     "pitch": 57
+    }
+   ]
+  },
+  {
+   "beat": 47.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 11,
+     "pitch": 57
+    }
+   ]
+  },
+  {
+   "beat": 48.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 11,
+     "pitch": 57
+    }
+   ]
+  },
+  {
+   "beat": 49.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 50.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 51.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 52.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 53.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 54.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 55.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 56.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 5,
+     "pitch": 69
+    }
+   ]
+  },
+  {
+   "beat": 57.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 58.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 59.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 60.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 62.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 64.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 65.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 66.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 68.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 69.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 70.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 72.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 73.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 74.0,
+   "duration": 1.5,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 75.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 76.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 80.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 81.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 82.0,
+   "duration": 1.5,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 83.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 84.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 85.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 86.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 87.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 87.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 88.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 89.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 90.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 91.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 92.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 94.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 96.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 97.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 98.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 100.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 101.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 102.0,
+   "duration": 2.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 104.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 105.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 106.0,
+   "duration": 1.5,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  },
+  {
+   "beat": 107.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 108.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 112.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 113.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 114.0,
+   "duration": 1.5,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 115.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 116.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 117.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 118.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 119.0,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 119.5,
+   "duration": 0.5,
+   "notes": [
+    {
+     "tine": 13,
+     "pitch": 64
+    }
+   ]
+  },
+  {
+   "beat": 120.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 121.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 14,
+     "pitch": 67
+    }
+   ]
+  },
+  {
+   "beat": 122.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 6,
+     "pitch": 65
+    }
+   ]
+  },
+  {
+   "beat": 123.0,
+   "duration": 1.0,
+   "notes": [
+    {
+     "tine": 7,
+     "pitch": 62
+    }
+   ]
+  },
+  {
+   "beat": 124.0,
+   "duration": 4.0,
+   "notes": [
+    {
+     "tine": 12,
+     "pitch": 60
+    }
+   ]
+  }
+ ],
+ "source": {
+  "type": "manual",
+  "url": "https://www.hluru.net/blogs/skills-tips/jingle-bells-kalimba-tabs-easy-letter-number-notation-for-beginners",
+  "notes": "Куплет и припев в до мажоре, сверено с табами kalimbahq.com и hluru.net."
+ }
+}
