@@ -25,7 +25,6 @@ async function main() {
   navigator.storage?.persist();
   const catalog = Catalog.parse(await (await fetch("shared/instruments.json")).text());
   const app = { catalog, songs: new SongRepository(catalog) };
-  await app.songs.installExamplesOnce();
 
   const root = document.getElementById("app");
   // Kept here rather than in the library screen, so it survives opening a song and coming back.

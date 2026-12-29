@@ -10,7 +10,6 @@ export const MAX_MB = 5;
 const MAX_BYTES = MAX_MB * 1024 * 1024;
 const DB_NAME = "kalimba-flow";
 const STORE = "songs";
-const EXAMPLES_KEY = "kalimba-flow.examplesInstalled";
 /** Ids of the published songs this library has had: one the user deleted doesn't come back. */
 const PUBLISHED_KEY = "kalimba-flow.publishedSongs";
 
@@ -96,14 +95,6 @@ export class SongRepository {
     const store = await this.store("readwrite");
     const old = await done(store.get(id));
     await done(store.put({ ...old, favorite: on }));
-  }
-
-  /** The examples from shared/examples, once, so a fresh start has something to open. */
-  async installExamplesOnce() {
-    if (localStorage.getItem(EXAMPLES_KEY)) return;
-    const names = await (await fetch("shared/examples/index.json")).json();
-    for (const name of names) await this.importText(await (await fetch(`shared/examples/${name}`)).text());
-    localStorage.setItem(EXAMPLES_KEY, "1");
   }
 
   /**

@@ -39,7 +39,7 @@ node --test
 node tools\validate.js путь\к\песне.kalimba.json
 ```
 
-После правки `../shared/instruments.json` или `../shared/examples` обновить копии в сайте
+После правки `../shared/instruments.json` обновить его копию в сайте
 (тест `shared.test.js` напомнит):
 
 ```powershell
@@ -179,7 +179,7 @@ itch.io не подходит: он показывает HTML-игру во фр
 | `public/js/data` | настройки (localStorage), библиотека песен (IndexedDB) |
 | `public/js/ui` | экраны: библиотека, песня, табулатура, Hero, диалоги |
 | `public/converter` | страница конвертера: интерфейс, правка табулатуры, звук оригинала; `vendor` — сторонний синтезатор и звуки инструментов |
-| `public/shared` | копии `../shared` (`tools/sync-shared.js`) |
+| `public/shared` | копия `../shared/instruments.json` (`tools/sync-shared.js`) |
 | `public/songs` | готовые песни и их список (`tools/sync-songs.js`) |
 | `tools` | локальный сервер, копирование shared, список готовых песен, проверка файла песни |
 | `tests` | `node --test` |
