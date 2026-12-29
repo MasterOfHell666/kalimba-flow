@@ -96,6 +96,17 @@ private fun materialIcon(name: String, pathData: String): ImageVector =
         .addPath(addPathNodes(pathData), fill = SolidColor(Color.Black))
         .build()
 
+val FileIcon: ImageVector = materialIcon(
+    "File",
+    "M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z",
+)
+
+/** A note: the MIDI converter. */
+val ConverterIcon: ImageVector = materialIcon(
+    "Converter",
+    "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+)
+
 /** A person: the user's own songs. */
 val PersonIcon: ImageVector = materialIcon(
     "Person",

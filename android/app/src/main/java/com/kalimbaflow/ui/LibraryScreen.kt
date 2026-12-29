@@ -63,7 +63,7 @@ fun LibraryScreen(
     ownOnly: Boolean,
     onOwnOnlyChange: (Boolean) -> Unit,
     onOpen: (String) -> Unit,
-    onImport: () -> Unit,
+    onAdd: () -> Unit,
     onSettings: () -> Unit,
     onChanged: () -> Unit,
 ) {
@@ -94,6 +94,9 @@ fun LibraryScreen(
                     modifier = modifier,
                 )
             }
+            val add = @Composable {
+                FilledIconButton(onClick = onAdd) { Icon(Icons.Filled.Add, stringResource(R.string.add_song)) }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.songs), style = MaterialTheme.typography.headlineMedium)
                 if (narrow) {
@@ -108,10 +111,15 @@ fun LibraryScreen(
                 IconToggleButton(checked = ownOnly, onCheckedChange = onOwnOnlyChange) {
                     Icon(if (ownOnly) PersonIcon else PersonOutlineIcon, stringResource(R.string.own_only))
                 }
-                FilledIconButton(onClick = onImport) { Icon(Icons.Filled.Add, stringResource(R.string.import_song)) }
+                if (!narrow) add()
                 IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, stringResource(R.string.settings)) }
             }
-            if (narrow) search(Modifier.fillMaxWidth().padding(top = 4.dp))
+            if (narrow) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                    search(Modifier.weight(1f).padding(end = 8.dp))
+                    add() // the title and all five buttons don't fit in one row
+                }
+            }
 
             val all = entries ?: return@Column
             val list = remember(all, query, favoritesOnly, favorites, ownOnly, sort) {

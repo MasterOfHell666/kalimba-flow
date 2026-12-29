@@ -1,5 +1,6 @@
 package com.kalimbaflow.ui
 
+import android.content.ClipboardManager
 import android.net.Uri
 import android.util.Log
 import androidx.activity.compose.BackHandler
@@ -37,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import com.kalimbaflow.KalimbaApp
 import com.kalimbaflow.R
 import com.kalimbaflow.core.SongFormatException
+import com.kalimbaflow.core.songFromAnswer
 import com.kalimbaflow.data.SongRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -46,6 +48,7 @@ import java.io.IOException
 
 private const val LIBRARY = "library"
 private const val SONG = "song:"
+private const val CONVERTER = "converter"
 
 /** Language for note names (solfege): the app's current locale. */
 @Composable
@@ -54,6 +57,8 @@ fun currentLang(): String = if (LocalConfiguration.current.locales[0].language =
 @Composable
 fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit) {
     var route by rememberSaveable { mutableStateOf(LIBRARY) }
+    var adding by rememberSaveable { mutableStateOf(false) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     // Kept here rather than in the library screen, so it survives opening a song and coming back.
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -73,6 +78,24 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
             R.string.import_read_failed to context.getString(R.string.file_too_large, SongRepository.MAX_MB)
         is IOException, is SecurityException -> R.string.import_read_failed to (e.message ?: "")
         else -> null
+    }
+
+    suspend fun openAdded(song: SongRepository.ImportResult) {
+        route = SONG + song.id
+        val message = if (song.replaced) R.string.song_updated else R.string.song_added
+        snackbar.showSnackbar(context.getString(message, song.title))
+    }
+
+    /** Adds the song copied from the AI's answer and opens it. */
+    suspend fun pasteSong() {
+        val copied = context.getSystemService(ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(context)
+        try {
+            val result = withContext(Dispatchers.IO) { app.songs.import(songFromAnswer(copied.toString())) }
+            searching = false
+            openAdded(result)
+        } catch (e: SongFormatException) {
+            importError = context.getString(R.string.paste_failed) to context.getString(R.string.paste_failed_message, e.message ?: "")
+        }
     }
 
     /** One file opens right away; several stay in the library with a summary. */
@@ -98,9 +121,7 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
         }
         libraryVersion++
         if (uris.size == 1 && last != null) {
-            route = SONG + last.id
-            val message = if (last.replaced) R.string.song_updated else R.string.song_added
-            snackbar.showSnackbar(context.getString(message, last.title))
+            openAdded(last)
         } else if (failed.isNotEmpty()) {
             importError = context.getString(R.string.import_some_failed) to
                 context.getString(R.string.import_some_failed_message, added, updated, failed.joinToString("\n\n"))
@@ -143,6 +164,16 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
                         onBack = { route = LIBRARY },
                     )
                 }
+            } else if (route == CONVERTER) {
+                ConverterScreen(
+                    app = app,
+                    onBack = { route = LIBRARY },
+                    onOpenSong = { route = SONG + it },
+                    onFailed = { reason ->
+                        route = LIBRARY
+                        importError = context.getString(R.string.converter_failed) to context.getString(R.string.converter_failed_message, reason)
+                    },
+                )
             } else {
                 LibraryScreen(
                     app = app,
@@ -154,7 +185,7 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
                     ownOnly = ownOnly,
                     onOwnOnlyChange = { ownOnly = it },
                     onOpen = { route = SONG + it },
-                    onImport = { picker.launch(arrayOf("*/*")) },
+                    onAdd = { adding = true },
                     onSettings = { showSettings = true },
                     onChanged = { libraryVersion++ },
                 )
@@ -166,6 +197,16 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
     if (showSettings) {
         SettingsDialog(app.settings, onDismiss = { showSettings = false }, instruments = app.catalog.instruments)
     }
+
+    if (adding) {
+        AddSongDialog(
+            onFile = { picker.launch(arrayOf("*/*")) },
+            onSearch = { searching = true },
+            onConvert = { route = CONVERTER },
+            onDismiss = { adding = false },
+        )
+    }
+    if (searching) SearchSongDialog(app, onPaste = { scope.launch { pasteSong() } }, onDismiss = { searching = false })
 
     importError?.let { (title, text) ->
         AlertDialog(

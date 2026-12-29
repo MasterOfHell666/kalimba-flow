@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="songs">Песни</string>
-    <string name="import_song">Импорт</string>
+    <string name="add_song">Добавить песню</string>
+    <string name="add_from_file">Открыть файл</string>
+    <string name="add_from_internet">Найти в интернете</string>
+    <string name="add_from_midi">Сконвертировать из MIDI</string>
+    <string name="search_song_title">Какую песню найти?</string>
+    <string name="search_song_hint">Название и исполнитель</string>
+    <string name="search_song_steps">Откроется ИИ Google. Дождитесь ответа, скопируйте из него код, вернитесь сюда и нажмите «Вставить».\n\nЭто черновик: ИИ часто ошибается в ритме, а иногда и в нотах.</string>
+    <string name="search_song">Найти</string>
+    <string name="paste">Вставить</string>
+    <string name="paste_failed">Не удалось добавить песню</string>
+    <string name="paste_failed_message">Скопирована не целая песня Kalimba Flow. Скопируйте весь код из ответа или спросите ИИ ещё раз.\n\n%1$s</string>
+    <string name="converter_failed">Не удалось открыть конвертер</string>
+    <string name="converter_failed_message">Это страница сайта kalimba-flow.ru, ей нужен интернет.\n\n%1$s</string>
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
-    <string name="library_empty">Песен пока нет. Нажмите «+» и выберите один или несколько файлов .kalimba.json или перешлите файл в Kalimba Flow из мессенджера.</string>
+    <string name="library_empty">Песен пока нет. Нажмите «+», чтобы открыть файлы .kalimba.json или найти песню в интернете, или перешлите файл в Kalimba Flow из мессенджера.</string>
     <string name="search_hint">Поиск по названию или исполнителю</string>
     <string name="search_clear">Очистить поиск</string>
     <string name="search_nothing">Ничего не найдено.</string>
