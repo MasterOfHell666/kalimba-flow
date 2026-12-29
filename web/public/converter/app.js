@@ -21,6 +21,14 @@ const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", 
 const pitchName = (p) => NOTE_NAMES[p % 12] + (Math.floor(p / 12) - 1);
 const formatTime = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+// The Android app shows this page in a window of its own and gives it this object: its language, its
+// kalimba, and its library to put songs into. Links that leave the page are followed by the app too.
+const androidApp = window.KalimbaApp ?? null;
+if (androidApp) {
+  settings.set("language", androidApp.language());
+  settings.set("instrument", androidApp.instrument());
+}
+
 const saved = JSON.parse(localStorage.getItem(OPTIONS_KEY) || "{}");
 const state = {
   catalog: null,
@@ -753,10 +761,18 @@ function namedSong() {
   return { ...state.result.song, title: $("song-title").value.trim() };
 }
 
+async function importSong(text) {
+  if (!androidApp) return state.songs.importText(text);
+  // Only plain values pass between the page and the Android app.
+  const { error, ...added } = JSON.parse(androidApp.addSong(text));
+  if (error) throw new Error(error);
+  return added;
+}
+
 // Puts the song into the app's library; one with the same title is replaced, as when importing a file.
 async function addToLibrary() {
   try {
-    const { id, title, replaced } = await state.songs.importText(songToJson(namedSong()));
+    const { id, title, replaced } = await importSong(songToJson(namedSong()));
     const link = document.createElement("a");
     link.href = `../#/song/${encodeURIComponent(id)}`;
     link.textContent = t("openInApp");
@@ -805,6 +821,8 @@ function bindUi() {
   $("opt-soundfont").addEventListener("change", (e) => setSoundfont(e.target.checked));
 
   $("add-to-library").addEventListener("click", addToLibrary);
+  // The Android app's window has no downloads.
+  $("save-song").hidden = $("save-tab").hidden = Boolean(androidApp);
   $("save-song").addEventListener("click", () => saveFile(`${baseName()}.kalimba.json`, songToJson(namedSong())));
   $("save-tab").addEventListener("click", () => saveFile(`${baseName()}.txt`, state.result.text));
 
