@@ -37,14 +37,15 @@ export class SongRepository {
   }
 
   /**
-   * Every song: { id, song, error, added, favorite }. [song] is a LoadedSong, or null when the
+   * Every song: { id, song, error, added, favorite, own }. [song] is a LoadedSong, or null when the
    * stored text no longer parses (e.g. after a catalog change); [error] says why. [added] is when
-   * the song was first imported, in epoch milliseconds: an updated song keeps its date.
+   * the song was first imported, in epoch milliseconds: an updated song keeps its date. [own] is
+   * false for the site's songs the user hasn't changed.
    */
   async list() {
     const records = await done((await this.store("readonly")).getAll());
     return records.map((record) => {
-      const entry = { id: record.id, song: null, error: null, added: record.added, favorite: record.favorite };
+      const entry = { id: record.id, song: null, error: null, added: record.added, favorite: record.favorite, own: !record.published };
       try {
         entry.song = parseSong(record.text, this.catalog);
       } catch (e) {

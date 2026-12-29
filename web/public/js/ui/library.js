@@ -3,12 +3,13 @@ import { endBeat } from "../core/song.js";
 import { settings } from "../data/settings.js";
 import { openDialog } from "./dialogs.js";
 import { h, iconButton, svg } from "./dom.js";
-import { AddIcon, CloseIcon, ConverterIcon, DeleteIcon, SearchIcon, SettingsIcon, SortIcon, StarIcon, StarOutlineIcon } from "./icons.js";
+import { AddIcon, CloseIcon, DeleteIcon, PersonIcon, PersonOutlineIcon, SearchIcon, SettingsIcon, SortIcon, StarIcon, StarOutlineIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
 
 /**
- * The song list (port of LibraryScreen.kt): search by title or artist, sort, favorites, delete.
- * [state] keeps the search and the favorites filter while a song is open: { query, favoritesOnly }.
+ * The song list (port of LibraryScreen.kt): search by title or artist, sort, favorites, the user's
+ * own songs without the site's, delete.
+ * [state] keeps the search and the filters while a song is open: { query, favoritesOnly, ownOnly }.
  * Returns { element, refresh }: refresh reads the library again.
  */
 export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
@@ -35,13 +36,17 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
   clear.hidden = !state.query;
   const searchBox = h("div", { class: "search" }, svg(SearchIcon), search, clear);
 
-  const favoritesButton = iconButton(state.favoritesOnly ? StarIcon : StarOutlineIcon, t("favorites_only"), () => {
-    state.favoritesOnly = !state.favoritesOnly;
-    favoritesButton.replaceChildren(svg(state.favoritesOnly ? StarIcon : StarOutlineIcon));
-    favoritesButton.classList.toggle("checked", state.favoritesOnly);
-    renderList();
-  });
-  favoritesButton.classList.toggle("checked", state.favoritesOnly);
+  /** A button that switches the filter [key] of [state]. */
+  function filterButton(key, iconOn, iconOff, label) {
+    const button = iconButton(state[key] ? iconOn : iconOff, label, () => {
+      state[key] = !state[key];
+      button.replaceChildren(svg(state[key] ? iconOn : iconOff));
+      button.classList.toggle("checked", state[key]);
+      renderList();
+    });
+    button.classList.toggle("checked", state[key]);
+    return button;
+  }
 
   const list = h("div", { class: "song-list" });
   // On a narrow screen (a phone in portrait) the search gets a row of its own: see app.css.
@@ -54,8 +59,8 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
       h("h1", { class: "library-title", text: t("songs") }),
       searchBox,
       iconButton(SortIcon, t("sort"), chooseSort),
-      favoritesButton,
-      iconButton(ConverterIcon, t("converter"), () => (location.href = "converter/")),
+      filterButton("favoritesOnly", StarIcon, StarOutlineIcon, t("favorites_only")),
+      filterButton("ownOnly", PersonIcon, PersonOutlineIcon, t("own_only")),
       iconButton(AddIcon, t("add_song"), onAdd, { filled: true }),
       iconButton(SettingsIcon, t("settings"), onSettings),
     ),
@@ -66,9 +71,14 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
     if (!entries) return;
     const words = state.query.split(/\s+/).filter(Boolean);
     const sort = settings.get("songSort");
-    const shown = entries.filter((e) => matches(e, words) && (!state.favoritesOnly || e.favorite)).sort(comparator(sort));
+    const shown = entries
+      .filter((e) => matches(e, words) && (!state.favoritesOnly || e.favorite) && (!state.ownOnly || e.own))
+      .sort(comparator(sort));
     if (shown.length === 0) {
-      const message = entries.length === 0 ? "library_empty" : state.favoritesOnly && !entries.some((e) => e.favorite) ? "favorites_empty" : "search_nothing";
+      let message = "search_nothing";
+      if (entries.length === 0) message = "library_empty";
+      else if (state.favoritesOnly && !entries.some((e) => e.favorite)) message = "favorites_empty";
+      else if (state.ownOnly && !entries.some((e) => e.own)) message = "own_empty";
       list.replaceChildren(h("p", { class: "empty", text: t(message) }));
       return;
     }

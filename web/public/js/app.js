@@ -29,7 +29,7 @@ async function main() {
 
   const root = document.getElementById("app");
   // Kept here rather than in the library screen, so it survives opening a song and coming back.
-  const libraryState = { query: "", favoritesOnly: false };
+  const libraryState = { query: "", favoritesOnly: false, ownOnly: false };
   /** The screen shown: { element, dispose, hasEdits, confirmLeave } (all but element optional). */
   let screen = null;
   let shownHash = null;
@@ -75,7 +75,13 @@ async function main() {
         app,
         state: libraryState,
         onOpen: openSong,
-        onAdd: () => openAddSongDialog({ catalog, onFile: () => fileInput.click(), onPaste: pasteSong }),
+        onAdd: () =>
+          openAddSongDialog({
+            catalog,
+            onFile: () => fileInput.click(),
+            onPaste: pasteSong,
+            onConvert: () => (location.href = "converter/"),
+          }),
         onSettings: () => openSettings({ instruments: catalog.instruments }),
       });
     }

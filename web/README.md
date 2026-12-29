@@ -5,7 +5,7 @@ Safari на iPhone. Требования общие: [../REQUIREMENTS.md](../REQ
 в разделе 2). Формат песен: [../shared/SONG_FORMAT.md](../shared/SONG_FORMAT.md).
 
 На том же сайте, по адресу `converter/`, — конвертер MIDI → табулатура. Требования к нему:
-[../CONVERTER.md](../CONVERTER.md). Открывается кнопкой с нотой в списке песен.
+[../CONVERTER.md](../CONVERTER.md). Открывается из списка песен: «+» → «Сконвертировать из MIDI».
 
 Чистый HTML + JS без фреймворков, сборки и зависимостей (кроме синтезатора оригинального MIDI,
 `public/converter/vendor`). Сайт — папка `public`: её и выкладывают

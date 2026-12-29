@@ -2,11 +2,14 @@ import { songSearchUrl } from "../core/song-search.js";
 import { settings } from "../data/settings.js";
 import { openDialog } from "./dialogs.js";
 import { h, svg } from "./dom.js";
-import { FileIcon, SearchIcon } from "./icons.js";
+import { ConverterIcon, FileIcon, SearchIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
 
-/** Where a new song comes from: [onFile] opens the file picker, [onPaste] takes a song copied from the internet. */
-export function openAddSongDialog({ catalog, onFile, onPaste }) {
+/**
+ * Where a new song comes from: [onFile] opens the file picker, [onPaste] takes a song copied from
+ * the internet, [onConvert] opens the MIDI converter.
+ */
+export function openAddSongDialog({ catalog, onFile, onPaste, onConvert }) {
   const option = (icon, label, onClick) =>
     h(
       "button",
@@ -22,7 +25,11 @@ export function openAddSongDialog({ catalog, onFile, onPaste }) {
     );
   const d = openDialog({
     title: t("add_song"),
-    body: [option(FileIcon, t("add_from_file"), onFile), option(SearchIcon, t("add_from_internet"), () => openSearchDialog(catalog, onPaste))],
+    body: [
+      option(FileIcon, t("add_from_file"), onFile),
+      option(SearchIcon, t("add_from_internet"), () => openSearchDialog(catalog, onPaste)),
+      option(ConverterIcon, t("add_from_midi"), onConvert),
+    ],
     buttons: [{ label: t("cancel"), onClick: () => d.close() }],
     onDismiss: () => d.close(),
   });
