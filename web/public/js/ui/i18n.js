@@ -31,6 +31,9 @@ const STRINGS = {
     import_some_failed_message: "Added: {1}, updated: {2}.\n\nNot imported:\n\n{3}",
     song_broken: "The file is damaged: {1}",
     song_missing: "The song is not in the library.",
+    kalimba_mismatch_title: "The song doesn't fit your kalimba",
+    kalimba_mismatch_message: "Your kalimba has {1} tines, the song is written for {2}.\n\nNotes your kalimba doesn't have: {3} of {4}. The song will open as it is, with all of its notes and lanes.",
+    open_anyway: "Open anyway",
 
     play: "Play",
     pause: "Pause",
@@ -45,6 +48,7 @@ const STRINGS = {
     metronome_on: "Turn on",
     tempo_title: "Playback tempo",
 
+    my_kalimba: "My kalimba",
     note_labels: "Note labels",
     labels_digits: "Numbers 1 2 3",
     labels_letters: "Letters C D E",
@@ -145,6 +149,9 @@ const STRINGS = {
     import_some_failed_message: "Добавлено: {1}, обновлено: {2}.\n\nНе загружены:\n\n{3}",
     song_broken: "Файл повреждён: {1}",
     song_missing: "Этой песни нет в библиотеке.",
+    kalimba_mismatch_title: "Песня не для вашей калимбы",
+    kalimba_mismatch_message: "На вашей калимбе язычков: {1}, а песня написана для {2}.\n\nНот, которых нет на вашей калимбе: {3} из {4}. Песня откроется как есть, со всеми нотами и дорожками.",
+    open_anyway: "Всё равно открыть",
 
     play: "Играть",
     pause: "Пауза",
@@ -159,6 +166,7 @@ const STRINGS = {
     metronome_on: "Включить",
     tempo_title: "Темп воспроизведения",
 
+    my_kalimba: "Моя калимба",
     note_labels: "Подписи нот",
     labels_digits: "Цифры 1 2 3",
     labels_letters: "Буквы C D E",

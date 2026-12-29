@@ -4,6 +4,8 @@
 const KEY = "kalimba-flow.settings";
 
 const DEFAULTS = {
+  /** The user's kalimba, an instrument id of instruments.json: songs open on it when it has their notes. */
+  instrument: "kalimba-21",
   labelMode: "digits",
   octaveColors: true,
   /** Tab text size in CSS px: the tab is read from a phone standing on the kalimba. */

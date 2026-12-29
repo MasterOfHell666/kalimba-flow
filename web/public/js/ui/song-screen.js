@@ -2,7 +2,7 @@ import { getEngine } from "../audio/engine.js";
 import { clickGrid } from "../core/click-grid.js";
 import { PauseCut, songWithPausesCut, tabWithPausesCut } from "../core/pauses.js";
 import { GRADES, Performance, pluck } from "../core/performance.js";
-import { LoadedSong, SongFormatError, withNoteAdded, withNoteChanged } from "../core/song.js";
+import { LoadedSong, SongFormatError, songOnInstrument, withNoteAdded, withNoteChanged } from "../core/song.js";
 import { buildTab, isNote, tineLabel } from "../core/tab.js";
 import { settings } from "../data/settings.js";
 import { openDialog, showSnackbar, slider, switchRow } from "./dialogs.js";
@@ -37,6 +37,7 @@ export function songScreen({ app, id, onBack }) {
   let loaded = null;
   let saved = null;
   let player = null;
+  let mismatch = null;
   const edited = () => loaded !== saved;
 
   const title = h("h1", { class: "song-screen-title" });
@@ -80,26 +81,62 @@ export function songScreen({ app, id, onBack }) {
         body.replaceChildren(h("p", { class: "song-error", text: t("song_missing") }));
         return;
       }
-      loaded = saved = song;
       const artist = song.song.artist?.trim();
       title.textContent = artist ? `${song.song.title} — ${artist}` : song.song.title;
-      player = songPlayer({
-        app,
-        engine,
-        original: song,
-        onEdit: (edit) => {
-          loaded = new LoadedSong(edit, loaded.instrument);
-          showEdits();
-          return loaded;
-        },
-      });
-      body.replaceChildren(player.element);
+      const fitted = songOnInstrument(song, settings.get("instrument"), app.catalog);
+      if (fitted.missing) warnMismatch(song, fitted.missing);
+      else open(fitted.loaded);
     },
     (e) => {
       if (!(e instanceof SongFormatError)) throw e;
       body.replaceChildren(h("p", { class: "song-error", text: t("song_broken", e.message) }));
     },
   );
+
+  function open(song) {
+    loaded = saved = song;
+    player = songPlayer({
+      app,
+      engine,
+      original: song,
+      onEdit: (edit) => {
+        loaded = new LoadedSong(edit, loaded.instrument);
+        showEdits();
+        return loaded;
+      },
+    });
+    body.replaceChildren(player.element);
+  }
+
+  /** The song has notes the user's kalimba doesn't: it opens on its own kalimba, if at all. */
+  function warnMismatch(song, missing) {
+    const tines = app.catalog.instrumentDef(settings.get("instrument")).tines.length;
+    const total = song.song.events.reduce((n, e) => n + e.notes.length, 0);
+    const back = () => {
+      mismatch.close();
+      onBack();
+    };
+    mismatch = openDialog({
+      title: t("kalimba_mismatch_title"),
+      body: [
+        h("p", {
+          class: "dialog-text",
+          text: t("kalimba_mismatch_message", tines, song.instrument.tines.length, missing, total),
+        }),
+      ],
+      buttons: [
+        { label: t("cancel"), onClick: back },
+        {
+          label: t("open_anyway"),
+          onClick: () => {
+            mismatch.close();
+            open(song);
+          },
+        },
+      ],
+      onDismiss: back,
+    });
+  }
 
   /** Writes the edits to the song's record; returns whether they were written. */
   async function store() {
@@ -151,6 +188,7 @@ export function songScreen({ app, id, onBack }) {
     confirmLeave,
     dispose() {
       disposed = true;
+      mismatch?.close();
       player?.dispose();
       engine.stop();
       letScreenSleep();

@@ -74,7 +74,7 @@ async function main() {
         state: libraryState,
         onOpen: openSong,
         onImport: () => fileInput.click(),
-        onSettings: () => openSettings(),
+        onSettings: () => openSettings({ instruments: catalog.instruments }),
       });
     }
     root.replaceChildren(screen.element);

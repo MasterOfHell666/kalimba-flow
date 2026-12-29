@@ -8,6 +8,7 @@ import { readMidi } from "../js/core/midi-reader.js";
 import { eventEnd, parseSong, songToJson } from "../js/core/song.js";
 import { buildTab, isNote, tabText, tineLabel } from "../js/core/tab.js";
 import { TempoMap } from "../js/core/tempo-map.js";
+import { settings } from "../js/data/settings.js";
 import { SongRepository } from "../js/data/songs.js";
 
 const MAX_MB = 2;
@@ -35,7 +36,7 @@ const state = {
   source: "tab",
   soundfont: localStorage.getItem(SOUNDFONT_KEY) === "1", // play the original through the SoundFont
   options: {
-    instrument: saved.instrument,
+    instrument: settings.get("instrument"), // the app's setting; another one chosen here is for this visit only
     tuning: saved.tuning,
     chords: saved.chords ?? false,
     maxChord: saved.maxChord ?? 3,
@@ -397,7 +398,7 @@ function reloadPlayback() {
 // --- options -------------------------------------------------------------------
 
 function saveOptions() {
-  const { transpose, ...rest } = state.options;
+  const { transpose, instrument, ...rest } = state.options;
   localStorage.setItem(OPTIONS_KEY, JSON.stringify(rest));
 }
 
@@ -837,7 +838,6 @@ async function init() {
   state.catalog = Catalog.parse(await (await fetch("../shared/instruments.json")).text());
   state.songs = new SongRepository(state.catalog);
   const ids = (list) => list.map((x) => x.id);
-  if (!ids(state.catalog.instruments).includes(state.options.instrument)) state.options.instrument = state.catalog.defaultInstrument;
   if (!ids(state.catalog.tunings).includes(state.options.tuning)) state.options.tuning = state.catalog.defaultTuning;
   document.documentElement.lang = getLang();
   refreshLanguage();

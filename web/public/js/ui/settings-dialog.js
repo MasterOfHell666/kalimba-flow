@@ -1,9 +1,10 @@
+import { localized } from "../core/catalog.js";
 import { LabelMode } from "../core/tab.js";
 import { settings } from "../data/settings.js";
 import { chips, openDialog, slider, switchRow } from "./dialogs.js";
 import { h, setChildren, svg } from "./dom.js";
 import { CalibrationIcon } from "./icons.js";
-import { t } from "./i18n.js";
+import { currentLang, t } from "./i18n.js";
 
 export const MIN_LATENCY = -200;
 export const MAX_LATENCY = 400;
@@ -14,10 +15,12 @@ const MAX_PAUSE = 64;
 /**
  * Settings as a dialog, so they can be changed over a playing song without leaving it.
  * [onCalibrate] fits the Hero lanes to the open song's kalimba; without a song there is none.
+ * [instruments] are the kalimbas to choose from; none over an open song, which is already laid out
+ * on one of them.
  */
-export function openSettings({ onCalibrate = null, onClose = () => {} } = {}) {
+export function openSettings({ instruments = null, onCalibrate = null, onClose = () => {} } = {}) {
   const body = h("div", { class: "settings" });
-  const render = () => setChildren(body, content(onCalibrate, close));
+  const render = () => setChildren(body, content(instruments, onCalibrate, close));
   // A new language: the dialog is written again in it.
   const unsubscribe = settings.subscribe((key) => {
     if (key === "language") {
@@ -35,7 +38,7 @@ export function openSettings({ onCalibrate = null, onClose = () => {} } = {}) {
   return close;
 }
 
-function content(onCalibrate, close) {
+function content(instruments, onCalibrate, close) {
   const heading = (text) => h("h3", { class: "settings-heading", text });
   const value = (text) => h("span", { class: "settings-value", text });
 
@@ -48,6 +51,15 @@ function content(onCalibrate, close) {
   const latencyTitle = heading(t("mic_latency", settings.get("micLatencyMs")));
 
   return [
+    instruments ? heading(t("my_kalimba")) : null,
+    instruments
+      ? chips(
+          instruments.map((it) => [it.id, localized(it.name, currentLang())]),
+          settings.get("instrument"),
+          (id) => settings.set("instrument", id),
+        )
+      : null,
+
     heading(t("note_labels")),
     chips(
       [

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PauseCut, songWithPausesCut, tabWithPausesCut } from "../public/js/core/pauses.js";
-import { SongFormatError, endBeat, parseSong, songToJson, withNoteAdded, withNoteChanged } from "../public/js/core/song.js";
+import { SongFormatError, endBeat, parseSong, songOnInstrument, songToJson, withNoteAdded, withNoteChanged } from "../public/js/core/song.js";
 import { LabelMode, buildTab, tabText, tineLabel } from "../public/js/core/tab.js";
 import { TempoMap } from "../public/js/core/tempo-map.js";
 import { assertClose, catalog, example } from "./helpers.js";
@@ -25,6 +25,33 @@ test("instrument pitches follow the tuning", () => {
   assert.equal(tineLabel(g.tines[10], LabelMode.DIGITS, "ru", catalog.labelMiddleOctave), "4,");
   assert.equal(tineLabel(c.tines[0], LabelMode.LETTERS, "en", catalog.labelMiddleOctave), "D’’");
   assert.equal(tineLabel(c.tines[0], LabelMode.SOLFEGE, "ru", catalog.labelMiddleOctave), "Ре’’");
+});
+
+const songOf = (instrument, tuning, notes) =>
+  parseSong(
+    JSON.stringify({
+      format: "kalimba-flow-song", version: 1, title: "t", instrument, tuning, timeSignature: [4, 4], tempo: [{ beat: 0, bpm: 100 }],
+      events: notes.map(([tine, pitch], beat) => ({ beat, duration: 1, notes: [{ tine, pitch, status: "exact" }] })),
+    }),
+    catalog,
+  );
+
+test("a song moves to a kalimba that has its notes, and back unchanged", () => {
+  for (const { id: tuning } of catalog.tunings) {
+    const tines = catalog.build("kalimba-17", tuning).tines;
+    const song = songOf("kalimba-17", tuning, tines.map((tine) => [tine.index, tine.pitch]));
+    const { loaded, missing } = songOnInstrument(song, "kalimba-21", catalog);
+    assert.equal(missing, 0);
+    assert.equal(loaded.instrument.tines.length, 21);
+    assert.deepEqual(parseSong(songToJson(loaded.song), catalog).song, loaded.song);
+    assert.equal(tabText(digits(loaded)), tabText(digits(song)));
+    assert.deepEqual(songOnInstrument(loaded, "kalimba-17", catalog).loaded.song, song.song);
+  }
+});
+
+test("a song with notes the kalimba doesn't have stays as it is", () => {
+  const song = songOf("kalimba-21", "c-major", [[10, 53], [12, 60], [8, 59]]);
+  assert.deepEqual(songOnInstrument(song, "kalimba-17", catalog), { loaded: song, missing: 2 });
 });
 
 test("an anacrusis starts with dashes", () => {

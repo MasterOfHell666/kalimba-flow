@@ -188,6 +188,21 @@ function validate(song, instrument) {
 }
 
 /**
+ * The song on another kalimba, in the same tuning: { loaded, missing }, [missing] being how many of
+ * its notes that kalimba has no tine for. With any missing the song stays on its own kalimba, whole.
+ */
+export function songOnInstrument(loaded, instrumentId, catalog) {
+  const { song } = loaded;
+  if (song.instrument === instrumentId) return { loaded, missing: 0 };
+  const instrument = catalog.build(instrumentId, song.tuning);
+  const tineByPitch = new Map(instrument.tines.map((tine) => [tine.pitch, tine.index]));
+  const missing = song.events.flatMap((e) => e.notes).filter((n) => !tineByPitch.has(n.pitch)).length;
+  if (missing) return { loaded, missing };
+  const events = song.events.map((e) => ({ ...e, notes: e.notes.map((n) => ({ ...n, tine: tineByPitch.get(n.pitch) })) }));
+  return { loaded: new LoadedSong({ ...song, instrument: instrumentId, events }, instrument), missing: 0 };
+}
+
+/**
  * The song with note [note] of event [event] moved to [tine], or taken out when [tine] is null;
  * an event left without notes is taken out too, its time becomes a pause. A moved note loses its
  * converter status: it is written by hand now.
