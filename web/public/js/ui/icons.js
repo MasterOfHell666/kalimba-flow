@@ -26,6 +26,9 @@ export const SaveIcon = path(
   "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z",
 );
 
+export const FullscreenIcon = path("M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z");
+export const FullscreenExitIcon = path("M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z");
+
 export const PauseIcon = path("M6 5H10V19H6Z M14 5H18V19H14Z");
 export const ToStartIcon = path("M6 6H8V18H6Z M9.5 12L18 6V18Z");
 export const LoopIcon = path("M7 7H17V10L21 6L17 2V5H5V11H7Z M17 17H7V14L3 18L7 22V19H19V13H17Z");

@@ -8,7 +8,7 @@ import { settings } from "../data/settings.js";
 import { openDialog, showSnackbar, slider, switchRow } from "./dialogs.js";
 import { h, iconButton, svg } from "./dom.js";
 import { heroView } from "./hero-view.js";
-import { BackIcon, CloseIcon, EditIcon, LoopIcon, MetronomeIcon, MicIcon, PauseIcon, PlayIcon, SaveIcon, SettingsIcon, ToStartIcon, UndoIcon } from "./icons.js";
+import { BackIcon, CloseIcon, EditIcon, FullscreenExitIcon, FullscreenIcon, LoopIcon, MetronomeIcon, MicIcon, PauseIcon, PlayIcon, SaveIcon, SettingsIcon, ToStartIcon, UndoIcon } from "./icons.js";
 import { currentLang, t } from "./i18n.js";
 import { keepScreenOn } from "./keep-awake.js";
 import { openNoteEditDialog } from "./note-edit-dialog.js";
@@ -47,6 +47,13 @@ export function songScreen({ app, id, onBack }) {
     player.setOriginal(loaded);
   });
   const save = iconButton(SaveIcon, t("edits_save"), () => store());
+  // The whole page, not this screen alone: the dialogs and the snackbar are outside it.
+  const fullscreen = iconButton(FullscreenIcon, t("fullscreen"), () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  });
+  // Safari on iPhone has no full screen for pages: only the Home Screen app is without the browser's bars.
+  fullscreen.hidden = !document.fullscreenEnabled;
   const body = h("div", { class: "song-body" });
   const element = h(
     "div",
@@ -58,6 +65,7 @@ export function songScreen({ app, id, onBack }) {
       title,
       undo,
       save,
+      fullscreen,
       iconButton(SettingsIcon, t("settings"), () => {
         // With the song loaded, its player shows the settings: they can calibrate its lanes.
         if (player) player.showSettings();
@@ -71,6 +79,18 @@ export function songScreen({ app, id, onBack }) {
     undo.disabled = save.disabled = !edited();
   }
   showEdits();
+
+  /** Full screen is also left without the button: with Escape or a gesture. */
+  function showFullscreen() {
+    const on = Boolean(document.fullscreenElement);
+    const label = t(on ? "fullscreen_exit" : "fullscreen");
+    fullscreen.replaceChildren(svg(on ? FullscreenExitIcon : FullscreenIcon));
+    fullscreen.setAttribute("aria-label", label);
+    fullscreen.title = label;
+  }
+  document.addEventListener("fullscreenchange", showFullscreen);
+  showFullscreen();
+
   // The screen stays on while a song is open: the phone stands over the kalimba, untouched.
   const letScreenSleep = keepScreenOn();
 
@@ -188,6 +208,7 @@ export function songScreen({ app, id, onBack }) {
     confirmLeave,
     dispose() {
       disposed = true;
+      document.removeEventListener("fullscreenchange", showFullscreen);
       mismatch?.close();
       player?.dispose();
       engine.stop();
