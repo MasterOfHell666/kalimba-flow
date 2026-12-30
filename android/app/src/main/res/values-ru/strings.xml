@@ -16,6 +16,8 @@
     <string name="converter_failed_message">Это страница сайта kalimba-flow.ru, ей нужен интернет.\n\n%1$s</string>
     <string name="settings">Настройки</string>
     <string name="back">Назад</string>
+    <string name="downloading">Скачивание с сервера…</string>
+    <string name="downloading_progress">Скачивание с сервера: %1$d из %2$d</string>
     <string name="library_empty">Песен пока нет. Нажмите «+», чтобы открыть файлы .kalimba.json или найти песню в интернете, или перешлите файл в Kalimba Flow из мессенджера.</string>
     <string name="search_hint">Поиск по названию или исполнителю</string>
     <string name="search_clear">Очистить поиск</string>

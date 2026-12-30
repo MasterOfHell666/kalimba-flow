@@ -10,7 +10,8 @@ import { currentLang, t } from "./i18n.js";
  * The song list (port of LibraryScreen.kt): search by title or artist, sort, favorites, the user's
  * own songs without the site's, delete.
  * [state] keeps the search and the filters while a song is open: { query, favoritesOnly, ownOnly }.
- * Returns { element, refresh }: refresh reads the library again.
+ * Returns { element, refresh, showDownload }: refresh reads the library again, showDownload shows
+ * how far the download of the site's songs (app.download) is.
  */
 export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
   const lang = currentLang();
@@ -48,6 +49,9 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
     return button;
   }
 
+  const downloadText = h("div");
+  const downloadBar = h("progress", { "aria-label": t("downloading") });
+  const downloadBox = h("div", { class: "download" }, downloadText, downloadBar);
   const list = h("div", { class: "song-list" });
   // On a narrow screen (a phone in portrait) the search gets a row of its own: see app.css.
   const element = h(
@@ -64,6 +68,7 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
       iconButton(AddIcon, t("add_song"), onAdd, { filled: true }),
       iconButton(SettingsIcon, t("settings"), onSettings),
     ),
+    downloadBox,
     list,
   );
 
@@ -74,6 +79,10 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
     const shown = entries
       .filter((e) => matches(e, words) && (!state.favoritesOnly || e.favorite) && (!state.ownOnly || e.own))
       .sort(comparator(sort));
+    if (entries.length === 0 && app.download) {
+      list.replaceChildren(); // not "no songs yet": they are on the way
+      return;
+    }
     if (shown.length === 0) {
       let message = "search_nothing";
       if (entries.length === 0) message = "library_empty";
@@ -176,8 +185,23 @@ export function libraryScreen({ app, state, onOpen, onAdd, onSettings }) {
     renderList();
   }
 
+  function showDownload() {
+    const download = app.download;
+    downloadBox.hidden = !download;
+    if (download?.total) {
+      downloadText.textContent = t("downloading_progress", download.done, download.total);
+      downloadBar.max = download.total;
+      downloadBar.value = download.done;
+    } else {
+      downloadText.textContent = t("downloading");
+      downloadBar.removeAttribute("value"); // the bar runs without a measure
+    }
+    if (entries?.length === 0) renderList();
+  }
+
+  showDownload();
   refresh();
-  return { element, refresh };
+  return { element, refresh, showDownload };
 }
 
 /** Broken files, which have no title or length, go last in any order. */

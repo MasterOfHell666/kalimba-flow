@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.kalimbaflow.core.Catalog
@@ -31,6 +32,17 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
 
     /** Ids of the favorite songs, observable by Compose. */
     var favorites: Set<String> by mutableStateOf(meta.getStringSet(FAVORITES, null).orEmpty())
+        private set
+
+    /** Songs of the site being downloaded: [done] of [total], which is null until the site's list is there. */
+    class Download(val done: Int, val total: Int?)
+
+    /** The download [installPublished] is busy with, observable by Compose; null when there is none. */
+    var download: Download? by mutableStateOf(null)
+        private set
+
+    /** Grows when [installPublished] has stored songs, observable by Compose: [list] has more to show. */
+    var publishedVersion by mutableIntStateOf(0)
         private set
 
     /**
@@ -137,33 +149,55 @@ class SongRepository(private val context: Context, private val catalog: Catalog)
     /**
      * Brings the songs published with the site into the library: the new ones, and new versions of
      * those the user hasn't changed. The user's own song with the same title stays, a deleted one
-     * doesn't come back. Returns whether anything was stored.
+     * doesn't come back. [download] tells how far it is.
      */
     @Synchronized
-    fun installPublished(): Boolean {
-        val had = meta.getStringSet(HAD_PUBLISHED, null).orEmpty().toMutableSet()
-        var stored = false
-        for (song in Json.decodeFromString<List<PublishedSong>>(fetchText("songs/index.json"))) {
-            val file = File(dir, song.id)
-            val isNew = !file.exists()
-            val published = meta.getString(PUBLISHED + song.id, null)
-            if (if (isNew) song.id !in had else published != null && published != song.hash) {
-                // The hash in the address: a copy cached on the way would be stored as the new version.
-                val text = fetchText("songs/${Uri.encode(song.file)}?v=${song.hash}")
-                // Renamed when whole: a song cut short by the app's end would stay damaged, taken for the user's.
-                val temporary = File(dir, song.id + ".tmp")
-                temporary.writeText(text)
-                if (!temporary.renameTo(file)) throw IOException("can't write ${file.name}")
-                meta.edit().apply {
-                    if (isNew) putLong(ADDED + song.id, System.currentTimeMillis())
-                    putString(PUBLISHED + song.id, song.hash)
-                }.apply()
-                stored = true
+    fun installPublished() {
+        var stored = 0
+        try {
+            val had = meta.getStringSet(HAD_PUBLISHED, null).orEmpty().toMutableSet()
+            // Only the very first time: later the list alone is no download worth showing.
+            if (had.isEmpty()) download = Download(0, null)
+            val songs = Json.decodeFromString<List<PublishedSong>>(fetchText("songs/index.json"))
+            val total = songs.count { isWanted(it, had) }
+            if (total > 0) download = Download(0, total)
+            for (song in songs) {
+                // Checked again: the user may have added a song with this title while the others were downloaded.
+                if (isWanted(song, had)) {
+                    installPublished(song)
+                    stored++
+                    download = Download(stored, total)
+                }
+                // A new set each time: the preferences keep the one they are given.
+                if (had.add(song.id)) meta.edit().putStringSet(HAD_PUBLISHED, had.toSet()).apply()
             }
-            // A new set each time: the preferences keep the one they are given.
-            if (had.add(song.id)) meta.edit().putStringSet(HAD_PUBLISHED, had.toSet()).apply()
+        } finally {
+            // Also after a failure: the songs downloaded before it are in the library.
+            if (stored > 0) publishedVersion++
+            download = null
         }
-        return stored
+    }
+
+    /** Whether the song is new to the library, which [had] the given ones, or a new version of one the user hasn't changed. */
+    private fun isWanted(song: PublishedSong, had: Set<String>): Boolean {
+        if (!File(dir, song.id).exists()) return song.id !in had
+        val published = meta.getString(PUBLISHED + song.id, null)
+        return published != null && published != song.hash
+    }
+
+    private fun installPublished(song: PublishedSong) {
+        val file = File(dir, song.id)
+        val isNew = !file.exists()
+        // The hash in the address: a copy cached on the way would be stored as the new version.
+        val text = fetchText("songs/${Uri.encode(song.file)}?v=${song.hash}")
+        // Renamed when whole: a song cut short by the app's end would stay damaged, taken for the user's.
+        val temporary = File(dir, song.id + ".tmp")
+        temporary.writeText(text)
+        if (!temporary.renameTo(file)) throw IOException("can't write ${file.name}")
+        meta.edit().apply {
+            if (isNew) putLong(ADDED + song.id, System.currentTimeMillis())
+            putString(PUBLISHED + song.id, song.hash)
+        }.apply()
     }
 
     private fun fetchText(path: String): String {

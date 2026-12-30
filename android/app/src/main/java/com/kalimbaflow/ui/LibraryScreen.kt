@@ -24,6 +24,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -67,7 +68,7 @@ fun LibraryScreen(
     onSettings: () -> Unit,
     onChanged: () -> Unit,
 ) {
-    val entries by produceState<List<SongRepository.Entry>?>(null, version) {
+    val entries by produceState<List<SongRepository.Entry>?>(null, version, app.songs.publishedVersion) {
         value = withContext(Dispatchers.IO) { app.songs.list() }
     }
     var toDelete by remember { mutableStateOf<SongRepository.Entry?>(null) }
@@ -121,7 +122,11 @@ fun LibraryScreen(
                 }
             }
 
+            val download = app.songs.download
+            if (download != null) DownloadProgress(download)
+
             val all = entries ?: return@Column
+            if (all.isEmpty() && download != null) return@Column // not "no songs yet": they are on the way
             val list = remember(all, query, favoritesOnly, favorites, ownOnly, sort) {
                 all.filter { it.matches(query) && (!favoritesOnly || it.id in favorites) && (!ownOnly || it.own) }
                     .sortedWith(sort.comparator())
@@ -203,6 +208,23 @@ fun LibraryScreen(
             },
             dismissButton = { TextButton(onClick = { toDelete = null }) { Text(stringResource(R.string.cancel)) } },
         )
+    }
+}
+
+/** How far the download of the site's songs is. */
+@Composable
+private fun DownloadProgress(download: SongRepository.Download) {
+    val total = download.total
+    Text(
+        if (total == null) stringResource(R.string.downloading) else stringResource(R.string.downloading_progress, download.done, total),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+    )
+    if (total == null) {
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+    } else {
+        LinearProgressIndicator(progress = { download.done.toFloat() / total }, modifier = Modifier.fillMaxWidth())
     }
 }
 

@@ -24,7 +24,8 @@ async function main() {
   // The library is the user's: storage granted persistence isn't evicted when the device runs short of space.
   navigator.storage?.persist();
   const catalog = Catalog.parse(await (await fetch("shared/instruments.json")).text());
-  const app = { catalog, songs: new SongRepository(catalog) };
+  // [download]: the site's songs being downloaded, { done, total } of installPublished, or null.
+  const app = { catalog, songs: new SongRepository(catalog), download: null };
 
   const root = document.getElementById("app");
   // Kept here rather than in the library screen, so it survives opening a song and coming back.
@@ -173,11 +174,18 @@ async function main() {
   render();
 
   // After the first screen, which must not wait for the network; offline, the next start tries again.
+  function showDownload(download) {
+    app.download = download;
+    screen.showDownload?.();
+  }
   try {
-    if (await app.songs.installPublished()) screen.refresh?.();
+    await app.songs.installPublished(showDownload);
   } catch (e) {
     console.warn("published songs:", e);
   }
+  // Also after a failure: the songs downloaded before it are in the library.
+  if (app.download?.done) await screen.refresh?.();
+  showDownload(null);
 }
 
 main();

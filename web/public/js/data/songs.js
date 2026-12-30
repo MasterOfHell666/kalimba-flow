@@ -100,25 +100,34 @@ export class SongRepository {
   /**
    * Brings the songs published with the site (public/songs) into the library: the new ones, and new
    * versions of those the user hasn't changed. The user's own song with the same title stays.
-   * Returns whether anything was stored.
+   * [onProgress] gets { done, total } while songs are downloaded: before the first and after each one.
+   * The very first time also before the list of songs is there, with [total] null.
    */
-  async installPublished() {
+  async installPublished(onProgress) {
     const had = new Set(JSON.parse(localStorage.getItem(PUBLISHED_KEY) ?? "[]"));
-    let stored = false;
-    for (const { file, id, hash } of JSON.parse(await fetchText("songs/index.json"))) {
-      const old = await done((await this.store("readonly")).get(id));
-      if (old ? old.published && old.published !== hash : !had.has(id)) {
+    if (had.size === 0) onProgress({ done: 0, total: null });
+    const songs = JSON.parse(await fetchText("songs/index.json"));
+    const find = async (id) => done((await this.store("readonly")).get(id));
+    const isWanted = (old, { id, hash }) => (old ? old.published && old.published !== hash : !had.has(id));
+    let total = 0;
+    for (const song of songs) if (isWanted(await find(song.id), song)) total++;
+    let stored = 0;
+    if (total > 0) onProgress({ done: stored, total });
+    for (const song of songs) {
+      const { file, id, hash } = song;
+      // Checked again: the user may have added a song with this title while the others were downloaded.
+      const old = await find(id);
+      if (isWanted(old, song)) {
         // The hash in the address: GitHub Pages lets a browser keep a file for 10 minutes, and an old copy
         // would be stored as the new version.
         const text = await fetchText(`songs/${encodeURIComponent(file)}?v=${hash}`);
         const record = { id, text, added: old?.added ?? Date.now(), favorite: old?.favorite ?? false, published: hash };
         await done((await this.store("readwrite")).put(record));
-        stored = true;
+        onProgress({ done: ++stored, total });
       }
       had.add(id);
       localStorage.setItem(PUBLISHED_KEY, JSON.stringify([...had]));
     }
-    return stored;
   }
 }
 

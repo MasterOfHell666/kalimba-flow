@@ -519,6 +519,19 @@ input {
   }
 }
 
+.download {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--on-surface-variant);
+}
+
+.download progress {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: var(--primary);
+}
+
 .song-list {
   flex: 1;
   overflow-y: auto;

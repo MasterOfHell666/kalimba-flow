@@ -139,7 +139,7 @@ fun AppRoot(app: KalimbaApp, incoming: List<Uri>, onIncomingHandled: () -> Unit)
     // Without a connection, the next start tries again.
     LaunchedEffect(Unit) {
         try {
-            if (withContext(Dispatchers.IO) { app.songs.installPublished() }) libraryVersion++
+            withContext(Dispatchers.IO) { app.songs.installPublished() }
         } catch (e: IOException) {
             Log.w("KalimbaFlow", "published songs", e)
         } catch (e: SerializationException) { // a mistake in the site's list must not stop the app

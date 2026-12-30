@@ -18,6 +18,8 @@
     <string name="converter_failed_message">It is a page of kalimba-flow.ru and needs the internet.\n\n%1$s</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
+    <string name="downloading">Downloading from the server…</string>
+    <string name="downloading_progress">Downloading from the server: %1$d of %2$d</string>
     <string name="library_empty">No songs yet. Tap + to open .kalimba.json files or find a song on the internet, or share the file to Kalimba Flow from a messenger.</string>
     <string name="search_hint">Search by title or artist</string>
     <string name="search_clear">Clear search</string>
